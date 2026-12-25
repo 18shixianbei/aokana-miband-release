@@ -1,0 +1,17 @@
+# 签名私钥：绝对不入库（泄漏后可被伪造签名）
+sign/
+*.pem
+
+# 构建产物（rpk 已在 dist/ 中单独保留最新包）
+build/build/
+build/dist/
+node_modules/
+.temp_*
+
+# 原始游戏素材（1.8G，版权归原作者，不入库）
+源文件/
+备份/
+
+# 系统/临时
+*.log
+.DS_Store

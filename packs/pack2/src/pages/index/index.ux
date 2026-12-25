@@ -1,0 +1,1562 @@
+<!--
+  ============================================================
+  主界面（开始菜单） pages/index/index.ux
+  ============================================================
+  【屏幕适配说明】
+  - 小米手环屏幕物理分辨率为 336(宽) x 480(高)，manifest.json 中
+    designWidth 设为 336，即代码里 1px = 屏幕物理 1px。
+  - 本项目的"横屏"并非系统级横屏，而是用 CSS transform: rotate(90deg)
+    把文字/按钮单独旋转 90 度实现的。背景图片不旋转（保持竖屏铺满），
+    用户侧握手腕时看到的文字即为正向横向。
+
+  【旋转坐标系速查】
+  - 对按钮文字：transform-origin 设为元素中心(36px 36px)，rotate(90deg)
+    后文字在按钮内仍然居中，只是阅读方向变成横向。
+  - 对按钮位置：按钮本身不旋转，按钮的 left 越小，横屏视角下越靠近
+    屏幕底边（left: 4px ≈ 横屏时离底边 4px）；top 方向对应横屏的横向排列。
+-->
+<template>
+  <!-- 根容器：@swipe="ban" 拦截主界面滑动手势（主界面无需响应滑动；各覆盖层各自 @swipe="back"） -->
+  <div class="page" @swipe="ban">
+    <!-- 竖屏背景图，铺满 336x480，不旋转 -->
+    <image src="/common/cover.png" class="bg-img"></image>
+    <!-- 信息胶囊（横屏左上角）：显示时间 -->
+    <div class="info-capsule" if="{{labInfo && !recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="ban">
+      <text class="info-time">{{infoTime}}</text>
+      <text class="info-battery">{{infoBattery}}</text>
+    </div>
+
+    <!-- 通关 HE+BE 双结局后，叠加显示 TRUE END 贺图（覆盖在背景之上） -->
+    <!-- TRUE END 贺图（图暂缺，保留占位） -->
+
+    <!--
+      主菜单按钮组（共 6+1 个）
+      - 每个按钮是 72x72 的珊瑚粉圆角方块，内部文字旋转 90 度；
+      - left 全部为 4px：横屏视角下贴近屏幕底边约 4px；
+      - top 间隔 80px：横屏视角下从左到右横向等距排列；
+      - 顺序（按要求）：开始 → 继续 → 设置 → 收集 → 关于 → 退出；
+      - if 条件：处于 存档页/设置页/收集页/关于页 时隐藏主按钮。
+    -->
+    <!-- 开始：跳转到游玩页 pages/detail -->
+    <div class="menu-btn" style="left: 4px;top: 4px;" if="{{!recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="toPage('detail')">
+      <text class="menu-btn-text">开始</text>
+    </div>
+    <!-- 继续：有存档时进入存档读取页 -->
+    <div class="menu-btn" style="left: 4px;top: 84px;" if="{{!recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="toRecovery()">
+      <text class="menu-btn-text">继续</text>
+    </div>
+    <!-- 设置：进入设置页 -->
+    <div class="menu-btn" style="left: 4px;top: 164px;" if="{{!recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="toSettings()">
+      <text class="menu-btn-text">设置</text>
+    </div>
+    <!-- 收集：结局图鉴 -->
+    <div class="menu-btn" style="left: 4px;top: 244px;" if="{{!recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="openCollect()">
+      <text class="menu-btn-text">收集</text>
+    </div>
+    <!-- 关于：打开制作信息/操作提示页 -->
+    <div class="menu-btn" style="left: 4px;top: 324px;" if="{{!recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="showTips()">
+      <text class="menu-btn-text">关于</text>
+    </div>
+    <!-- 退出：直接退出整个快应用 -->
+    <div class="menu-btn" style="left: 4px;top: 404px;" if="{{!recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="exit">
+      <text class="menu-btn-text">退出</text>
+    </div>
+    <!--
+      TRUE END 隐藏按钮：仅当 HE 与 BE 都通关后(trueEnd=true)出现，
+      点击进入 TRUE END 章节；字号缩小到 15px 以放下 8 个字符。
+    -->
+    <div class="menu-btn" style="left: 4px;top: 484px;" if="{{trueEnd && !recovery && !settingsPage && !tips && !colPage && !perfPage}}" @click="loadRecoveryData('TE')">
+      <text class="menu-btn-text" style="font-size: 15px;">TRUE END</text>
+    </div>
+
+    <!--
+      存档读取页（深色覆盖层）
+      - 整个覆盖层 @swipe="back"：右滑返回主菜单；
+      - scroll 列表循环渲染所有存档，点击进入对应存档；
+      - "返回"按钮放在 scroll 之后并设 z-index:100，防止被全屏 scroll 遮挡
+        （Vela 中后渲染的元素层级更高，这是"返回键没反应"的修复点）。
+    -->
+    <div class="overlay" if="{{recovery}}" @swipe="back">
+      <div class="recovery-rotated">
+        <text class="rec-title">选择存档</text>
+        <div class="rec-area">
+          <scroll scroll-x="true" class="rec-scroll">
+            <div class="rec-row">
+              <div class="rec-item" for="{{recPage1}}" @click="loadRecoveryData($item.index)">
+                <text class="rec-name">{{$item.label}}</text>
+                <text class="rec-sub" if="{{$item.sub}}">{{$item.sub}}</text>
+              </div>
+            </div>
+          </scroll>
+          <scroll scroll-x="true" class="rec-scroll">
+            <div class="rec-row">
+              <div class="rec-item" for="{{recPage2}}" @click="loadRecoveryData($item.index)">
+                <text class="rec-name">{{$item.label}}</text>
+                <text class="rec-sub" if="{{$item.sub}}">{{$item.sub}}</text>
+              </div>
+            </div>
+          </scroll>
+        </div>
+        <text class="rec-back" @click="back()">返回</text>
+      </div>
+    </div>
+
+    <!--
+      设置页（深色覆盖层 + 独立背景图）
+      - 保存/退出按钮在顶部；
+      - 显示速度、文字大小用「−/+」步进按钮调节（原 slider 已按要求替换）；
+      - 底部 preview-scroll 是实时预览区，用逐字动画循环显示样本文本。
+    -->
+    <div class="overlay" if="{{settingsPage}}" @swipe="back">
+      <div class="settings-rotated">
+        <!-- 顶部：保存 / 退出 -->
+        <div class="set-row">
+          <text class="set-btn" @click="saveSettings()">保存</text>
+          <text class="set-btn" @click="back()">退出</text>
+        </div>
+
+        <!-- 功能入口 -->
+        <div class="set-row">
+          <text class="set-btn set-btn-sm" @click="openDev()">开发者选项</text>
+          <text class="set-btn set-btn-sm" @click="openLab()">实验室</text>
+          <text class="set-btn set-btn-sm" @click="openPerf()">性能</text>
+        </div>
+
+
+        <!--
+          调节方式：按钮（本次按要求把 slider 换成按钮）
+          - 左右各一个 "−" / "+"，中间显示当前数值；
+          - 显示速度 20~60ms（数值越大越慢），文字大小 20~32px；
+          - 步进 4ms / 2px，按住连续点也能快速调到目标值。
+        -->
+        <div class="set-row">
+          <text class="set-step" @click="stepSpeed(-1)">−</text>
+          <text class="set-label2">显示速度 {{settings.textSpeed}}</text>
+          <text class="set-step" @click="stepSpeed(1)">+</text>
+        </div>
+        <div class="set-row">
+          <text class="set-step" @click="stepSize(-1)">−</text>
+          <text class="set-label2">文字大小 {{settings.textSize}}</text>
+          <text class="set-step" @click="stepSize(1)">+</text>
+        </div>
+
+        <!-- 预览 -->
+        <scroll scroll-y="true" class="set-preview">
+          <text style="color: #FFFFFF;font-weight: bold;width: 100%;text-align: left;font-size: {{settings.textSize}}px;">{{showText}}</text>
+        </scroll>
+      </div>
+    </div>
+
+    <!-- 性能：两个开关，控制游玩界面的 LOG 与自动存档 -->
+    <div class="overlay lab-overlay" if="{{perfPage}}" @swipe="back">
+      <div class="lab-rotated">
+        <scroll scroll-y="true" class="lab-scroll">
+          <text class="lab-title">性能</text>
+
+          <div class="lab-item" @click="toggleLog()">
+            <text class="lab-name">对话记录 LOG  {{settings.logDisabled ? '已关闭' : '已开启'}}</text>
+            <text class="lab-desc">关闭后游玩界面隐藏 LOG 按钮，且不再记录对话</text>
+          </div>
+
+          <div class="lab-item" @click="toggleAutoSave()">
+            <text class="lab-name">自动存档  {{settings.autoSaveDisabled ? '已关闭' : '已开启'}}</text>
+            <text class="lab-desc">关闭后退出或切后台时不再自动存档</text>
+          </div>
+        </scroll>
+        <text class="back-btn" @click="closePerf()">返回</text>
+      </div>
+    </div>
+
+    <!-- 实验室：实验性功能 -->
+    <div class="overlay lab-overlay" if="{{labPage}}" @swipe="back">
+      <div class="lab-rotated">
+        <scroll scroll-y="true" class="lab-scroll">
+          <text class="lab-title">实验室</text>
+
+          <div class="lab-item" @click="toggleImmerse()">
+            <text class="lab-name">沉浸式阅读  {{labImmerse ? '已开启' : '已关闭'}}</text>
+            <text class="lab-desc">开启后不显示人物立绘和背景</text>
+          </div>
+
+          <div class="lab-item" @click="toggleKeepAwake()">
+            <text class="lab-name">保持屏幕常亮  {{labKeepAwake ? '已开启' : '已关闭'}}</text>
+            <text class="lab-desc">游玩时阻止屏幕自动熄灭</text>
+          </div>
+
+          <div class="lab-item" @click="toggleAutoPlay()">
+            <text class="lab-name">自动播放  {{labAuto ? '已开启' : '已关闭'}}</text>
+            <text class="lab-desc">开启后游玩界面右上角显示「自动」按钮（默认不自动播放，点按钮才开启）</text>
+          </div>
+
+          <div class="lab-item" @click="toggleHideUI()">
+            <text class="lab-name">长按隐藏界面  {{labHide ? '已开启' : '已关闭'}}</text>
+            <text class="lab-desc">游玩时按住屏幕隐藏对话框与文字，松手恢复</text>
+          </div>
+
+          <div class="lab-item" @click="toggleInfoCapsule()">
+            <text class="lab-name">信息胶囊  {{labInfo ? '已开启' : '已关闭'}}</text>
+            <text class="lab-desc">游玩时屏幕左上角显示时间与电量</text>
+          </div>
+
+          <div class="lab-item" @click="resetTutorial()">
+            <text class="lab-name">重置新手教程</text>
+            <text class="lab-desc">下次进入游玩界面重新显示操作说明</text>
+          </div>
+
+          <text class="lab-warn">实验性功能，功能并不稳定{{'\n'}}且可能随时被移除</text>
+        </scroll>
+        <text class="back-btn" @click="closeLab()">返回</text>
+      </div>
+    </div>
+
+    <!-- 开发者选项：章节跳转 -->
+    <div class="overlay" if="{{devPage}}" @swipe="back">
+      <div class="dev-rotated">
+        <text class="dev-title">选择章节</text>
+        <scroll scroll-y="true" class="dev-scroll">
+          <text class="dev-btn" for="{{chapters}}" @click="toChapter($idx)">{{$item}}</text>
+        </scroll>
+        <text class="dev-back" @click="closeDev()">返回</text>
+      </div>
+    </div>
+
+    <!--
+      关于/提示页（浅色覆盖层）
+      - 首次启动强制显示（直到点"确定"写入标记）；
+      - 之后可通过"关于"按钮随时打开；
+      - 只有"确定"按钮（退出按钮已按要求删除）。
+    -->
+    <div class="overlay" if="{{tips}}" @swipe="back">
+      <div class="tips-rotated">
+        <text class="tips-title">关于</text>
+        <text class="tips-ver">版本 {{versionName}}</text>
+        <text class="tips-line">苍之彼方的四重奏 共通线移植版</text>
+        <text class="tips-line">开发人员：18sxb、liuyuze62、sprite</text>
+        <text class="tips-note">本移植仅供学习交流，游戏版权归原作所有</text>
+        <text class="tips-warn">禁止将此移植游戏进行二次配布和售卖</text>
+        <text class="tips-btn" @click="closeTips()">确定</text>
+      </div>
+    </div>
+
+    <!--
+      收集页（结局图鉴）
+      - 未触发：纯灰色矩形 + 序号，不泄露结局内容；
+      - 已触发：显示结局名称；
+      - 名称超长自动缩到 13px，并在 2 行内换行，避免出框；
+      - 列表来自 endings.json（可换文件复用，不用改代码）。
+    -->
+    <div class="overlay" if="{{colPage}}" @swipe="back">
+      <div class="col-rotated">
+        <text class="col-title">{{endingTitle}}</text>
+        <scroll scroll-y="true" class="col-scroll">
+          <div class="col-item" for="{{endingList}}">
+            <!-- 已解锁：显示结局名 -->
+            <text class="col-name {{$item.got ? '' : 'col-name-off'}}" if="{{$item.got}}">{{$item.name}}</text>
+            <!-- 未解锁：灰色矩形，只显示编号 -->
+            <div class="col-lock" if="{{!$item.got}}">
+              <text class="col-lock-no">{{$item.no}}</text>
+            </div>
+          </div>
+        </scroll>
+        <text class="col-progress">已收集 {{collected.length}} / {{endingList.length}}</text>
+        <text class="col-back" @click="closeCollect()">返回</text>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+/*
+  ============================================================
+  脚本部分 —— 主界面逻辑
+  【Vela 兼容性约定】（重要！）
+  小米 Vela 快应用使用轻量 JS 引擎，不支持完整 ES6+：
+  - 定时器回调一律用 function + var self = this，不用箭头函数
+    （箭头函数回调曾导致实机卡死在 bg 图）；
+  - 逐字动画不依赖 clearTimeout，改用 animating 布尔标志位停止；
+  - timerId 等运行期变量必须在 private 中声明，否则响应式异常。
+  ============================================================
+*/
+import router from "@system.router";   // 页面路由：跳转/返回
+import storage from '@system.storage'; // 本地键值存储：存档/设置/标记
+import event from '@system.event';     // 系统事件：电量变化
+import prompt from '@system.prompt';   // Toast 提示
+import brightness from '@system.brightness'; // 屏幕常亮
+import file from '@system.file';          // 读取结局清单 endings.txt
+
+export default {
+  private: {
+    recovery: false,
+    recPage1: [],
+    recPage2: [],
+    recoveryData: [],      // 存档数组（从 storage 读出）
+    settingsPage: false,   // 是否显示"设置页"
+    settings: {            // 用户设置（会被 storage 覆盖）
+      textSpeed: 40,       // 逐字动画间隔毫秒（越小越快）
+      textSize: 22,        // 对话文字字号 px
+      logDisabled: false,  // 性能选项：关闭后游玩界面不再记录对话/隐藏 LOG
+      autoSaveDisabled: false // 性能选项：关闭后不再自动存档
+    },
+    showText: '',          // 设置页预览区当前已显示的文字
+    index: 0,              // 预览动画已打出的字符下标
+    labPage: false,        // 实验室界面
+    perfPage: false,       // 性能选项界面
+    labImmerse: false,     // 沉浸式阅读
+    labKeepAwake: false,   // 保持常亮
+    labAuto: true,         // 显示「自动」按钮（默认开启；进入游戏后需手动点按钮才自动播放）
+    labHide: true,         // 长按隐藏界面（默认开启）
+    labInfo: true,         // 信息胶囊（时间），默认开启
+    infoTime: '--:--',     // 胶囊显示的时间
+    infoBattery: '--',     // 胶囊显示的电量（系统事件）
+    infoTimer: 0,          // 胶囊定时刷新句柄
+    infoEvtId: -1,         // 电量事件订阅 id（0 也是有效 id，用 -1 表示未订阅）
+    devPage: false,        // 开发者选项（章节跳转）
+    chapters: [],          // 章节列表 b001..b040
+    versionName: '1.0.0',   // 与 manifest.versionName 保持一致
+    tips: false,           // 是否显示"关于/提示页"
+    firstPerf: false,      // 首次启动弹出性能页（关闭时记录 tips 已看）
+    trueEnd: false,        // HE+BE 双通关标记（决定是否显示 TRUE END 按钮）
+    animating: false,      // 逐字动画是否进行中（熄屏恢复用标志位）
+    timerId: 0,            // 当前 setTimeout 的句柄（仅占位，实际靠 animating 停止）
+
+    /*
+      ===== 收集（结局图鉴）=====
+      为了让本页可直接复用到其它移植作品，结局清单不做进代码里，
+      而是读 /common/endings.json（缺省时用下面的内置表）。
+      格式：
+        { "title": "结局收集",
+          "list": [ { "id": "BAD END1", "name": "自失" }, ... ] }
+      id 必须与剧情文件里 END 字段的前缀一致，点亮时按 id 比对。
+      触发了写 storage 的 key 'endings'（JSON 数组，存 id）。
+    */
+    colPage: false,        // 收集页是否打开
+    collected: [],         // 已点亮的结局 id 列表
+    endingList: [],        // 渲染用：{id,name,got,short}
+    endingTitle: '章节收集',
+  },
+
+  /*
+    onInit：页面创建时读取 4 项本地存储
+    - recoveryData：存档列表
+    - settings：显示速度/文字大小
+    - tips：是否已看过提示（值为 61 表示已看过，不再强制弹出）
+    - fin：结局记录 {HE:bool, BE:bool}，两者皆 true 则解锁 TRUE END 按钮
+  */
+  onInit(){
+    storage.get({
+      key: 'recoveryData',
+      success: (data) => {
+        if(data){
+          this.recoveryData = JSON.parse(data);
+        }
+      },
+      fail:()=>{},
+    });
+    storage.get({
+      key: 'settings',
+      success: (data) => {
+        if(data){
+          this.settings = JSON.parse(data);
+        }
+      },
+      fail:()=>{},
+    });
+    storage.get({
+      key: 'tips',
+      success: (data) => {
+        if(data){
+          if(JSON.parse(data) !== 61){
+            this.firstPerf = true;
+            this.perfPage = true;
+          }
+        }else{
+          this.firstPerf = true;
+          this.perfPage = true;
+        }
+      },
+      fail:()=>{
+        // 无记录（首次安装）时同样弹出性能页
+        this.firstPerf = true;
+        this.perfPage = true;
+      },
+    });
+    storage.get({
+      key: 'fin',
+      success: (data) => {
+        if(data){
+          var fin = JSON.parse(data);
+          console.log(fin)
+          if(fin.HE === true&&fin.BE === true){this.trueEnd = true}
+        }
+      },
+      fail:()=>{},
+    });
+  },
+
+  /*
+    onShow：页面重新可见（如熄屏后亮屏）时调用。
+    若设置页正开着且动画被熄屏打断（animating=false 且页面仍在设置页），
+    则从头重新开始预览逐字动画 —— 修复"熄屏后动画卡住"问题。
+  */
+  onShow(){
+    // 恢复实验室设置
+    var self = this;
+    storage.get({
+      key: 'lab',
+      success: function(data){
+        if(data){
+          var lab = JSON.parse(data);
+          self.labImmerse = !!lab.immerse;
+          self.labKeepAwake = !!lab.keepAwake;
+          // v2 起自动播放/长按隐藏默认开启，旧存档自动迁移
+          if (lab.v !== 2 && lab.v !== 3) { self.labAuto = true; self.labHide = true; }
+          else {
+            self.labAuto = !!lab.auto;
+            self.labHide = !!lab.hide;
+          }
+          // 信息胶囊默认开启：旧存档没有 info 字段时按开启处理
+          self.labInfo = (lab.info === undefined) ? true : !!lab.info;
+          self.startInfoClock();
+          if(self.labKeepAwake){
+            brightness.setKeepScreenOn({ keepScreenOn: true, fail: function(){} });
+          }
+        } else {
+          self.startInfoClock();
+        }
+      },
+      fail: function(){ self.startInfoClock(); }
+    });
+    if(this.settingsPage && !this.animating){
+      this.index = 0;
+      this.showText = '';
+      this.animating = true;
+      this.zhuzi();
+    }
+  },
+
+  /*
+    onHide：页面不可见（熄屏/切走）时，仅把标志位置 false。
+    正在排队的 setTimeout 回调触发时会发现 animating=false 而自然终止，
+    从而避免使用 clearTimeout（Vela 兼容性更稳妥的写法）。
+  */
+  onHide(){
+    this.animating = false;
+    this.stopInfoClock();
+  },
+
+
+  // ===== 信息胶囊：时间与电量（使用系统事件接口，兼容手环 Pro 系列） =====
+  startInfoClock(){
+    this.stopInfoClock();
+    if (!this.labInfo) return;
+    this.refreshInfo();
+    this.subscribeBattery();
+    var self = this;
+    this.infoTimer = setTimeout(function(){ self.infoTick(); }, 30000);
+  },
+  subscribeBattery(){
+    if (this.infoEvtId >= 0) return;
+    var self = this;
+    try {
+      var id = event.subscribe({
+        eventName: 'usual.event.BATTERY_CHANGED',
+        callback: function(res){
+          var p = res && res.params;
+          var raw = null;
+          if (typeof p === 'number') raw = p;
+          else if (p && typeof p === 'object') raw = p.level;
+          if (raw === undefined || raw === null) return;
+          var lv = parseFloat(raw);
+          if (isNaN(lv)) return;
+          if (lv <= 1) lv = lv * 100;
+          lv = Math.round(lv);
+          if (lv < 0) lv = 0;
+          if (lv > 100) lv = 100;
+          self.infoBattery = lv + '%';
+        }
+      });
+      if (typeof id === 'number') this.infoEvtId = id;
+    } catch(e) {}
+  },
+  unsubscribeBattery(){
+    if (this.infoEvtId < 0) return;
+    try { event.unsubscribe({ id: this.infoEvtId }); } catch(e) {}
+    this.infoEvtId = -1;
+  },
+  infoTick(){
+    if (!this.labInfo) { this.infoTimer = 0; return; }
+    this.refreshInfo();
+    var self = this;
+    this.infoTimer = setTimeout(function(){ self.infoTick(); }, 30000);
+  },
+  stopInfoClock(){
+    if (this.infoTimer) { clearTimeout(this.infoTimer); this.infoTimer = 0; }
+    this.unsubscribeBattery();
+  },
+  refreshInfo(){
+    var d = new Date();
+    var h = d.getHours();
+    var m = d.getMinutes();
+    this.infoTime = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  },
+  // 通用页面跳转（本页只用于跳 detail 游玩页）
+  toPage(page) {
+    router.push({uri: `pages/${page}`})
+  },
+
+  // 退出整个快应用
+  exit(){
+    this.$app.exit()
+  },
+
+  // 空手势处理器：吞掉滑动事件，防止主界面被滑动干扰
+  ban(){
+    console.log('ban')
+  },
+
+  // 打开存档读取页（无存档时不响应，避免空列表）
+  toRecovery(){
+    if(this.recoveryData.length === 0) return;
+    // 构建 2x2 存档列表（超 10 字省略）
+    var list=[];
+    for(var i=0;i<this.recoveryData.length;i++){
+      var d=this.recoveryData[i];
+      var t=d.text||'';
+      if(t.length>10) t=t.substring(0,10)+'...';
+      list.push({
+        label:(i===0 && d.auto)?'自动存档':('存档 '+(i+1)),
+        sub:t||(d.chapterName||''),
+        index:i
+      });
+    }
+    // 不限制数量：偶数位进第1行，奇数位进第2行，整体可滑动
+    var r1=[], r2=[];
+    for(var k=0;k<list.length;k++){
+      if(k%2===0) r1.push(list[k]); else r2.push(list[k]);
+    }
+    this.recPage1=r1;
+    this.recPage2=r2;
+    this.recovery = true;
+  },
+
+  // 打开设置页，并启动预览逐字动画
+  toSettings(){
+    this.settingsPage = true;
+    this.index = 0;
+    this.showText = '';
+    this.animating = true;
+    this.zhuzi();
+  },
+
+  // ===== 实验室 =====
+  openLab(){
+    this.animating = false;
+    this.showText = '';
+    this.settingsPage = false;
+    this.labPage = true;
+  },
+  closeLab(){ this.labPage = false; this.settingsPage = true; },
+  // ===== 性能选项 =====
+  openPerf(){
+    this.animating = false;
+    this.showText = '';
+    this.settingsPage = false;
+    this.perfPage = true;
+  },
+  closePerf(){
+    this.perfPage = false;
+    if(this.firstPerf){
+      this.firstPerf = false;
+      storage.set({ key: 'tips', value: JSON.stringify(61) });
+    } else {
+      this.settingsPage = true;
+    }
+  },
+  toggleLog(){
+    var st = this.settings || {};
+    this.settings = {
+      textSpeed: st.textSpeed,
+      textSize: st.textSize,
+      logDisabled: !st.logDisabled,
+      autoSaveDisabled: !!st.autoSaveDisabled
+    };
+    this.persistSettings();
+    prompt.showToast({message: this.settings.logDisabled ? 'LOG 已关闭' : 'LOG 已开启'});
+  },
+  toggleAutoSave(){
+    var st = this.settings || {};
+    this.settings = {
+      textSpeed: st.textSpeed,
+      textSize: st.textSize,
+      logDisabled: !!st.logDisabled,
+      autoSaveDisabled: !st.autoSaveDisabled
+    };
+    this.persistSettings();
+    prompt.showToast({message: this.settings.autoSaveDisabled ? '自动存档已关闭' : '自动存档已开启'});
+  },
+  labDlc(){
+    // 预留：补丁与 DLC 安装入口
+    prompt.showToast({message: '敬请期待'});
+  },
+  toggleImmerse(){
+    this.labImmerse = !this.labImmerse;
+    this.writeLab();
+    prompt.showToast({message: this.labImmerse ? '沉浸式阅读已开启' : '沉浸式阅读已关闭'});
+  },
+  /*
+    统一写入实验室设置。
+    注意：三个开关共用 storage 的 'lab' 键，任何一处写入都必须带上
+    全部字段，否则会把其它开关的值覆盖成 undefined（读回变 false）。
+  */
+  writeLab(){
+    storage.set({
+      key: 'lab',
+      value: JSON.stringify({
+        v: 3,
+        immerse: this.labImmerse,
+        keepAwake: this.labKeepAwake,
+        auto: this.labAuto,
+        hide: this.labHide,
+        info: this.labInfo
+      })
+    });
+  },
+  // 自动播放开关（v1.1.1）：开启后游玩界面才显示「自动」按钮
+  // 长按隐藏界面开关（v1.1.2）：开启后游玩界面长按可隐藏对话框与文字
+  toggleHideUI(){
+    this.labHide = !this.labHide;
+    this.writeLab();
+    prompt.showToast({message: this.labHide ? '长按隐藏界面已开启' : '长按隐藏界面已关闭'});
+  },
+
+  toggleAutoPlay(){
+    this.labAuto = !this.labAuto;
+    this.writeLab();
+    prompt.showToast({message: this.labAuto ? '自动播放已开启' : '自动播放已关闭'});
+  },
+  toggleInfoCapsule(){
+    this.labInfo = !this.labInfo;
+    this.writeLab();
+    if (this.labInfo) this.startInfoClock(); else this.stopInfoClock();
+    prompt.showToast({message: this.labInfo ? '信息胶囊已开启' : '信息胶囊已关闭'});
+  },
+  resetTutorial(){
+    storage.set({ key: 'tutorialDone', value: '' });
+    prompt.showToast({message: '教程已重置，下次进入游玩界面生效'});
+  },
+  toggleKeepAwake(){
+    this.labKeepAwake = !this.labKeepAwake;
+    this.writeLab();
+    var on = this.labKeepAwake;
+    brightness.setKeepScreenOn({
+      keepScreenOn: on,
+      fail: function(){ prompt.showToast({message: '本机不支持常亮'}); }
+    });
+    prompt.showToast({message: on ? '屏幕常亮已开启' : '屏幕常亮已关闭'});
+  },
+
+  // 打开开发者选项
+  openDev(){
+    if(this.chapters.length === 0){
+      // 苍之彼方 共通线章节，与 detail.ux 的 chapterList 保持同一顺序
+      this.chapters = ['b001','b002','b003','b003a','b004','b005','b006']
+    }
+    // 关键：先关闭设置页的旋转容器，再开子页面，避免两个 transform 层叠加导致整页位移
+    this.animating = false;
+    this.showText = '';
+    this.settingsPage = false;
+    this.devPage = true;
+  },
+  closeDev(){ this.devPage = false; this.settingsPage = true; },
+  // 跳到指定章节：detail 页用 protected.startChapter 接收
+  toChapter(idx){
+    this.devPage = false;
+    router.push({uri: 'pages/detail', params: {startChapter: idx+1}})
+  },
+
+  // 打开关于/提示页
+  showTips(){
+    this.tips = true;
+  },
+
+  /*
+    返回逻辑（同时服务点击事件与滑动事件）：
+    - 滑动事件会传入事件对象 a，且仅响应右滑(direction=='right')；
+    - 点击"返回"按钮时不传参，走 else 分支直接关覆盖层。
+  */
+  back(a){
+    // 滑动返回：只认原版的 right 方向，其它方向忽略
+    var bySwipe = a && a.direction;
+    if (bySwipe && a.direction != 'right') return;
+    var leaveSettings = false;
+    if(this.perfPage){
+      this.perfPage = false;
+      if(this.firstPerf){
+        this.firstPerf = false;
+        storage.set({ key: 'tips', value: JSON.stringify(61) });
+      } else {
+        this.settingsPage = true;
+      }
+      return
+    }
+    if(this.labPage){ this.labPage = false; this.settingsPage = true; return }
+    if(this.devPage){ this.devPage = false; this.settingsPage = true; return }
+    if(this.tips){ this.closeTips(); return }
+    if(this.recovery){ this.recovery = false; return }
+    if(this.colPage){ this.colPage = false; return }
+    if(this.settingsPage){ this.settingsPage = false; leaveSettings = true }
+    if(leaveSettings){
+      // 关键：停止预览动画，否则定时器继续跑会让页面重绘错位
+      this.animating = false;
+      this.showText = '';
+      this.index = 0;
+    }
+  },
+
+  /*
+    读取存档并进入游玩页：
+    - idx 为数字时表示存档下标；
+    - idx 为 'TE' 时表示进入 TRUE END 章节（detail 页 onInit 中特判）。
+  */
+  loadRecoveryData(idx){
+    router.push({
+      uri: `pages/detail`,
+      params:{load: idx}
+    })
+  },
+
+  /*
+    步进按钮回调（替代原 slider）
+    - 显示速度：20~60ms，越大越慢，步进 4；
+    - 文字大小：20~32px，步进 2；
+    - 改完立即重启预览动画，方便直观看到效果。
+  */
+  stepSpeed(dir){
+    /*
+      范围从 20~60/步进4 改为 10~150/步进10：
+      原范围太窄，40 和 60 肉眼几乎分不出，玩家会以为"调了没用"。
+    */
+    var v = this.settings.textSpeed + dir * 10;
+    if(v < 10) v = 10;
+    if(v > 150) v = 150;
+    // 同 stepSize：整体替换对象保证触发重渲染
+    this.settings = {
+      textSpeed: v,
+      textSize: this.settings.textSize,
+      logDisabled: !!this.settings.logDisabled,
+      autoSaveDisabled: !!this.settings.autoSaveDisabled
+    };
+    this.persistSettings();
+    this.restartPreview();
+  },
+  stepSize(dir){
+    var v = this.settings.textSize + dir * 2;
+    if(v < 20) v = 20;
+    if(v > 32) v = 32;
+    /*
+      整体替换 settings 对象而不是原地改属性：
+      Vela 的响应式对嵌套对象原地赋值不一定触发重渲染，
+      之前"调了没反应"就是这里——界面上数字不动，存进去的也是旧值。
+    */
+    this.settings = {
+      textSpeed: this.settings.textSpeed,
+      textSize: v,
+      logDisabled: !!this.settings.logDisabled,
+      autoSaveDisabled: !!this.settings.autoSaveDisabled
+    };
+    this.persistSettings();
+    this.restartPreview();
+  },
+  // 重启设置页预览动画（改了速度/字号后立即生效）
+  restartPreview(){
+    this.index = 0;
+    this.showText = '';
+    this.animating = true;
+    this.zhuzi();
+  },
+
+  /*
+    ===== 收集（结局图鉴）=====
+    兼容性设计：结局清单从 /common/endings.txt 读取，换作品只需换这个文件，
+    不必改本页代码。文件缺失或解析失败时用内置兜底表，保证界面不崩。
+    点亮记录存 storage 的 'endings' 键（id 数组），由 detail 页写入。
+  */
+  openCollect(){
+    this.loadEndingList();
+    this.colPage = true;
+  },
+  closeCollect(){
+    this.colPage = false;
+  },
+
+  // 读取结局清单 + 已点亮记录，组装成渲染列表
+  loadEndingList(){
+    var self = this;
+    // 先读点亮记录（storage 异步，读不到就按空处理）
+    storage.get({
+      key: 'endings',
+      success: function(data){
+        var got = [];
+        if(data){
+          try { got = JSON.parse(data) || []; } catch(e){ got = []; }
+        }
+        self.collected = got;
+        self.fetchEndingDefs(got);
+      },
+      fail: function(){
+        self.collected = [];
+        self.fetchEndingDefs([]);
+      }
+    });
+  },
+
+  /*
+    fetchEndingDefs：读结局定义。
+    注意用 txt 扩展名——快应用打包对 txt/json 的处理不一致，
+    与剧情文件统一成 txt，避免真机读不到（本次踩过的坑）。
+  */
+  fetchEndingDefs(got){
+    var self = this;
+    file.readText({
+      uri: '/common/endings.txt',
+      success: function(data){
+        var defs = null;
+        if(data && data.text){
+          try { defs = JSON.parse(data.text); } catch(e){ defs = null; }
+        }
+        self.applyEndingDefs(defs, got);
+      },
+      fail: function(){
+        self.applyEndingDefs(null, got);
+      }
+    });
+  },
+
+  applyEndingDefs(defs, got){
+    var list = [];
+    var title = '章节收集';
+    if(defs && defs.list && defs.list.length){
+      if(defs.title) title = defs.title;
+      list = defs.list;
+    } else {
+      // 内置兜底：苍之彼方 共通线（无个人线结局，仅章节完成记录）
+      list = [
+        { id: 'b001', name: '第1话 完' },
+        { id: 'b002', name: '第2话 完' },
+        { id: 'b003', name: '第3话 完' },
+        { id: 'b003a', name: '第3话After 完' },
+        { id: 'b004', name: '第4话 完' },
+        { id: 'b005', name: '第5话 完' },
+        { id: 'b006', name: '第6话 完（共通线通关）' }
+      ];
+    }
+    var out = [];
+    for(var i = 0; i < list.length; i++){
+      var it = list[i];
+      var got_it = false;
+      for(var k = 0; k < got.length; k++){
+        if(got[k] === it.id){ got_it = true; break; }
+      }
+      out.push({
+        id: it.id,
+        name: it.name || it.id,
+        no: 'No.' + (i + 1),
+        got: got_it
+      });
+    }
+    this.endingTitle = title;
+    this.endingList = out;
+  },
+
+  /*
+    zhuzi：设置页预览区的逐字动画（打字机效果）
+    - 每次递归追加 1 个字符，间隔为 settings.textSpeed；
+    - 用 var self = this + function 回调（Vela 兼容写法，不用箭头函数）；
+    - 打完一遍后若仍在设置页，2 秒后清空重来，形成循环预览；
+    - 动画的启停只看 animating 标志位（配合 onHide/onShow）。
+  */
+  zhuzi(){
+    var text = '苍之彼方的四重奏\n文字显示样本';
+    var self = this;
+    if (this.index < text.length){
+      this.showText += text.charAt(this.index);
+      this.index++;
+      this.timerId = setTimeout(function(){
+        if(self.animating) {
+          self.zhuzi()
+        }
+      }, this.settings.textSpeed)
+    }
+    else{
+      this.animating = false;
+      if(this.settingsPage){
+        this.timerId = setTimeout(function(){
+          if(self.settingsPage) {
+            self.index = 0;
+            self.showText = '';
+            self.animating = true;
+            self.zhuzi()
+          }
+        }, 2000);
+      }
+    }
+  },
+
+  // 保存设置到本地存储并提示
+  // 静默保存：供 −/+ 按钮即时写入，不弹提示（避免每按一下弹一次）
+  persistSettings(){
+    storage.set({
+      key: 'settings',
+      value: JSON.stringify(this.settings),
+      success: () => {},
+      fail: () => {},
+    })
+  },
+
+  saveSettings(){
+    storage.set({
+      key: 'settings',
+      value: JSON.stringify(this.settings),
+      success: () => {prompt.showToast({message: '保存成功'})},
+      fail:()=>{},
+    })
+  },
+
+  // 关闭提示页，并写入标记 61（下次启动不再强制弹出）
+  closeTips(){
+    this.tips = false;
+    storage.set({
+      key: 'tips',
+      value: JSON.stringify(61),
+      success: () => {},
+      fail:()=>{},
+    })
+  },
+}
+</script>
+
+<style>
+/*
+  ============================================================
+  样式部分
+  ============================================================
+*/
+/* 根容器：固定 336x480，超出部分裁掉 */
+.page {
+  position: relative;
+  width: 336px;
+  height: 480px;
+  overflow: hidden;
+}
+/* 全屏背景图 */
+.bg-img {
+  width: 336px;
+  height: 480px;
+}
+/*
+  主菜单按钮：72x72 正方形珊瑚粉圆角块。
+  按钮本体不旋转，位置用内联 style 的 left/top 控制
+  （left:4px 即横屏视角贴近底边）。
+*/
+.menu-btn {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  background-color: #5A6470;
+  border-radius: 10px;
+}
+/*
+  按钮文字：铺满整个 72x72 按钮后以中心(36,36)为原点旋转 90 度。
+  line-height:72px 保证旋转前垂直居中，旋转后即在横屏视角居中。
+  （之前"文字错位"就是因为用 flex 居中 + rotate 组合失效，
+   改为显式宽高 + transform-origin 中心点后修复。）
+*/
+.menu-btn-text {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  left: 0;
+  top: 0;
+  color: #FFFFFF;
+  font-size: 21px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 72px;
+  transform: rotate(90deg);
+  transform-origin: 36px 36px;
+}
+/* 深色半透明覆盖层（存档页/设置页通用底） */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  background-color: #1A1E24;
+}
+/*
+  返回按钮：必须 z-index:100 且在 DOM 中位于全屏 scroll 之后，
+  否则会被 scroll 盖住导致点击无响应。
+*/
+.back-btn {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 70px;
+  height: 40px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 100;
+}
+/* 浅色覆盖层（关于/提示页） */
+.overlay-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  background-color: #F2F2F2;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* 覆盖层内的滚动列表（存档列表） */
+.overlay-scroll {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+}
+/* 覆盖层标题 */
+.overlay-label {
+  width: 250px;
+  height: 50px;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+}
+/* 覆盖层通用大按钮（存档项等） */
+.overlay-btn {
+  width: 250px;
+  height: 55px;
+  background-color: #5A6470;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+}
+/* 设置页：纯色底（半透明太卡，统一改纯色） */
+.settings-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  background-color: #1A1E24;
+}
+/* 设置页：保存/退出小按钮 */
+.settings-btn {
+  position: absolute;
+  width: 72px;
+  height: 36px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+/* 设置页：滑杆标签 */
+.settings-label {
+  position: absolute;
+  font-size: 22px;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+/* 设置页：滑杆本体（宽度 276 = 336 - 30*2 边距） */
+/* 设置页：预览滚动区 */
+.preview-scroll {
+  position: absolute;
+  top: 240px;
+  left: 20px;
+  width: 296px;
+  height: 220px;
+  overflow: hidden;
+}
+/* 关于页：正文行 */
+.tips-text {
+  font-size: 22px;
+  color: #333333;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 12px;
+}
+/* 关于页：确定按钮 */
+.tips-btn {
+  width: 160px;
+  height: 50px;
+  background-color: #5A6470;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ===== 实验室 ===== */
+.lab-overlay {
+  background-color: #12161C;
+}
+/* 与游戏一致的横屏旋转：480x336 绕 (240,240) 旋转铺满 336x480 */
+.lab-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+}
+.lab-scroll {
+  width: 480px;
+  height: 336px;
+  flex-direction: column;
+  align-items: center;
+}
+.lab-title {
+  width: 100%;
+  height: 40px;
+  color: #FFFFFF;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 6px;
+}
+.lab-item {
+  width: 400px;
+  height: 62px;
+  margin-top: 10px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.lab-name {
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+.lab-desc {
+  color: #D8D8D8;
+  font-size: 17px;
+  text-align: center;
+  margin-top: 3px;
+}
+.lab-warn {
+  width: 440px;
+  color: #9AA0A8;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 14px;
+  margin-bottom: 8px;
+}
+
+
+/* ===== 设置页（横屏） ===== */
+.settings-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #14181E;
+}
+.set-row {
+  width: 480px;
+  height: 46px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4px;
+}
+.set-btn {
+  width: 190px;
+  height: 40px;
+  margin-left: 5px;
+  margin-right: 5px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+}
+.set-btn-sm {
+  width: 150px;
+  margin-left: 3px;
+  margin-right: 3px;
+}
+.set-label {
+  width: 440px;
+  color: #FFFFFF;
+  font-size: 16px;
+  text-align: left;
+  margin-top: 8px;
+}
+.set-preview {
+  width: 440px;
+  height: 70px;
+  margin-top: 8px;
+}
+
+
+/* ===== 首页存档页（横屏 2x2） ===== */
+.recovery-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0A0C10;
+}
+.rec-title {
+  width: 480px;
+  height: 34px;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.rec-area {
+  width: 480px;
+  height: 200px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.rec-scroll {
+  width: 440px;
+  height: 92px;
+  flex-direction: row;
+}
+.rec-row {
+  width: 424px;
+  height: 92px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.rec-item {
+  width: 200px;
+  height: 84px;
+  margin-left: 6px;
+  margin-right: 6px;
+  border-radius: 8px;
+  background-color: #5A6470;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.rec-name {
+  width: 196px;
+  color: #FFFFFF;
+  font-size: 21px;
+  font-weight: bold;
+  text-align: center;
+}
+.rec-sub {
+  width: 196px;
+  color: #D0D4DA;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 4px;
+}
+.rec-back {
+  width: 200px;
+  height: 38px;
+  margin-top: 8px;
+  background-color: #3A3F46;
+  border-radius: 8px;
+  color: #C8CCD2;
+  font-size: 17px;
+  text-align: center;
+}
+
+
+/* ===== 开发者选项（横屏） ===== */
+.dev-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0A0C10;
+}
+.dev-title {
+  width: 480px;
+  height: 32px;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+.dev-scroll {
+  width: 480px;
+  height: 240px;
+  flex-direction: column;
+  align-items: center;
+}
+.dev-btn {
+  width: 200px;
+  height: 40px;
+  margin-top: 6px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 17px;
+  text-align: center;
+}
+.dev-back {
+  width: 200px;
+  height: 36px;
+  margin-top: 8px;
+  background-color: #3A3F46;
+  border-radius: 8px;
+  color: #C8CCD2;
+  font-size: 16px;
+  text-align: center;
+}
+
+
+/* ===== 关于页（横屏） ===== */
+.tips-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #14181E;
+}
+.tips-title {
+  width: 440px;
+  color: #FFFFFF;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.tips-line {
+  width: 440px;
+  color: #D8DCE2;
+  font-size: 18px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+
+.tips-ver {
+  width: 440px;
+  color: #8FB8D8;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.tips-note {
+  width: 440px;
+  color: #A8B0BA;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 4px;
+}
+.tips-warn {
+  width: 440px;
+  color: #E07A7A;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* ===== 收集页（结局图鉴，横屏 480x336 旋转容器） ===== */
+.col-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #14181E;
+  padding-top: 14px;
+}
+.col-title {
+  width: 440px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+/* 结局列表：可上下滑动，容纳任意数量结局 */
+.col-scroll {
+  width: 452px;
+  height: 202px;
+  flex-direction: column;
+  align-items: center;
+}
+/* 每个结局一行，固定高度保证多行也整齐 */
+.col-item {
+  width: 440px;
+  height: 36px;
+  margin-top: 4px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background-color: #3A4149;
+  border-radius: 8px;
+}
+/* 已解锁的结局名：字号适中，自动换行，不超出 420px 宽 */
+.col-name {
+  width: 420px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  lines: 2;
+  text-overflow: ellipsis;
+}
+.col-name-off {
+  color: #7A828C;
+}
+/* 未解锁：纯灰色矩形（无文字，只放编号在角落） */
+.col-lock {
+  width: 440px;
+  height: 36px;
+  background-color: #565D66;
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.col-lock-no {
+  color: #7A828C;
+  font-size: 14px;
+  text-align: center;
+}
+.col-progress {
+  width: 440px;
+  color: #8FB8D8;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 8px;
+}
+.col-back {
+  width: 190px;
+  height: 38px;
+  margin-top: 8px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ===== 设置页：速度/字号步进按钮 ===== */
+.set-step {
+  width: 56px;
+  height: 38px;
+  margin-left: 6px;
+  margin-right: 6px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+.set-label2 {
+  width: 300px;
+  color: #FFFFFF;
+  font-size: 17px;
+  text-align: center;
+}
+
+
+/* ===== 信息胶囊（横屏左上角 190x50 大圆角矩形） ===== */
+/* 未旋转的布局盒完全在 336x480 内（x 138~328, y 198~248），
+   旋转 90° 后视觉落在 x 278~328、y 8~198，避免撑出可滚动区域 */
+.info-capsule {
+  position: absolute;
+  left: 138px;
+  top: 198px;
+  width: 190px;
+  height: 50px;
+  transform: rotate(90deg);
+  transform-origin: 190px 0px;
+  border-radius: 25px;
+  background-color: rgba(90, 100, 112, 0.45);
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.info-time {
+  width: 96px;
+  height: 50px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 50px;
+}
+
+.info-battery {
+  width: 72px;
+  height: 50px;
+  margin-left: 6px;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 50px;
+}
+</style>

@@ -1,0 +1,7 @@
+{
+  "name": "com.18sxb.aokana",
+  "version": "1.0.0",
+  "description": "苍之彼方的四重奏 手环移植",
+  "engines": { "node": ">=8.10" },
+  "scripts": { "build": "aiot build", "release": "aiot release" }
+}

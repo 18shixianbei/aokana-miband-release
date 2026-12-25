@@ -1,0 +1,9494 @@
+//@TITLE 蒼の彼方のフォーリズム第４話
+//======================================
+//蒼の彼方のフォーリズム
+//======================================
+//概要　：第４話
+//ルート：共通
+//======================================
+//執筆　：木緒なち・陸奥竜介
+//--------------------------------------
+//備考　：４／２９木緒なち修正
+//　　　：５／６木緒なち修正
+//　　　：５／１３　誤字脱字修正、同時台詞修正など：大熊
+//　　　：５／１５　指摘部分修正・追記など：木緒
+//　　　：５／１５　チェック後・指摘部分修正・追記など：木緒
+//　　　：５／１６　スクリプト関連で修正：大熊
+//　　　：６／１２　みさき収録時修正適用など：大熊
+//　　　：６／１６　真白収録時修正適用など：大熊
+//======================================
+#include	Includebs5.h
+title ■第四話■
+//■■↑スクリプト用コメントアウト。台本ではこの行含め無視されます。
+//■■「;;」「」は台本非表示コメントアウトです。通常は「//」を使用してください
+
+
+ep04_start:
+
+//背景：部室
+scene BG33D_s01 TIME:1000
+bgm0 BGM14
+
+我们久奈滨学院空竞部会在活动室定期召开会议。
+
+今天训练之前，我把众人聚集了起来。
+
+bustshot0 madA01S+madH01Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00124
+【窗果】：「给。直线时间、左右转弯、上升下降、钟摆动作、高悠悠、低悠悠，昨天总结的各种东西都在这里」
+
+bustshot0 madA01S+madH03Sa TIME:200
+【晶也】：「嗯。多谢」
+
+bustshot0 madA01S+madH02Sa TIME:200
+voice0	MADOKA_00125
+【窗果】：「之前我学到了，要把能当做数据分析的东西全都记录下来」
+
+【晶也】：「哦，是那次集训时学到的吗」
+
+bustshot0 +madH03Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00126
+【窗果】：「对对，在高藤的那次。我会努力记录的，你可要好好利用哦」
+
+【晶也】：「嗯，一定会发挥作用的」
+
+//この部分の呼称が変わっているのはギャグとしてです
+
+se0 SE012_001
+bustshot0 +madH29Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00127
+【窗果】：「讨厌，晶也你真是可靠呢……都让人有点心动了」
+
+//ここで窓果の呼称についてひとネタ入れています
+
+【晶也】：「先不说这个，有件事情我有点在意」
+
+bustshot0 +madH17Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00128
+【窗果】：「什么～？」
+
+//【晶也】
+//「いや、窓果だけはそういや、
+//　いつもは俺のことを日向って名字で呼ぶよなと思って」
+
+//9/6修正済　おおくま
+【晶也】：「没什么，只是想到，平时总是用我的姓“日向”来叫我的，只有窗果你一个人」
+
+虽然没有强制规定，但大家平时都用名字来互相称呼，所以我有点好奇，为何只有窗果一个人用我的姓来叫我。
+
+bustshot0 madA01M+madH07Mb X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00129
+【窗果】：「哎，什么意思，怎么在这个时候提这件事，难道是想攻略我？」
+
+//ＳＥ：バシッ（ツッコミ音）
+se0 SE012_119
+bustshot0 erase TIME:0
+quake LEVEL:10 VECTOR:4
+voice0	MADOKA_00130
+【窗果】：「啊好痛！」
+
+@DisableWindow
+bustshot0 madA01S+madH30Sa X:0 ORDER:10 TIME:600 Y:180 IX:0 IY:400
+@EnableWindow
+voice0	MADOKA_00131
+【窗果】：「喂——！弹额头的时候，不许瞄准我额头上没有头发挡住的地方！」
+
+【晶也】：「没什么，只是觉得这里刚好适合敲。……说回刚才的话题，其实也没什么特别的含义啦」
+
+bustshot0 +madH05Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00132
+【窗果】：「是啊，感觉这样比较好叫，就一直这样叫了」
+
+//変にクネクネした感じで、かわいいキャラを作って
+
+bustshot0 +madH27Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00133
+【窗果】：「啊，不过呢，如果你一定要我叫你晶也的话，也不是不行呀……？」
+
+【晶也】：「叫日向就行了」
+
+bustshot0 +madH30Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00134
+【窗果】：「你至少考虑一下啊！」
+
+@DisableWindow
+bustshot0 erase TIME:400 X:200
+@EnableWindow
+窗果的认真劲一秒钟也没法保持，于是我干脆地从她身上撇开了目光。
+
+成员们刚刚聚集起来，三三两两凑在一块讲着自己感兴趣的话题。
+
+@DisableWindow
+.bustshot0 asuA03S+asuH36Sa X:240 ORDER:10 TIME:600 Y:180// IX:0 IY:180
+.bustshot1 masA03S+masH37Sa X:-240 ORDER:20 TIME:600 Y:180// IX:-480 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00703
+【明日香】：「哎～魔大大４已经出了啊～」
+
+voice0	MASHIRO_00270
+【真白】：「正好是今天发售哦。咦，明日香学姐，你玩过３吗？」
+
+bustshot0 +asuH06Sa TIME:200
+voice0	ASUKA_00704
+【明日香】：「没有，我不怎么玩游戏。但是见到过广告，感觉好厉害」
+
+明日香和真白似乎在聊游戏的话题。
+
+不过，魔大大这个莫名其妙的名字就不能改改吗。
+
+虽然估计也就是个简称。
+
+//----------------------------------
+//この部分真白収録時に変更
+//変更前
+//voice0	ASUKA_00705 
+
+//voice0	MASHIRO_00271
+//【真白】
+//「う……」
+
+//voice0	MASHIRO_00272
+//【真白】
+//「え、え～っと……わたしもあんまり？」
+
+//以下変更部分
+//----------------------------------
+
+bustshot0 +asuH36Sa TIME:200
+voice0	ASUKA_00705
+【明日香】：「真白，你是不是喜欢玩游戏？」
+
+bustshot1 +masH05Sa TIME:200
+voice0	MASHIRO_00271
+【真白】：「嗯……算是比较喜欢吧」
+
+//MASHIRO_00272　は欠番です
+
+bustshot0 +asuH01Sa TIME:200
+voice0	ASUKA_00706
+【明日香】：「是嘛」
+
+bustshot1 +masH05Sa TIME:200
+//#VoiceNumber:真白:00273
+voice0	MASHIRO_00273
+【真白】：「是、是的……」
+
+@DisableWindow
+.bustshot0 erase TIME:400 X:240
+.bustshot1 erase TIME:400 X:0
+.bustshot2 sioA01S+sioH01Sd X:240 ORDER:10 TIME:400 Y:180// IX:0 IY:180
+.bustshot3 aoiA02S+aoiH01Sd X:-240 ORDER:20 TIME:400 Y:180// IX:-480 IY:180
+execute
+@EnableWindow
+voice0	SHION_00172
+【紫苑】：「——老师，我可以把健身器材拿到这里来吗？」
+
+voice0	AOI_00191
+【葵】：「平时收好就行。要是被乱放着的哑铃绊倒受了伤，那就太糟心了吧」
+
+bustshot2 +sioH04Sd TIME:200
+voice0	SHION_00173
+【紫苑】：「我会小心的！谢谢老师！」
+
+@DisableWindow
+bustshot2 +sioH01Sd X:0 ORDER:10 TIME:200 Y:180
+.bustshot2 X:>@120 Z:100 TIME:200
+.bustshot3 X:>@240 Z:100 TIME:400
+.bustshot1 misA03M+misH46Ma X:-360 ORDER:30 TIME:400 Y:180 IX:-360 IY:280
+execute
+@EnableWindow
+voice0	MISAKI_00368
+【美咲】：「啊，那我要不要把家里放不下的……」
+
+@DisableWindow
+.bustshot3 +aoiH09Sd TIME:200
+.bustshot1 +misH25Ma TIME:200
+execute
+bustshot1 X:<@40 TIME:100
+bustshot1 X:<@40 TIME:100
+@EnableWindow
+voice0	MISAKI_00369
+【美咲】：「……把感觉能派上用场的平衡球拿过来呢～」
+
+.bustshot3 +aoiH04Sd TIME:200
+.bustshot1 +misH39Ma TIME:200
+execute
+voice0	AOI_00192
+【葵】：「都不小心说出真话了，还能毫不犹豫地说下去……真不愧是鸢泽」
+
+.bustshot2 +sioH07Sd TIME:200
+.bustshot1 +misH22Ma TIME:200
+execute
+voice0	SHION_00174
+【紫苑】：「不过平衡球说不定真的会有用」
+
+@DisableWindow
+bustshot1 +misH03Ma TIME:200
+bustshot1 ^20
+bustshot1 ^20
+@EnableWindow
+voice0	MISAKI_00370
+【美咲】：「对吧～？来锻炼核心力量吧」
+
+//ＳＥ：手を打つ
+se0 SE002_048C2
+【晶也】：「好了，大家不要闲聊了，看这边。现在开始会议——」
+
+
+scene erase TIME:1000
+bgm0 fadeout TIME:1000
+se0 stop
+voice0 stop
+@DisableWindow
+@DisableMouseCursor
+wait TIME:600
+bgm0 BGM07
+scene AKECGEX02A_s04 TIME:1000//４話サブタイ表示
+wait TIME:2000
+scene erase TIME:1000
+
+//背景：ＣＧ
+
+scene VCG13_1 TIME:800
+@EnableMouseCursor
+@EnableWindow
+
+【晶也】：「最近，我明显能感到大家的训练动力越来越高了」
+
+黄金周过完之后就有这种趋势了。
+
+虽然集训之前我相当不安，但从结果上来说，与高藤的联合集训带来了良好的刺激和实际体验。
+
+voice0	MISAKI_00371
+【美咲】：「太好了太好了」
+
+……虽然某些人还是一如既往。
+
+【晶也】：「身为教练，我也非常高兴。我想，你们的训练成果反映到成绩上也只是时间问题了」
+
+【晶也】：「我们的目标是在县大赛中进入八强，今后请大家保持这个劲头继续努力」
+
+voice0	ASUKA_00707
+【明日香】：「好的！」
+
+voice0	SHION_00175
+【紫苑】：「喔！」
+
+现在回答得很有精神的，都是状态特别好的选手。
+
+他们的干劲也会反映在这些细微之处。不对，这样擅自认定的话，对默默努力的人就太不礼貌了。
+
+voice0	MADOKA_00135
+【窗果】：「好了好了，社团经理有话要说」
+
+【晶也】：「经理，请」
+
+voice0	MADOKA_00136
+【窗果】：「嗯，虽然刚才教练是这样说的，但马上就要进入考试前一周了」
+
+【晶也】：「……啊，对哦」
+
+voice0	MADOKA_00137
+【窗果】：「你忘了吗？」
+
+【晶也】：「月初我安排好了一个月的训练日程，所以应该记得才对」
+
+但每天的社团活动变得越来越开心，我一不小心就忘了这件事。
+
+voice0	ASUKA_00708
+【明日香】：「那个……」
+
+【晶也】：「嗯？」
+
+voice0	ASUKA_00709
+【明日香】：「到了考试前一周，会怎么样呢？」
+
+voice0	MASHIRO_00274
+【真白】：「我也不太懂」
+
+转学过来的明日香和新入学的真白，自然不清楚每个学年的第一次定期考试。
+
+【晶也】：「期中考试前３天，期末考试前４天开始，社团活动会暂时停止」
+
+voice0	MASHIRO_00275
+【真白】：「啊，原来有这种规定啊」
+
+voice0	SHION_00176
+【紫苑】：「毕竟久奈滨是一所普通学校啊。有体育特招生的高藤可能就不一样了吧」
+
+voice0	ASUKA_00710
+【明日香】：「嗯～有点遗憾，但也只能忍耐一阵子了。学习也是很重要的」
+
+voice0	AOI_00193
+【葵】：「不，在这所学校，学习才是你们的正事。我不是不能理解你们快乐的心情，但如果弄错主次顺序的话，可是会吃苦头的」
+
+voice0	ASUKA_00711
+【明日香】：「吃苦头……？」
+
+voice0	AOI_00194
+【葵】：「对。如果正式考试和补考都不及格的话，在下一次考试及格之前，都不能参加社团活动了」
+
+quake LEVEL:10 VECTOR:4
+voice0	ASUKA_00712
+【明日香】：「咦——！？」
+
+voice0	MASHIRO_00276
+【真白】：「真的吗！？」
+
+voice0	AOI_00195
+【葵】：「学生手册上也写着呢。你们至少好好读个一次吧」
+
+【晶也】：「我来看看」
+
+voice0	MISAKI_00372
+【美咲】：「让我看看让我看看」
+
+voice0	MASHIRO_00277
+【真白】：「美、美咲学姐，要看学生手册的话，我这里也有……！」
+
+voice0	MISAKI_00373
+【美咲】：「啊，还真是」
+
+voice0	MASHIRO_00278
+【真白】：「唔……！」
+
+voice0	ASUKA_00713
+【明日香】：「话说，你们也不知道吗？」
+
+voice0	MISAKI_00374
+【美咲】：「我之前又没参加过社团活动，这些跟我没关系嘛」
+
+voice0	ASUKA_00714
+【明日香】：「但你好像一点也不吃惊呀」
+
+voice0	MISAKI_00375
+【美咲】：「反正我又没有不及格过，所以也跟我没关系吧」
+
+voice0	MADOKA_00138
+【窗果】：「原来真的有这种规定啊？」
+
+她们理所当然地点着头。
+
+而在另一边——
+
+voice0	ASUKA_00715
+【明日香】：「呜……」
+
+voice0	MASHIRO_00279
+【真白】：「…………」
+
+voice0	SHION_00177
+【紫苑】：「只要有干劲，什么困难都能解决！车到山前必有路！」
+
+不知是不是我的错觉，似乎也有些人像泄了气的皮球似的萎缩了下去，还有些人则慌张了起来。
+
+我大致清楚成员们的成绩好坏了。
+
+【晶也】：「不过啊，这样的话，是不是找个时间开开学习会比较好？」
+
+voice0	ASUKA_00716
+【明日香】：「这样好像会很有意思！」
+
+【晶也】：「不，学习会太有意思了也不对劲吧」
+
+如果是觉得学习本身有意思的话，那倒没什么，但这种人本来就不可能不及格吧。
+
+//自分で言ってて盛り上がっている感じです
+voice0	MASHIRO_00280
+【真白】：「我会跟随在美咲学姐左右的，如果学姐能手把手教我的话就太……哎呀！」
+
+voice0	MISAKI_00376
+【美咲】：「有些人好像很喜欢开学习会，但这样真的有效果吗？难道不是集体逃避现实吗？」
+
+voice0	MASHIRO_00281
+【真白】：「呜……被你这么一说……」
+
+voice0	SHION_00178
+【紫苑】：「不，一对一的话效率不是很好吗？补习班也采用了这种方式吧」
+
+voice0	MADOKA_00139
+【窗果】：「所以说，是一・对・一哦」
+
+【晶也】：「窗果你在想什么呢。这话没什么奇怪的吧」
+
+我怀疑她的脑子有点问题。
+
+voice0	MISAKI_00377
+【美咲】：「好吧，如果晶也一定要开学习会的话，我倒是无所谓啦——」
+
+voice0	MASHIRO_00282
+【真白】：「……」
+
+【晶也】：「就是说你会听我这个教练的话对吧。真白，你也明白了的话就别瞪我了」
+
+我感到一股锐利的视线射来，于是解释了一番，但听起来就像在找借口一样。
+
+
+//背景：部室
+
+scene BG33D_s01 TIME:1000
+【晶也】：「这些事情就等到临近考试的时候再说」
+
+除此之外，应该还有其它事情要说来着……唔……我好像在哪记过笔记……？
+
+【晶也】：（唔……对了）
+
+bgm0 fadeout TIME:1500
+
+对了，我想起来了。我是打算建议真白换一种飞行风格来着。
+
+我想起来了自己打算说什么，但又出现了新的问题。
+
+bustshot0 masB03S+masH28Sa X:0 ORDER:90 TIME:400 Y:180
+bgm0 BGM03
+voice0	MASHIRO_00283
+【真白】：「…………」
+
+该怎么说呢，现在不太适合说这个。
+
+这是个比较敏感的话题，所以我希望能找个合适的时机说。
+
+总之，先看看她的心情如何吧。
+
+【晶也】：「真白」
+
+bustshot0 +masH29Sa TIME:200
+voice0	MASHIRO_00284
+【真白】：「嗯，怎么了」
+
+她的回答极为冷静，没有什么特别之处。
+
+但我为什么会感到有点冷冰冰的呢。
+
+不，我很清楚是为什么。十有八九和美咲有关。
+
+【晶也】：「刚才说的事情，如果你愿意的话，我来辅导你学习怎么样？」
+
+bustshot0 +masH24Sa TIME:200
+voice0	MASHIRO_00285
+【真白】：「不必了。我还不至于需要麻烦学长」
+
+【晶也】：「好吧」
+
+看样子，现在和她谈话也得不到理想的结果。
+
+总之今天先想办法让真白心情好转……
+
+【晶也】：「嗯？」
+
+//ここの一連の明日香の『じっ』関連、
+//すべて口に出して喋らせてください（木緒）
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 asuB03S+asuH01Sa X:-620 ORDER:20 TIME:400 Y:180 IX:-720 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00717
+【明日香】：「……（盯）」
+
+明日香？
+
+@RegisterRouteInfo 120, 0, 2000
+@StartMovementOfBSByRouteInfo 1
+voice0	ASUKA_00718
+【明日香】：「……（盯～）」
+
+【晶也】：「呃，怎么了？」
+
+这种仿佛期待着什么的视线是怎么回事？
+
+bustshot1 asuA03S+asuH12Sa TIME:200
+@RegisterRouteInfo 200, 0, 2400
+@StartMovementOfBSByRouteInfo 1
+voice0	ASUKA_00719
+【明日香】：「……盯～～～）」
+
+【晶也】：「明日香，有什么事吗？」
+
+voice0	ASUKA_00720
+【明日香】：「…………」
+
+bustshot1 asuA03S+asuH26Sa TIME:200
+voice0	ASUKA_00721
+【明日香】：「没什么」
+
+咦，这次怎么又显得有点不高兴？突然怎么了啊！？
+
+//棒読みで、ちょっと明日香っぽい言い方で
+
+.bustshot1 X:>@280 TIME:200 Z:100
+.bustshot2 madA01M+madH07Ma X:-360 ORDER:30 TIME:200 Y:180 IX:-360 IY:280
+execute
+voice0	MADOKA_00140
+【窗果】：「你都不问问我需不需要辅导吗——」
+
+bustshot1 +asuH13Sb TIME:200
+bustshot1 quake VECTOR:4 LEVEL:5
+voice0	ASUKA_00722
+【明日香】：「～窗、窗果」
+
+【晶也】：「啊？」
+
+@DisableWindow
+.bustshot1 erase TIME:200//400 X:480
+.bustshot2 erase TIME:200//400 X:-120
+execute
+bustshot3 misA03S+misH39Sa X:0 ORDER:40 TIME:400 Y:180 IX:0 IY:260
+@EnableWindow
+voice0	MISAKI_00378
+【美咲】：「好了好了，晶也。别再出洋相了，去训练吧」
+
+美咲站了起来，拍了拍我的肩膀。
+
+//無言で息を吐く。表情ちょっと怒り顔で
+.bustshot3 X:<@280 TIME:200 Z:100
+.bustshot0 masA03M+masH09Ma X:240 ORDER:90 TIME:200 Y:180 IX:240 IY:260
+execute
+voice0	MASHIRO_00286
+【真白】：「…………」
+
+【晶也】：「喂喂……」
+
+我明明想让真白的心情好转，结果却好像突然让她的心情变得更糟了，真是搞不明白。
+
+也罢，暂时不想这个了。
+
+【晶也】：「你说得对。先去训练吧」
+
+要对真白说的话，等到她心情好点的时候再说吧。
+
+不过我也不知道那会是什么时候。
+
+bgm0 fadeout TIME:1500
+
+//背景：青空
+scene BG00A_s02 TIME:1000
+
+//背景：練習場
+
+@DisableWindow
+scene BG10A_s02 TIME:600
+streamse0 SE009_002L
+se0 SE013_108
+bustshot0 masB07S+masH46Sa X:0 ORDER:90 TIME:1400 Y:180 IX:180 IY:-60
+bustshot0 masA07S+masH18Sa X:0 ORDER:90 TIME:0 
+se0 SE002_004
+bustshot0 X:<@0 Y:@40 TIME:400
+@EnableWindow
+voice0	MASHIRO_00287
+【真白】：「呃……痛！」
+
+@DisableWindow
+se0 SE013_108
+.bustshot0 erase TIME:200
+.bustshot1 misB07S+misH48Sa X:240 ORDER:10 TIME:400 Y:180 IX:240 IY:60
+execute
+@EnableWindow
+voice0	MISAKI_00379
+【美咲】：「嗯？」
+
+bgm0 BGM39
+@DisableWindow
+se1 SE013_108
+bustshot2 asuA07S+asuH16Sa X:-240 ORDER:20 TIME:400 Y:180 IX:-240 IY:60
+@EnableWindow
+voice0	ASUKA_00723
+【明日香】：「真白？」
+
+
+飞行训练告一段落，选手们降落到了沙滩上。
+
+真白却突然蹲了下来。
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot0 masA07S+masH18Sa X:0 ORDER:90 TIME:400 Y:180 IX:0 IY:240
+execute
+@EnableWindow
+voice0	MASHIRO_00288
+【真白】：「好痛……」
+
+@DisableWindow
+.bustshot0 X:>@240 TIME:200
+.bustshot3 sioA03S+sioH09Sd X:-240 ORDER:30 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	SHION_00179
+【紫苑】：「日向！窗果！你们过来一下！」
+
+streamse1 SE011_106L
+【晶也】：「怎么了！？」
+
+我从学长的声音中听出事态严重，于是慌忙跑了过去。
+
+@DisableWindow
+streamse1 fadeout TIME:500
+.bustshot0  X:<@240 TIME:1600
+.bustshot3 erase TIME:200 X:-480
+execute
+bustshot0 +masH15Sa TIME:200
+execute
+@EnableWindow
+voice0	MASHIRO_00289
+【真白】：「我着地的时候不小心晃了一下，结果脚就扭到了」
+
+@DisableWindow
+.bustshot0 X:>@140 TIME:200
+.bustshot4 madA01S+madH08Sa X:-120 ORDER:40 TIME:400 Y:180 IX:-320 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00141
+【窗果】：「让我看看。能脱掉反重力鞋吗？」
+
+bustshot0 +masH18Sa TIME:200
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	MASHIRO_00290
+【真白】：「嗯。嗯……好痛……！」
+
+voice0	MADOKA_00142
+【窗果】：「加油。我拿着这边」
+
+voice0	MASHIRO_00291
+【真白】：「唔嗯……」
+
+穿脱反重力鞋的感觉，和滑雪靴有些相似。
+
+所以在旁人看来，与其说“脱掉”，不如说“卸下”才更加贴切。
+
+//ＳＥ：
+se0 SE013_138
+脱掉外形夸张的反重力鞋后，真白纤细白皙的腿就露了出来。
+
+bustshot0 +masH15Sb TIME:200
+voice0	MASHIRO_00292
+【真白】：「呃，那个……」
+
+.bustshot0 X:>@240 Z:100 TIME:200
+.bustshot4 X:>@240 Z:100 TIME:200
+.bustshot2 misA07S+misH31Sa X:-360 ORDER:30 TIME:200 Y:180 IX:-600 IY:180
+execute
+voice0	MISAKI_00380
+【美咲】：「男生向右转——」
+
+@DisableWindow
+.bustshot0 erase TIME:600 X:-100
+.bustshot2 erase TIME:200 X:-640
+.bustshot4 erase TIME:600 X:-360
+execute
+bustshot3 sioA03S+sioH08Sd X:0 ORDER:10 TIME:400 Y:180 IX:240 IY:180
+execute
+@EnableWindow
+我和学长被美咲催促着转向另一边。
+
+【晶也】：「我们又不会什么奇怪的想法」
+
+bustshot3 +sioH09Sd TIME:200
+voice0	SHION_00180
+【紫苑】：「总之，有坂就先交给窗果照顾吧。她的处理应该不会有错的」
+
+……虽说这话确实没错啦。
+
+在这种地方，我也感觉到了自己对他人理解的不足。
+
+@DisableWindow
+bustshot3 erase TIME:400 X:240
+.bustshot0 masA07S+masH18Sa X:140 ORDER:40 TIME:400 Y:220 IX:-120 IY:220
+.bustshot1 madA01S+madH08Sa X:-120 ORDER:30 TIME:400 Y:180 IX:-360 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00143
+【窗果】：「我也不是医生，没办法诊断得很清楚」
+
+voice0	MADOKA_00144
+【窗果】：「不过呢，看来没有内出血，肌肉和血管应该没有受到损伤吧」
+
+bustshot1 +madH17Sa TIME:200
+voice0	MADOKA_00145
+【窗果】：「有没有痛得难以忍受？」
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00293
+【真白】：「没有，虽然现在还是有些胀痛，但也没痛到那个地步……」
+
+bustshot1 +madH23Sa TIME:200
+voice0	MADOKA_00146
+【窗果】：「这样的话，也不用担心骨折、骨裂，还有韧带损伤断裂之类的问题了吧？」
+
+//台詞後半は、振り返って晶也の方に向けて言っています
+voice0	MADOKA_00147
+【窗果】：「但还是去一趟医院比较保险。怎么样，还是说让各务老师看看就行了？」
+
+【晶也】：「…………」
+
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 madA01L+madH20La X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:280
+execute
+@EnableWindow
+voice0	MADOKA_00148
+【窗果】：「日向同学——？我是在问你呀——」
+
+bustshot2 madA01S+madH20Sa TIME:200
+【晶也】：「啊，不好意思」
+
+bustshot2 +madH23Sa TIME:200
+voice0	MADOKA_00149
+【窗果】：「怎么了？」
+
+【晶也】：「没什么，只是没想到你这个经理当得还挺到位，所以有点惊讶」
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+.bustshot2 X:>@240 TIME:400
+.bustshot3 sioA03S+sioH05Sd X:-240 ORDER:10 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	SHION_00181
+【紫苑】：「嗯。确实挺意外的」
+
+bgm0 BGM11
+bustshot2 +madH20Sa TIME:200
+voice0	MADOKA_00150
+【窗果】：「喂，你们这么说也太没礼貌了吧——」
+
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot1 asuA07M+asuH46Ma X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:260
+execute
+bustshot1 quake VECTOR:4 LEVEL:5
+
+voice0	ASUKA_00724
+【明日香】：「窗果你好厉害！」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot0 asuA07S+asuH46Sa X:240 ORDER:10 TIME:400 Y:180 Z:100 IX:0 IY:180 IZ:0
+.bustshot2 madA01M+madH25Ma X:-240 ORDER:30 TIME:400 Y:180 IX:-360 IY:280
+execute
+@EnableWindow
+voice0	MADOKA_00151
+【窗果】：「哼哼哼。高藤的集训我也是参加了的，可不要以为只有你们进步了」
+
+bustshot2 +madH25Ma TIME:200
+voice0	MADOKA_00152
+【窗果】：「从计分方法到按摩，从处理伤势到洗衣服的方法，我全都学习了！」
+
+@DisableWindow
+bustshot0 asuB07S+asuH03Sa TIME:200
+bustshot0 ^20
+@EnableWindow
+voice0	ASUKA_00725
+【明日香】：「太厉害了！」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot1 madA01L+madH29Lc X:0 ORDER:30 TIME:200 Y:180 IX:0 IY:280
+execute
+bustshot1 quake VECTOR:4 LEVEL:1
+@EnableWindow
+se0 SE002_019
+voice0	MADOKA_00153
+【窗果】：「因为我知道，大部分问题只需要上网搜索一下就能解决了！」
+
+@DisableWindow
+.bustshot0 asuA07S+asuH46Sa X:360 ORDER:10 TIME:400 Y:180 Z:150 IX:600 IY:180 IZ:150
+.bustshot3 sioA03S+sioH26Sd X:-360 ORDER:20 TIME:400 Y:180 Z:150 IX:-600 IY:180 IZ:150
+execute
+@EnableWindow
+【晶也】：「…………」
+
+voice0	SHION_00182
+【紫苑】：「…………」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot4 asuA07M+asuH49Ma X:360 ORDER:10 TIME:400 Y:240 IX:360 IY:320
+execute
+@EnableWindow
+voice0	ASUKA_00726
+【明日香】：「啊，还真的拿着手机……」
+
+.bustshot1 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot4 erase TIME:200
+.bustshot0 misB07S+misH32Sa X:0 ORDER:20 TIME:200 Y:180
+execute
+voice0	MISAKI_00381
+【美咲】：「……算了，毕竟她处理得很快，这样就够了吧」
+
+@DisableWindow
+.bustshot0 X:>@240 TIME:400
+.bustshot2 madA01S+madH26Sc X:-240 ORDER:30 TIME:200 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00154
+【窗果】：「美咲说得不错！」
+
+@DisableWindow
+.bustshot0 erase TIME:400 X:480
+.bustshot2 erase TIME:400 X:0
+.bustshot3 masA07S+masH15Sa X:0 ORDER:90 TIME:400 Y:180 IX:-240 IY:180
+execute
+@EnableWindow
+bustshot3 change +masH16Sa TIME:100
+voice0	MASHIRO_00294
+【真白】：「那个，现在我该怎么办……啊好痛」
+
+@DisableWindow
+.bustshot3 X:<@240 TIME:100
+.bustshot1 madA01S+madH18Sa X:240 ORDER:30 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00155
+【窗果】：「啊，抱歉抱歉——」
+
+虽然有很多让人感到遗憾之处，但要说的话，这样也确实很有窗果的作风。
+
+bustshot1 +madH17Sa TIME:200
+voice0	MADOKA_00156
+【窗果】：「日向同学，让各务老师给她看看就行了吧？」
+
+【晶也】：「不，她虽然能帮忙处理伤势，但没法代替医生诊断。还是先去看医生吧」
+
+bustshot1 +madH20Sa TIME:200
+voice0	MADOKA_00157
+【窗果】：「真白，你带着保险证吗？应该没带吧。那就得回去拿一下了……」
+
+【晶也】：「那我去吧。窗果你陪着真白」
+
+bustshot3 +masH15Sa TIME:200
+voice0	MASHIRO_00295
+【真白】：「啊、没事的，我的伤没那么严重，不用去医院。只是稍微扭了一下而已」
+
+【晶也】：「可是……」
+
+voice0	MASHIRO_00296
+【真白】：「谢谢你们担心我」
+
+voice0	MASHIRO_00297
+【真白】：「我不希望社团因为我而中止训练，那就太过意不去了……」
+
+【晶也】：「…………」
+
+真白说的这些我也不是不能理解。
+
+有事要麻烦别人的话，当然会希望尽量少占用一些别人的时间。
+
+但如果在这种问题上掉以轻心，搞不好可能会有伤势加重的危险。
+
+【晶也】：「真白」
+
+我静静吐出一口气，望着真白的眼睛。
+
+然后语重心长地对她说。
+
+【晶也】：「去医院吧」
+
+.bustshot1 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot2 masA07M+masH22Ma X:0 ORDER:90 TIME:200 Y:180 IX:0 IY:260
+execute
+voice0	MASHIRO_00298
+【真白】：「不要」
+
+.bustshot2 masA07S+masH22Sa X:0 ORDER:90 TIME:200 Y:180 IX:0 IY:180
+execute
+我的提议被一击秒杀。
+
+bustshot2 +masH25Sa TIME:200
+//bustshot0 ^10
+bustshot2 change +masH31Sa TIME:100
+voice0	MASHIRO_00299
+【真白】：「啊、不是啦，因为是在和学长说话，刚才的是条件反射……不对，哇哇，我不是这个意思，当我没说过吧」
+
+甚至还继续补刀。
+
+……不用那么提防我吧。
+
+@DisableWindow
+.bustshot2 X:>@240 TIME:400
+.bustshot0 misB07S+misH24Sa X:-240 ORDER:20 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	MISAKI_00382
+【美咲】：「好啦好啦，不要像个刺猬似的。晶也他也只是单纯担心你而已」
+
+se0 SE012_001
+bustshot2 +masH37Sb TIME:200
+voice0	MASHIRO_00300
+【真白】：「“也”的意思是说，美咲学姐也担心我……？」
+
+bustshot0 +misH25Sa TIME:200
+voice0	MISAKI_00383
+【美咲】：「哎？呃，算是吧」
+
+面对真白那水灵灵的大眼睛，美咲的语气显得有些含糊。
+
+bustshot2 +masH39Sb TIME:200
+voice0	MASHIRO_00301
+【真白】：「我知道了。那我去医院！」
+
+bustshot0 +misH05Sa TIME:200
+voice0	MISAKI_00384
+【美咲】：「嗯……我觉得这样比较好」
+
+@DisableWindow
+bustshot0 +misH01Sa TIME:200
+.bustshot0 X:<@120 TIME:200
+.bustshot2 X:<@240 TIME:200
+.bustshot1 madA01S+madH02Sa X:360 ORDER:30 TIME:400 Y:180 IX:600 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00158
+【窗果】：「那我也跟着去」
+
+【晶也】：「拜托你了。老师那边我去报告」
+
+我今天也不打算再多说别的事了。
+
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+execute
+.bustshot0 madA01S+madH17Sa X:-120 ORDER:10 TIME:800 Y:180 IX:-120 IY:260
+.bustshot1 masB07S+masH11Sa X:140 ORDER:20 TIME:800 Y:220 IX:140 IY:300
+execute
+@EnableWindow
+真白搭着窗果的肩膀，摇摇晃晃地站了起来。
+
+bustshot0 +madH06Sa TIME:200
+voice0	MADOKA_00159
+【窗果】：「抱歉啦，是我陪你，而不是美咲」
+
+bustshot1 +masH15Sa TIME:200
+voice0	MASHIRO_00302
+【真白】：「我也不想占用更多社团活动的时间了。青柳学姐，我才要谢谢你」
+
+voice0	MASHIRO_00303
+【真白】：「…………还有」
+
+真白只把头转过来望向我。
+
+【晶也】：「嗯？」
+
+bustshot1 _10
+//#VoiceNumber:真白:90303
+voice0	MASHIRO_00303B
+【真白】：「……（低头）」
+
+@DisableWindow
+.bustshot0 erase TIME:600 X:-360
+.bustshot1 erase TIME:600 X:-160
+execute
+@EnableWindow
+她有些尴尬地向我点头示意，然后就这样去了医院。
+
+一会儿那么提防，一会儿又低头道谢。
+
+……呃。这我该怎么理解才好？
+
+@DisableWindow
+bustshot4 sioA03S+sioH06Sd X:0 ORDER:10 TIME:400 Y:180
+@EnableWindow
+voice0	SHION_00183
+【紫苑】：「没关系，毕竟是运动。总会有这种事的。别在意」
+
+部长拍拍我的肩膀鼓励我。
+
+我呆呆的样子，似乎让他误以为我是因为觉得自己没有当好教练而失落了。
+
+他的心意我很感激。然而——
+
+【晶也】：「不，不是这样」
+
+bustshot4 +sioH18Sd TIME:200
+voice0	SHION_00184
+【紫苑】：「嗯？那你是怎么了？」
+
+【晶也】：「那个，我是在想，真白是不是讨厌我」
+
+以前她还没加入空竞部时，我就隐约有这种感觉。
+
+她平时对我都是用尊敬的语气说话的。
+
+但是，这种对话本质上很空洞，感受不到热量……只是社交辞令的程度。
+
+我们至今为止，都只是这种关系而已。我对此并不在意，而且这样也没什么问题。
+
+但当我们之间的关系变成空竞部的教练和选手之后，这件事就变得让人在意起来，不知该如何处理的地方也变多了。
+
+然后，我逐渐确定了原因，已经能够将它用言语表达出来了。
+
+我想，她也许是讨厌我吧。
+
+@DisableWindow
+.bustshot4 X:<@240 TIME:400
+.bustshot1 asuA07S+asuH45Sa X:240 ORDER:10 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00727
+【明日香】：「呃，是……是这样吗？」
+
+bustshot4 +sioH08Sd TIME:200
+voice0	SHION_00185
+【紫苑】：「你们毕竟是教练和选手的关系，比起年龄差距，她可能更在意这种上下级关系。就算产生逆反心理，大概也不奇怪」
+
+.bustshot1 X:>@240 Z:100 TIME:200
+.bustshot4 X:>@240 Z:100 TIME:200
+.bustshot2 misA07M+misH30Ma X:-360 ORDER:30 TIME:200 Y:180 IX:-600 IY:180
+execute
+voice0	MISAKI_00385
+【美咲】：「有道理，不过她应该只是在胡思乱想，以为我和晶也有什么特殊关系吧」
+
+bustshot4 +sioH05Sd TIME:200
+voice0	SHION_00186
+【紫苑】：「说实话，我也觉得这才是最主要的原因」
+
+bustshot1 asuA07S+asuH13Sa TIME:200
+【晶也】：「…………」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot4 erase TIME:200
+.bustshot0 asuA07M+asuH13Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	ASUKA_00728
+【明日香】：「晶、晶也同学又开始愁眉苦脸了！」
+
+没想到大家随口就说出了结论，看来明日香以外的人早就看懂真白对我的那副态度了。
+
+关于她为什么那么讨厌我，大家的看法也基本跟我一样。
+
+bustshot0 asuB07S+asuH24Sa TIME:200
+@RegisterRouteInfo 0, 0, 1600
+@RegisterRouteInfo 0, 10, 150
+@RegisterRouteInfo 0, -10, 150
+@StartMovementOfBSByRouteInfo 0
+voice0	ASUKA_00729
+【明日香】：「晶也同学，加、加油！」
+
+【晶也】：「……明日香，谢谢你。我没事」
+
+明日香的鼓励虽然有些突兀，但我还是得到了些许安慰。
+
+事情已经说得这么清楚，不管是之后的指导，还是面对她的态度，应该都能轻松一些了……
+
+//読み：『しょいこむ』です（木緒）
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+.bustshot0 erase TIME:400 X:240
+.bustshot4 sioA03S+sioH08Sd X:0 ORDER:10 TIME:400 Y:180 IX:-240 IY:180
+execute
+@EnableWindow
+bgm0 BGM25
+voice0	SHION_00187
+【紫苑】：「日向，你不要一个人承担太多」
+
+【晶也】：「哎？」
+
+bustshot4 +sioH02Sd TIME:200
+voice0	SHION_00188
+【紫苑】：「你一直都做得很好。刚才说到了上下级关系，其实我一直觉得，你这个学弟当教练当得非常靠谱」
+
+bustshot4 +sioH26Sd TIME:200
+voice0	SHION_00189
+【紫苑】：「但这只是你的一面而已。你是我的学弟。对其他成员来说，你也只是他们的同级生或者学长」
+
+bustshot4 change +sioH03Sd TIME:100
+voice0	SHION_00190
+【紫苑】：「你不光是一个教练。不要忘了依靠我们。不要不信任我们。……这样的话，我们也会回应你的」
+
+【晶也】：「部长……」
+
+
+虽然部长的话说得有些夸张，但这也许就是他的作风吧。
+
+@DisableWindow
+bustshot4 sioA03M+sioH28Md TIME:200
+bustshot4 ^10
+bustshot4 ^10
+@EnableWindow
+voice0	SHION_00191
+【紫苑】：「嗯，反正大多数问题都能靠肌肉解决。哈哈哈！」
+
+bustshot4 sioA03S+sioH28Sd TIME:200
+订正一下。学长的话确实非常符合他的作风。
+
+@DisableWindow
+.bustshot4 erase TIME:400 X:-240
+.bustshot0 asuB07M+asuH03Ma X:0 ORDER:10 TIME:400 Y:180 IX:240 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00730
+【明日香】：「就是啊，晶也同学！只要你愿意，我会努力帮助你的！」
+
+明日香也充满干劲地说道。
+
+【晶也】：「谢、谢谢。你的好意我心领了」
+
+这句话也很有明日香的风格。
+
+bustshot0 asuB07M+asuH01Ma TIME:200
+voice0	ASUKA_00731
+【明日香】：「晶也同学，你是想和真白搞好关系是吧。这很简单！只要努力和她搞好关系就行了！」
+
+bustshot0 asuB07M+asuH02Ma TIME:200
+voice0	ASUKA_00732
+【明日香】：「飞行技术不好，就应该去训练！同样的，想和她搞好关系，就应该努力去搞好关系！」
+
+【晶也】：「……哈哈，你说得也对」
+
+她真挚的感情，每次都给予了我力量。
+
+光听这句话可能难以领会，但明日香会用行动表达一切。
+
+@DisableWindow
+.bustshot0 erase TIME:400 X:240
+.bustshot2 misB07S+misH41Sa X:0 ORDER:10 TIME:400 Y:180 IX:-240 IY:180
+execute
+@EnableWindow
+voice0	MISAKI_00386
+【美咲】：「嗯，那我就先走了」
+
+【晶也】：「喂，等等。你要去哪？」
+
+bustshot2 +misH41Sa TIME:200
+voice0	MISAKI_00387
+【美咲】：「你不是想和真白好好相处吗？所以我想，你和我保持一点距离会比较好～」
+
+真白不接近我，的确有很大一部分原因在于美咲。
+
+但这样一来就本末倒置了，而且我感觉，就算这样解决了问题，在根本上也没有意义。
+
+不，说到底……
+
+【晶也】：「你这么说只是想偷懒而已吧」
+
+对美咲这种人，还是担心担心这个问题比较好。
+
+@DisableWindow
+bustshot2 +misH46Sa TIME:200
+bustshot2 change +misH44Sa +misH25Sa TIME:100
+@EnableWindow
+voice0	MISAKI_00388
+【美咲】：「怎么可能呢……不会的，大概不会」
+
+【晶也】：「……喂喂」
+
+果不其然，话的末尾混进了奇怪的东西。
+
+刚发生过真白的事，时机有些不巧，但现在还是认真跟美咲说说比较好吧。
+
+【晶也】：「美咲啊……」
+
+
+//■■■選択肢■■■
+EP04_SEL1:
+@InitializeSelectedItem
+select 0:"你也稍微认真点啊" 1:"目送她离去" OUTLINE:"对美咲说什么？"
+
+	if lwrk[0] == 0	//選択結果（0：1番目を選択時）
+	jump :EP04_SEL1_1
+
+	else
+	if lwrk[0] == 1	//選択結果（1：2番目を選択時）
+	jump :EP04_SEL1_2
+
+	endif
+	endif
+
+//１　「もうちょっと本気でやれよ」（好感度＋１）
+//２　やっぱり黙って見送る
+
+
+EP04_SEL1_1:
+//１　「おまえ本気でやれよ」（好感度＋１）
+
+【晶也】：「你也稍微认真点啊」
+
+美咲在社团活动中并没有特别懒散。
+
+但看着她对空竞的态度，我有时会感觉她的心思不在这里。
+
+bustshot2 +misH39Sa TIME:200
+voice0	MISAKI_00389
+【美咲】：「我有啊。我本来就很认真的啦」
+
+【晶也】：「没有吧。上次你和真藤学长比赛的时候就是……」
+
+bustshot2 +misH09Sa TIME:200
+我的话说到一半就停下了。
+
+//みさきの表情、怒りで
+voice0	MISAKI_00390
+【美咲】：「…………」
+
+因为美咲真的露出了愠怒的神情，她很少会这样的。
+
+看来刚才我不该说那句话。
+
+【晶也】：「美咲……」
+
+bustshot2 +misH31Sa TIME:200
+voice0	MISAKI_00391
+【美咲】：「我知道你是认真的……但是我也在以自己的方式认真对待啊」
+
+【晶也】：「你知道的话，就好好跟我说啊。不然……」
+
+bustshot2 +misH30Sa TIME:200
+voice0	MISAKI_00392
+【美咲】：「那我走了」
+
+【晶也】：「等一下。我的话还没说完呢」
+
+即使如此也不能眼睁睁看着她走掉，不然我身为教练就太不负责了。
+
+bustshot2 +misH24Sa TIME:200
+voice0	MISAKI_00393
+【美咲】：「明天见」
+
+@DisableWindow
+se0 SE013_107//とびse
+bustshot2 erase TIME:400 Y:100
+@EnableWindow
+但美咲不顾我的挽留，就这样跑掉了。
+
+lwrk[2] = lwrk[2] + 1
+
+//合流へ
+jump :EP04_SEL1_END	//先の合流部分へジャンプ
+
+
+EP04_SEL1_2:
+//２　やっぱり黙って見送る
+
+【晶也】：「……算了，没什么」
+
+强行留住说着想回去的人，也不会找到训练的意义。
+
+而且，她也不一定是真的想偷懒吧。
+
+bustshot2 +misH03Sa TIME:200
+voice0	MISAKI_00394
+【美咲】：「哟～你还真通情达理呀。我最喜欢这样的你啦」
+
+【晶也】：「不要随便乱说」
+
+voice0	MISAKI_00395
+【美咲】：「嗯，那拜拜～」
+
+@DisableWindow
+bustshot2 _20
+se0 SE013_107//とびse
+bustshot2 erase TIME:400 Y:100
+@EnableWindow
+美咲轻松地挥了挥手，而我没再多说什么，沉默着目送她离开。
+
+
+//合流へ
+
+
+//選択後合流
+EP04_SEL1_END://合流用ラベル
+
+@DisableWindow
+bustshot0 asuA07S+asuH19Sa X:0 ORDER:20 TIME:400 Y:180 IX:240 IY:180
+@EnableWindow
+voice0	ASUKA_00733
+【明日香】：「晶也同学」
+
+明日香走了过来。
+
+voice0	ASUKA_00734
+【明日香】：「美咲是想去真白那里看望她吧？」
+
+【晶也】：「啊……嗯，可能是」
+
+没准还真是这样。美咲这个人就是不喜欢把这些事情说出来。
+
+但真白说过，不想占用美咲参加社团活动的时间。
+
+如果美咲真的是在为真白着想的话，我觉得她应该参加社团活动到最后才对啊。
+
+……这样重新一想，除了和真白的关系，还有很多事情也不乐观啊。
+
+我不禁想长叹一声。
+
+bustshot0 asuB07S+asuH36Sa ORDER:20 TIME:200
+voice0	ASUKA_00735
+【明日香】：「一定是这样的！」
+
+明日香毫无根据地断言，抬起闪闪发亮的眼睛望着我。
+
+【晶也】：「……是那样的话就好了啊」
+
+我的表情也缓和了下来。
+
+【晶也】：「虽然只剩两个人了，还是继续训练吧」
+
+@DisableWindow
+.bustshot0 X:>@240 TIME:400
+.bustshot1 sioA03S+sioH25Sd X:-240 ORDER:10 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	SHION_00192
+【紫苑】：「我正想说呢」
+
+bustshot0 asuA07S+asuH38Sa ORDER:20 TIME:200
+voice0	ASUKA_00736
+【明日香】：「好」
+
+@DisableWindow
+bgm0 fadeout TIME:1500
+scene erase TIME:600 MASK:nBLIND01
+streamse0 fadeout TIME:600
+
+//背景：夕空
+scene BG00B_s02 TIME:600 MASK:nBLIND01
+
+wait 800
+se0 SE013_124
+scene AKFC06A_s01 TIME:400
+scene AKFC06A_s02 TIME:200 MASK:masktest01_s01
+
+@EnableWindow
+bgm0 BGM39
+voice0	MISAKI_00396
+【美咲】：「——！」
+
+//みさきが夕空をがむしゃらに鋭く飛んでいる
+//演出をお願いします
+
+//=======================================================================================================================================飛行立ち絵
+@DisableWindow
+se0 fadeout TIME:1000
+.bustshot3 misF01M+misG15Ma X:900 ORDER:10 TIME:0 Y:100
+scene AKECG12L_s01 TIME:600 MASK:masktest01_s14
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,40,0,false
+@ScrollSpriteContinuously 0,-640
+@EnableWindow
+
+voice0	MISAKI_00397
+【美咲】：「呼、呼、呼……」
+
+//ここの『また』は、イメトレでのこと、という解釈でＯＫです（木緒）
+bustshot3 +misG13Ma TIME:200
+voice0	MISAKI_00398
+【美咲】：「又一次……没能赢……」
+
+voice0	MISAKI_00399
+【美咲】：「高藤的……队长……」
+
+//悔しがっている様子で
+bustshot3 +misG17Mb TIME:200
+voice0	MISAKI_00400
+【美咲】：「～～～！」
+
+voice0	MISAKI_00401
+【美咲】：「再来一次……」
+
+//ＳＥ：拍手
+@DisableWindow
+se0 SE005_004
+bgm0 fadeout TIME:1000
+
+//びくっと驚く感じで
+bustshot3 +misG20Ma TIME:200
+@EnableWindow
+voice0	MISAKI_00402
+【美咲】：「呃！？」
+
+se0 stop
+voice0	MISAKI_00403
+【美咲】：「是谁……？」
+
+bgm0 BGM37
+【晶也】：「你飞得也太猛了吧。再这么飞下去小心劳累过度」
+
+voice0	MISAKI_00404
+【美咲】：「晶也……？」
+
+美咲见到本不应该出现的我，吃了一惊。
+
+她会这样也是正常的吧。
+
+虽然美咲训练到一半就回去了，但现在已经是活动结束后的时间，而且这里是美咲家的附近，和我家方向相反。
+
+【晶也】：「要是你在社团活动里这样露一手的话，说不定我还能给你一些建议呢」
+
+bustshot3 +misG14Mb TIME:200
+voice0	MISAKI_00405
+【美咲】：「…………」
+
+听了我的话，美咲的目光又锐利了起来。
+
+【晶也】：「你是把谁当做假想敌飞的？」
+
+美咲气势汹汹的飞行方式，就像是紧咬着某个看不见的东西。
+
+//ここでフォロー挟みました（木緒）
+
+她说了“又”没能赢，所以大概是在把真藤学长当做假想敌来进行想象训练吧。
+
+voice0	MISAKI_00406
+【美咲】：「……没有啊。我只是最近有时候会莫名其妙地想飞，这时如果不尽情地飞一把，我可能会闷得疯掉」
+
+应该是和高藤集训之后开始的吧。
+
+刚才我还不太能确定，但看她这样子，想象中的对手应该就是真藤学长了。
+
+【晶也】：「那就来参加社团活动啊。话说，明天你去对明日香道个歉」
+
+bustshot3 +misG12Mb TIME:200
+voice0	MISAKI_00407
+【美咲】：「为什么？」
+
+【晶也】：「因为她一直都很信任你啊」
+
+她相信美咲并不光是在偷懒。
+
+不过看今天的情况，她的想法好像确实没错。
+
+bustshot3 +misG26Mb TIME:200
+voice0	MISAKI_00408
+【美咲】：「我不太懂你的意思，如果是说我翘掉训练这件事的话，我明天会去道歉的……所以你回去吧」
+
+她的语气并不尖锐，但脸上却没有多少笑意。
+
+【晶也】：「抱歉啦，没打招呼就跑过来找你。因为打不通你的手机，就给你家打了个电话，然后你奶奶告诉我你可能在这里」
+
+bustshot3 +misG12Mb TIME:200
+voice0	MISAKI_00409
+【美咲】：「奶奶说的？」
+
+刚提起美咲的奶奶，美咲板着的脸就微微缓和下来了一些。
+
+我首先联系的是窗果，确认过美咲没有去真白那边，然后才来找她。
+
+bustshot3 +misG14Mb TIME:200
+voice0	MISAKI_00410
+【美咲】：「哦。那你来找我到底有什么事？」
+
+【晶也】：「关于这个呢」
+
+虽然是在空中，我依然端正姿势。
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+se0 SE002_071
+@EnableWindow
+【晶也】：「拜托了！请帮我和真白改善关系！」
+
+我用力低下头。
+
+@StopBustshotFloating 3
+//bustshot3 +misG20Mb TIME:200
+bustshot3 erase TIME:200
+bustshot4 misF01L+misG20La X:550 ORDER:20 TIME:200 Y:720
+@FloatBustshot 4, 36, 5, 0, 50, 0, 0, 0, 0, 200
+voice0	MISAKI_00411
+【美咲】：「……啊？」
+
+美咲惊呆了，两只眼睛睁得圆圆的。
+
+
+@StopBustshotFloating 4
+scene erase TIME:600 MASK:nBLIND01
+//時間経過
+
+//背景：夕空
+.bustshot3 misF01M+misG12Mb X:900 ORDER:10 TIME:0 Y:100
+scene AKECG12L_s01 TIME:600 MASK:nBLIND01
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,20,0,false
+@ScrollSpriteContinuously 0,-640
+
+bgm0 BGM06
+
+voice0	MISAKI_00412
+【美咲】：「嗯～总之就是你想改善和真白的关系，所以要我给你一点建议？」
+
+【晶也】：「抱歉，刚才说了那种容易让人误会的话」
+
+voice0	MISAKI_00413
+【美咲】：「没关系，听起来还有点意思呢。光是想象一下你和真白两个人凑成一对的样子就很下饭」
+
+美咲嘻嘻嘻地笑着。
+
+bustshot3 +misG28Mb X:900 ORDER:10 TIME:200 Y:100
+voice0	MISAKI_00414
+【美咲】：「不过，你真的明白吗？她不给你好脸色的原因，基本上全都是在于我」
+
+bustshot3 +misG28Mb TIME:200
+【晶也】：「所以我才找你。就算刻意和你保持距离，也不算解决问题吧」
+
+voice0	MISAKI_00415
+【美咲】：「但故意靠近我的话不是只会火上浇油而已吗？」
+
+【晶也】：「这么明显的事我是不会做的。我只是在考虑怎么改善和真白之间的关系而已」
+
+【晶也】：「拜托你帮忙，是因为觉得你比较了解真白」
+
+voice0	MISAKI_00416
+【美咲】：「我好像懂了，又好像没懂」
+
+【晶也】：「因为部长说了，让我多多依靠大家」
+
+虽然有些丢脸，但在意这些也没有用。
+
+bustshot3 +misG23Mb X:900 ORDER:10 TIME:200 Y:100
+voice0	MISAKI_00417
+【美咲】：「如果原因真的是我，那我有个办法可以马上解决问题」
+
+【晶也】：「是什么办法？」
+
+bustshot3 +misG28Mb X:900 ORDER:10 TIME:200 Y:100
+voice0	MISAKI_00418
+【美咲】：「让真白彻底放心。具体来说，就是我和真白之间的关系变成她希望的那样」
+
+美咲干脆地说完话，我紧盯着她的脸。
+
+【晶也】：「……这样好吗？」
+
+bustshot3 +misG26Mb X:900 ORDER:10 TIME:200 Y:100
+voice0	MISAKI_00419
+【美咲】：「怎么可能好啊。我都不知道她希望的是什么，也不知道她希望到哪个地步」
+
+【晶也】：「也是啊」
+
+不知为何，我微微松了口气。
+
+【晶也】：「话说啊」
+
+bustshot3 +misG12Mb TIME:200
+voice0	MISAKI_00420
+【美咲】：「嗯？」
+
+【晶也】：「你和真白之间，到底算是什么关系啊？」
+
+bustshot3 +misG24Mb TIME:200
+voice0	MISAKI_00421
+【美咲】：「你这样郑重其事地问，我也不知道该怎么说，真是让人头疼」
+
+voice0	MISAKI_00422
+【美咲】：「虽然她是个好孩子……但是对她好点的话，她就会不知分寸」
+
+【晶也】：「你们是怎么相爱……不对，相识的？」
+
+这些信息对我来说应该很有利用价值。然而……
+
+bustshot3 +misG01Mb TIME:200
+voice0	MISAKI_00423
+【美咲】：「这就不是我一个人的事了，所以我不能随便说」
+
+【晶也】：「好吧」
+
+@StopBustshotFloating 3
+scene BG_BLACK TIME:600 MASK:nBLIND01
+.bustshot4 misA03M+misH01Ma X:0 ORDER:10 TIME:0 Y:180
+scene AKECG12L_s01 TIME:600 MASK:nBLIND01
+@FloatBustshot 4, 36, 5, 0, 50, 0, 0, 0, 0, 200
+voice0	MISAKI_00424
+【美咲】：「应该算是正常的相识啦，然后通过日常生活里的点点滴滴，逐渐加深了信任吧」
+
+【晶也】：「我以前也希望能这样」
+
+我曾认为，只要努力，就能自然而然填平小小的沟壑。
+
+bustshot4 +misH41Ma TIME:200
+voice0	MISAKI_00425
+【美咲】：「那单纯是因为你们相处的时间还太短了吧」
+
+voice0	MISAKI_00426
+【美咲】：「你们都没有错，总有一天时间能解决你们之间的问题，但现在的情况也容不得你干等下去了，对吧」
+
+bustshot4 misA03M+misH13Ma TIME:200
+voice0	MISAKI_00427
+【美咲】：「而且真白和你中间夹着我，所以你想和她搞好关系，会比一般人更难」
+
+【晶也】：「她根本不好好听我说话啊……话说」
+
+bustshot4 misA03M+misH01Ma TIME:200
+voice0	MISAKI_00428
+【美咲】：「话说？什么？」
+
+【晶也】：「美咲，我怎么觉得你似乎有点开心啊」
+
+说实话，在和她谈之前，我一直以为她会嫌麻烦。
+
+bustshot4 +misH28Ma TIME:200
+voice0	MISAKI_00429
+【美咲】：「啊～该怎么说呢？」
+
+美咲做出一副思索的样子。
+
+voice0	MISAKI_00430
+【美咲】：「嗯～算是吧」
+
+bustshot4 +misH46Ma TIME:200
+voice0	MISAKI_00431
+【美咲】：「你平时都一副了不起的样子，现在却因为和人交往中的一点小事，郑重其事地来和我谈心。你还是第一次这样，所以我觉得有点好玩吧？」
+
+【晶也】：「你到底是怎么看待我的……」
+
+bustshot4 +misH03Ma TIME:200
+voice0	MISAKI_00432
+【美咲】：「哎呀哎呀。我又不算讨厌你」
+
+这句话可让人高兴不起来。
+
+bustshot4 +misH46Ma TIME:200
+voice0	MISAKI_00433
+【美咲】：「你打算用什么当咨询费呢～？」
+
+不用这样讽刺我吧。
+
+【晶也】：「……事成之后给你报酬怎么样？帮我解决了问题，我就请你吃乌冬面」
+
+bustshot4 misA03L+misH03La TIME:200
+voice0	MISAKI_00434
+【美咲】：「这样的话就只能下点猛药了，嗯！」
+
+她似乎一下子有了干劲。
+
+【晶也】：「呃，下猛药……？」
+
+什么意思？
+
+
+//時間経過
+@StopBustshotFloating 4
+scene erase TIME:600 MASK:masktest01_s14
+bgm0 fadeout TIME:1000
+
+//背景：夕空
+.bustshot3 misF01M+misG03Mb X:900 ORDER:10 TIME:0 Y:100
+scene AKECG12L_s01 TIME:600 MASK:masktest01_s14
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,20,0,false
+@ScrollSpriteContinuously 0,-640
+
+bgm0 BGM02
+【晶也】：「喂，你要去哪啊？」
+
+bustshot3 +misG04Mb X:900 ORDER:10 TIME:200 Y:100
+voice0	MISAKI_00435
+【美咲】：「别担心，跟我走就行啦」
+
+美咲说完那句危险的“下猛药”后，不知为何把我拉到便利店，让我买了布丁。
+
+然后现在，又把我带到了别的地方。
+
+这方向不是去美咲家里的。
+
+bustshot3 +misG02Mb X:900 ORDER:10 TIME:200 Y:100
+voice0	MISAKI_00436
+【美咲】：「该下了」
+
+【晶也】：「？这里是……」
+
+@StopBustshotFloating 3
+scene erase TIME:600 MASK:nBLIND01
+se0 SE013_108B
+//背景：ましろうどん外観
+
+scene BG27B_s02 TIME:600 MASK:nBLIND01
+@DisableWindow
+bustshot0 misB03S+misH01Sa X:0 ORDER:10 TIME:800 Y:180 IX:0 IY:-60
+@EnableWindow
+呃，说真的，这是哪里啊。
+
+【晶也】：「是要预支报酬吗？」
+
+voice0	MISAKI_00437
+【美咲】：「那也可以，但我不是这个意思」
+
+美咲莞尔一笑。
+
+voice0	MISAKI_00438
+【美咲】：「你先别说话，跟着我就是了」
+
+scene erase TIME:600 MASK:nBLIND01
+bgm0 fadeout TIME:1000
+
+//ＳＥ：ドア開閉
+se0 SE007_008
+
+//背景：ましろうどん店内
+scene BG28A_s02 TIME:600 MASK:nBLIND01
+
+
+@DisableWindow
+bustshot0 misB03S+misH01Sa X:-240 ORDER:30 TIME:400 Y:180 IX:-480 IY:180
+@EnableWindow
+她真的进了店里。
+
+@DisableWindow
+bustshot1 botA01S+botH01Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+@EnableWindow
+bgm0 BGM16
+
+voice0	BOTAN_00001
+【牡丹】：「欢迎光……哎呀，是美咲啊。欢迎欢迎」
+
+gflg[23] = TRUE	//有坂牡丹   フラグＯＮ
+
+bustshot0 +misH41Sa TIME:200
+voice0	MISAKI_00439
+【美咲】：「牡丹阿姨，你好」
+
+接待的大姐走了出来。看起来她认识美咲。
+
+bustshot1 +botH10Sa TIME:200
+voice0	BOTAN_00002
+【牡丹】：「哎呀？」
+
+这时，大姐注意到了我。
+
+bustshot1 +botH08Sb TIME:200
+@RegisterRouteInfo -120, 0, 700
+@RegisterRouteInfo 120, 0, 700
+@StartMovementOfBSByRouteInfo 1
+voice0	BOTAN_00003
+【牡丹】：「哎呀哎呀哎呀哎呀」
+
+bustshot1 +botH07Sa TIME:200
+voice0	BOTAN_00004
+【牡丹】：「……是你男朋友？」
+
+她用托盘掩住嘴，向美咲问道。
+
+问是无所谓啦，但我全都听见了啊。
+
+bustshot0 +misH39Sa TIME:200
+voice0	MISAKI_00440
+【美咲】：「是的话就好啦～」
+
+美咲若无其事地敷衍过去。听她那语气，八成是随口一说。
+
+bustshot1 +botH01Sa TIME:200
+voice0	BOTAN_00005
+【牡丹】：「这样啊。真是遗憾。你要吃哪种乌冬？」
+
+//大げさに息を詰まらせて
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 misB03M+misH35Ma X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:260
+execute
+bustshot2 quake VECTOR:4 LEVEL:5
+@EnableWindow
+voice0	MISAKI_00441
+【美咲】：「……」
+
+.bustshot2 erase TIME:200
+.bustshot0 misB03S+misH35Sa X:-240 ORDER:30 TIME:200 Y:180
+.bustshot1 botA01S+botH12Sa X:240 ORDER:20 TIME:200 Y:180
+execute
+voice0	BOTAN_00006
+【牡丹】：「……美咲？」
+
+【晶也】：「美咲？」
+
+bustshot0 misA03S+misH35Sa TIME:200
+bustshot0 quake VECTOR:4 LEVEL:1 TIME:-1
+voice0	MISAKI_00442
+【美咲】：「…………」
+
+美咲身上逐渐浮现出薄薄的汗珠，呼吸变得紊乱，身体也微微颤抖起来，眼中甚至涌出了泪花。
+
+最后，她终于挤出声音答道。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 X:>@0 Z:100 TIME:200
+.bustshot2 misB03M+misH14Ma X:-240 ORDER:30 TIME:400 Y:180 IX:-240 IY:260
+execute
+@EnableWindow
+voice0	MISAKI_00443
+【美咲】：「不、不用了，以后再说吧」
+
+bustshot1 +botH03Sa TIME:200
+voice0	BOTAN_00007
+【牡丹】：「咦，这样啊？」
+
+……她究竟忍耐得多么辛苦才能拒绝乌冬的诱惑啊。
+
+这和她被问到我是不是她男朋友时相比，慌乱的程度相差太大，甚至让我有一丁点伤感。
+
+【晶也】：「不要勉强，点碗乌冬不就好了？」
+
+bustshot2 +misH17Ma ORDER:30 TIME:200
+voice0	MISAKI_00444
+【美咲】：「不要妨碍我下一辈子一次的决心」
+
+这一辈子一次的决心也太廉价了吧。
+
+.bustshot2 erase TIME:200
+.bustshot1 X:>@0 Z:0 TIME:200
+.bustshot0 misB03S+misH39Sa X:-240 ORDER:30 TIME:200 Y:180 IX:-240 IY:180
+execute
+voice0	MISAKI_00445
+【美咲】：「先不说这个了……阿姨，她回来了吗？」
+
+bustshot1 +botH08Sa TIME:200
+voice0	BOTAN_00008
+【牡丹】：「哎呀，你们担心她啊。她好像没什么大事，应该很快就会回来了吧」
+
+担心？没什么大事？
+
+……这话让我有些在意。
+
+bustshot1 +botH01Sa TIME:200
+voice0	BOTAN_00009
+【牡丹】：「不吃的话就上去等她吧？」
+
+voice0	MISAKI_00446
+【美咲】：「可以吗？」
+
+bustshot1 +botH08Sa TIME:200
+voice0	BOTAN_00010
+【牡丹】：「请吧～要喝茶还是果汁？」
+
+bustshot0 +misH41Sa TIME:200
+voice0	MISAKI_00447
+【美咲】：「不用了。请别客气」
+
+@DisableWindow
+bustshot0 erase TIME:400 X:200
+bustshot1 X:<@240 TIME:400
+@EnableWindow
+我感到有些不对劲。
+
+bustshot1 +botH11Sa TIME:200
+voice0	BOTAN_00011
+【牡丹】：「…………」
+
+【晶也】：「哎？」
+
+bustshot1 +botH08Sa TIME:200
+bustshot1 _10
+voice0	BOTAN_00011B//収録時追加
+【牡丹】：「……（微笑）」
+
+【晶也】：「……（点头）」
+
+我慌忙对她点点头，然后紧跟在美咲后面，免得被她丢下。
+
+scene erase TIME:600 MASK:nBLIND01
+bgm0 fadeout TIME:600
+//背景：真白の部屋
+
+se0 SE007_003
+scene BG29A_s01 TIME:600 MASK:nBLIND01
+bgm0 BGM10
+
+【晶也】：「妈呀……」
+
+我被带到了一间屋子里，不过这屋子真有点那啥啊。
+
+虽然也不算特别乱，但东西很多，看起来给人一种杂乱无章的感觉。
+
+bustshot0 misA03S+misH48Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MISAKI_00448
+【美咲】：「嗯？晶也，你不进来吗？」
+
+【晶也】：「我有种不好的预感」
+
+voice0	MISAKI_00449
+【美咲】：「那你打算一直站在走廊上吗？」
+
+【晶也】：「我进来，我进来」
+
+她又催促了我一次，于是我进了房间。
+
+scene erase TIME:600 MASK:nBLIND01
+.bustshot0 misA03S+misH01Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG29A_s01 TIME:600 MASK:nBLIND01
+
+voice0	MISAKI_00450
+【美咲】：「要玩玩游戏吗？」
+
+【晶也】：「不了……」
+
+我连进来都有些犹豫，哪能心平气和地玩游戏啊。而且都不知道是谁的东西。
+
+我再次环视房间，看见除了散乱的游戏机之类的东西，还有许多相似的玩偶大大小小堆在一起。
+
+那些玩偶看起来像猫一样，上面写着“邪神”。
+
+bustshot0 +misH21Sa X:0 ORDER:10 TIME:200
+voice0	MISAKI_00451
+【美咲】：「啊，这个。是什么来着？好像是那个叫魔大大的游戏里的帮手。会帮你战斗的那种」
+
+为什么叫邪神？
+
+……不过就算她详细地回答我，我也不懂。
+
+【晶也】：「你还真懂啊」
+
+bustshot0 +misH25Sa TIME:200
+voice0	MISAKI_00452
+【美咲】：「因为每次出了新作，她就会把游戏和游戏机一起借给我，所以我玩过」
+
+bustshot0 +misH13Sa TIME:200
+voice0	MISAKI_00453
+【美咲】：「她说身边没人陪她一起玩。因为她在学校总是装成乖乖女的样子」
+
+【晶也】：「…………」
+
+总觉得事情发展得离我那不好的预感越来越近了……
+
+【晶也】：「所以说，这里到底是什么地方啊？不是你家吧。是你哪个朋友的家吗？」
+
+.bustshot0 erase TIME:200
+.bustshot1 misA03M+misH20Ma X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:260
+execute
+voice0	MISAKI_00454
+【美咲】：「咦，我没告诉你吗？这里是真白的房间啊」
+
+quake LEVEL:10 VECTOR:4
+【晶也】：「果然是这样！！！」
+
+我飞身退出了房间。
+
+.bustshot1 erase TIME:200
+.bustshot1 misA03S+misH20Sa X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:180
+execute
+voice0	MISAKI_00455
+【美咲】：「怎么了？」
+
+【晶也】：「难怪这个房间如此气质不凡！」
+
+我混乱起来，像是要掩盖污点似的夸起了房间。
+
+bustshot1 +misH46Sa TIME:200
+voice0	MISAKI_00456
+【美咲】：「晶也，你不是刚进来就是一声“妈呀……”吗？」
+
+【晶也】：「别说出去啊？绝对不要告诉真白啊！？」
+
+我不是装的。是真的很紧张。
+
+bustshot1 +misH47Sa TIME:200
+voice0	MISAKI_00457
+【美咲】：「没关系啦。我不是让你在便利店买了布丁吗。这是她最喜欢的上面有生奶油的那种」
+
+【晶也】：「原来这个是用来当做伴手礼的啊！？」
+
+吓得我差点把手里的袋子甩出去……还是赶紧放地上吧。
+
+voice0	MISAKI_00458
+【美咲】：「她还很喜欢吃玉米，但奶奶种的最快也要等到６月才能收获呢」
+
+【晶也】：「不，我不是在说里面的东西，是说擅自看到女生不想让人看到的东西，是很不好的吧！」
+
+bustshot1 misB03S+misH20Sa TIME:200
+voice0	MISAKI_00459
+【美咲】：「晶也，你太紧张了吧？」
+
+scene erase TIME:600
+//ＣＧ：莉佳の着替え（回想）
+.bustshot9 FRAME_W X:0 ORDER:10 TIME:0 Y:0
+scene VCG10_12 TIME:1000
+
+当然会紧张啊。
+
+因为过去我也干出过类似的事，那次可吃了大苦头。
+
+
+scene erase TIME:600
+//背景：真白の部屋
+.bustshot0 misA03S+misH20Sa X:0 ORDER:10 TIME:200 Y:180
+scene BG29A_s01 TIME:600
+【晶也】：「总之我出去了」
+
+bustshot0 +misH09Sa TIME:200
+voice0	MISAKI_00460
+【美咲】：「哎，我还以为在这里你们就能推心置腹地交流了呢——」
+
+【晶也】：「推心置腹之前我会被开膛破肚的」
+
+bustshot0 +misH21Sa TIME:200
+voice0	MISAKI_00461
+【美咲】：「哟，这个玩笑开得不错」
+
+【晶也】：「别瞎说了。假如你是真白，你难道不会觉得不高兴吗？」
+
+bustshot0 +misH25Sa TIME:200
+voice0	MISAKI_00462
+【美咲】：「我应该不怎么会在意吧」
+
+【晶也】：「那大概是因为你太特别了」
+
+bustshot0 +misH03Sa TIME:200
+voice0	MISAKI_00463
+【美咲】：「牡丹阿姨也说了让我们上来的嘛」
+
+【晶也】：「这时应该客气一下才对吧」
+
+话说，那个真白的姐姐应该以为我们是来看望真白的，毕竟她刚刚受伤去了医院。
+
+我身为教练，明明一开始就应该给她道个歉才对。
+
+我是真的感到很抱歉，但现在说这也没用了。
+
+bgm0 fadeout TIME:1000
+
+bustshot0 +misH13Sa TIME:200
+voice0	MISAKI_00464
+【美咲】：「……难道这样会伤害真白？」
+
+【晶也】：「如果她知道了的话」
+
+不过我也想象不到，她是会大发雷霆，还是会大哭一场。
+
+bustshot0 +misH22Sa TIME:200
+voice0	MISAKI_00465
+【美咲】：「啊——」
+
+bustshot0 misA03M+misH13Ma X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:180
+voice0	MISAKI_00466
+【美咲】：「怎么办啊……」
+
+美咲默默垂下了肩膀。
+
+怎么在这个时候垂头丧气起来了啊。
+
+虽然美咲平时对真白总是爱理不理，但她大概也在用自己的方式为真白着想吧。
+
+……不过要理解她也太难了。
+
+//ともあれ。
+
+//【晶也】
+//「まあよかったよ。俺がみさきのコーチでさ」
+
+scene erase TIME:600 MASK:nBLIND01
+//背景：ましろうどん店内
+
+.bustshot3 botA01S+botH01Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG28A_s01 TIME:600 MASK:nBLIND01
+bgm0 BGM16
+
+【晶也】：「真的很抱歉」
+
+我与美咲一起回到店内，见店里正好没有其他客人，便慌忙向牡丹阿姨道歉。
+
+bustshot3 +botH10Sa TIME:200
+voice0	BOTAN_00012
+【牡丹】：「咦，怎么了？」
+
+我对她说，自己没有做自我介绍，实在无礼，而且主要的是我让真白受了伤。
+
+bustshot3 +botH01Sa TIME:200
+voice0	BOTAN_00013
+【牡丹】：「没什么啦，你也别介意」
+
+顺带一提，似乎真白本人、社团经理窗果、顾问葵姐都已经在我之前向她报告过真白受伤的事了。
+
+voice0	BOTAN_00014
+【牡丹】：「而且我听说真白受伤主要是因为她自己不小心，她本人也承认了」
+
+【晶也】：「但是……」
+
+bustshot3 +botH08Sa TIME:200
+voice0	BOTAN_00015
+【牡丹】：「我这个当妈的都这么说了，你就相信我吧。好不好，晶也学长？」
+
+【晶也】：「啊？」
+
+voice0	BOTAN_00016
+【牡丹】：「真白经常跟我讲社团活动的事哦。她说你是个好学长」
+
+voice0	MISAKI_00467
+【美咲】：「…………」
+
+【晶也】：「…………」
+
+真白在家是这样说我的吗？
+
+我还以为她不喜欢我呢……难道她是怕妈妈担心，在家说谎了？
+
+我感到坐立不安，而牡丹阿姨看上去似乎毫不在意。
+
+@DisableWindow
+bustshot3 +botH03Sa TIME:200
+bustshot3 _20 TIME:500
+@EnableWindow
+voice0	BOTAN_00017
+【牡丹】：「我们家真白才是受你照顾了。今后也麻烦你多关照她」
+
+她对我深深低下头。
+
+【晶也】：「说起来，牡丹阿姨……」
+
+bustshot3 +botH01Sa TIME:200
+voice0	BOTAN_00018
+【牡丹】：「什么事？」
+
+【晶也】：「……原来您不是真白的姐姐啊」
+
+bustshot3 +botH06Sb TIME:200
+voice0	BOTAN_00019
+【牡丹】：「哎呀我好高兴～来吃碗乌冬面吧，我请客」
+
+我可不是客气或者奉承，是真心这么想的啊。
+
+虽然真白看上去确实有点稚嫩，但牡丹阿姨看起来顶多像是真白的姐姐。
+
+我在回答她之前，再次深深低头……
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+
+//ＳＥ：ドア開閉
+se0 SE007_008
+wait 500
+.bustshot3 erase TIME:200
+.bustshot1 masB03S+masH37Sa X:-120 ORDER:20 TIME:400 Y:180 IX:-360 IY:180
+execute
+@EnableWindow
+bgm0 BGM03
+
+//#VoiceNumber:真白:00304
+voice0	MASHIRO_00304
+【真白】：「我回来了～」
+
+听到突然有客人光临的声音，我慌忙抬起头。
+
+现在碰巧没有客人，所以还好，但是在店里有疑似客人的男人（也就是我）在低头道歉，说不定会给这家店带来奇怪的流言。
+
+bustshot1 +masH46Sa TIME:200
+voice0	MASHIRO_00305
+【真白】：「……晶也学长？」
+
+不过，那并不是客人，而是目瞪口呆的真白。
+
+bustshot1 +masH20Sa TIME:200
+@RegisterRouteInfo 120, 0, 1600
+@StartMovementOfBSByRouteInfo 1
+voice0	MASHIRO_00306
+【真白】：「等，等一下等一下！你不要这样，我会很为难的！」
+
+她一瘸一拐地走了过来。
+
+【晶也】：「等，等一下等一下。你的脚受伤了，不要勉强！」
+
+bustshot1 masB03M+masH20Ma TIME:200
+bustshot1 quake VECTOR:4 LEVEL:2
+voice0	MASHIRO_00307
+【真白】：「那不都是因为你在做这些吗！」
+
+我慌忙制止，但她压根不听，一直走到我的面前。
+
+她没有撑拐杖，也没有打石膏。
+
+那么，她的伤处恐怕是用膏药和绷带，或者运动胶带固定的。
+
+看来她的伤情不算十分严重，算是不幸中的万幸。
+
+不过现在我有其他问题要问。
+
+【晶也】：「你会为难？做这些？你是指什么？」
+
+bustshot1 +masH15Ma TIME:200
+voice0	MASHIRO_00308
+【真白】：「学长你这个人，肯定是来这里道歉，说什么受伤都是教练的错之类的对吧？可我受伤是因为自己的疏忽啊？」
+
+【晶也】：「呃……」
+
+她说得基本没错。牡丹阿姨刚才也正提到这个。
+
+看来，见到我对牡丹阿姨低头道歉的瞬间，真白就明白了事情的来龙去脉。
+
+bustshot1 +masH28Ma TIME:200
+voice0	MASHIRO_00309
+【真白】：「我是靠自己的判断做出行动的。这方面你可不要误会了」
+
+【晶也】：「不，抱歉。其实也没有你想的那么复杂」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot0 masB03M+masH17Ma X:-240 ORDER:20 TIME:400 Y:180 IX:-480 IY:180
+.bustshot2 botA01S+botH11Sa X:240 ORDER:10 TIME:400 Y:210 Z:100 IX:480 IY:210 IZ:100
+execute
+@EnableWindow
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	BOTAN_00020
+【牡丹】：「真白」
+
+牡丹阿姨似乎也注意到了真白带刺的语气。她用责备的语气叫了真白一声。
+
+真白回以反抗的眼神。
+
+.bustshot0 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot1 masB03S+masH15Sa X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:260
+execute
+voice0	MASHIRO_00310
+【真白】：「……我又这样，真是的」
+
+不过，刚刚紧张得好像快要破裂的气球一般的氛围，似乎突然泄了气，瘪了下来。
+
+voice0	MASHIRO_00311
+【真白】：「对不起。虽然我脑子里，也算是明白学长的意思……」
+
+【晶也】：「咦……？」
+
+真白异常懂事的样子反而让我迷茫起来。
+
+@DisableWindow
+.bustshot1 X:>@240 TIME:400
+.bustshot2 misA03S+misH39Sa X:-240 ORDER:30 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	MISAKI_00468
+【美咲】：「真白～」
+
+@DisableWindow
+bustshot1 +masH34Sa TIME:200
+bustshot1 ^10
+@EnableWindow
+voice0	MASHIRO_00312
+【真白】：「美咲学姐！？原来你在啊！」
+
+真白这才注意到美咲的存在，真是不像她。
+
+voice0	MISAKI_00469
+【美咲】：「医院的检查结果怎么样？」
+
+bustshot1 masA03S+masH01Sa TIME:200
+voice0	MASHIRO_00313
+【真白】：「是扭伤。说是一周就能痊愈」
+
+bustshot2 +misH02Sa TIME:200
+voice0	MISAKI_00470
+【美咲】：「是吗。嗯，伤势不重就好」
+
+voice0	MASHIRO_00314
+【真白】：「你是担心我，所以来看我的吗？」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot0 misA03M+misH03Ma X:0 ORDER:30 TIME:400 Y:180 IX:-240 IY:180
+execute
+@EnableWindow
+voice0	MISAKI_00471
+【美咲】：「不是。这次我是陪晶也来的」
+
+美咲诚实地回答。真是的，你就不能哄哄她吗。
+
+在真白面前，她真是毫不客气。
+
+@DisableWindow
+.bustshot0 erase TIME:400 X:-480
+.bustshot1 masB03M+masH33Ma X:0 ORDER:30 TIME:400 Y:180 IX:240 IY:180
+execute
+@EnableWindow
+voice0	MASHIRO_00315
+【真白】：「陪晶也学长来的……」
+
+唔……
+
+而另一方面，美咲一旦参与进来，真白对我的警戒度就上升了。
+
+然而。
+
+.bustshot1 erase TIME:200
+.bustshot0 masA03S+masH15Sa X:240 ORDER:20 TIME:200 Y:180
+.bustshot2 misA03S+misH01Sa X:-240 ORDER:30 TIME:200 Y:180
+execute
+voice0	MASHIRO_00316
+【真白】：「抱歉，美咲学姐。我有话想跟晶也学长说……」
+
+bustshot2 +misH03Sa TIME:200
+voice0	MISAKI_00472
+【美咲】：「那我先回去了。本来我就只是陪他来的」
+
+bustshot0 +masH12Sa TIME:200
+voice0	MASHIRO_00317
+【真白】：「这样啊……我知道了，这还真是遗憾」
+
+事态发展与平时不同。
+
+@DisableWindow
+bustshot2 erase TIME:400 X:-480
+@EnableWindow
+voice0	MISAKI_00473
+【美咲】：「那就拜拜了，晶也，你加油」
+
+bustshot0 +masH28Sa TIME:200
+voice0	MASHIRO_00318
+【真白】：「晶也学长，来这边吧」
+
+【晶也】：「啊，好」
+
+@DisableWindow
+bustshot0 erase TIME:400 X:480
+@EnableWindow
+我还来不及吃惊，就被带到墙角的餐桌旁和真白面对面。
+
+@DisableWindow
+//ＳＥ：ドア開閉
+se0 SE007_008
+bustshot2 botA01S+botH06Sa X:0 ORDER:10 TIME:400 Y:180 IX:240 IY:180
+@EnableWindow
+voice0	BOTAN_00021
+【牡丹】：「欢迎光临～」
+
+@DisableWindow
+bustshot2 erase TIME:400 X:-240
+@EnableWindow
+bgm0 fadeout TIME:1000
+
+正巧，从这时开始，有客人进来了。简直让人有种静止的时间重新开始运转的错觉。
+
+bustshot1 masA03S+masH15Sa X:0 ORDER:20 TIME:200 Y:180
+bgm0 BGM39
+voice0	MASHIRO_00319
+【真白】：「感觉不知该从哪里说起比较好……」
+
+眼前的真白一副难以启齿的样子，她的视线盯着自己握在一起的手指不断游移。
+
+bustshot1 +masH28Sa TIME:200
+voice0	MASHIRO_00320
+【真白】：「……」
+
+然后，她似乎终于下定了决心。
+
+bustshot1 +masH01Sa TIME:200
+voice0	MASHIRO_00321
+【真白】：「请稍微等一下」
+
+【晶也】：「咦，那个，真白，你要去哪？」
+
+@DisableWindow
+bustshot1 erase TIME:400 X:240
+@EnableWindow
+她说完这句话，就走向自己的房间。
+
+【晶也】：「到底是什么情况啊……」
+
+scene erase TIME:600 MASK:nBLIND01
+bgm0 fadeout TIME:600
+
+//時間経過
+
+//背景：ましろうどん店内
+.bustshot1 jyaA02S+jyaH03S X:0 ORDER:50 TIME:0 Y:180 
+.bustshot2 jyaA01S X:0 ORDER:40 TIME:0 Y:180 
+scene BG28A_s02 TIME:600 MASK:nBLIND01
+
+//ＣＧ：ここはＳＤでしょうか？　
+//真白が背後の柱の影に隠れつつ、
+//内線電話で晶也に話しています
+
+bgm0 BGM10
+
+【晶也】：「呃，这是……」
+
+我对面的椅子上，坐着刚刚在房间里见到的邪神玩偶。
+
+@DisableWindow
+se0 SE002_012
+bustshot1 ^20
+bustshot1 ^20
+@EnableWindow
+voice0	MASHIRO_00322
+【真白】：「啊——听得见吗？」
+
+真白的声音从玩偶处传来。
+
+我要先声明一句，真白并不是变成了玩偶。
+
+她只是把内线电话放在玩偶下面，现在正在通话而已。
+
+【晶也】：「那个，我勉强可以想象你这样做的意思，但是……」
+
+我对着玩偶的方向说。
+
+【晶也】：「但是这样做明显太不自然了吧，你就不能用正常的方式过来跟我说话吗」
+
+@DisableWindow
+se0 SE002_012
+bustshot1 ^20
+@EnableWindow
+voice0	MASHIRO_00323
+【真白】：「不要」
+
+她立马回答。
+
+voice0	MASHIRO_00324
+【真白】：「既然你已经想象到了，那多半就是正确答案。你不要管我，跟那个玩偶说话就行了」
+
+【晶也】：「唉」
+
+voice0	MASHIRO_00325
+【真白】：「学长你听好，你说话的对象是小邪神，并不是我。明白了吧？」
+
+【晶也】：「明，明白了」
+
+如果我多吐吐槽的话，应该会很有趣，但是她估计会不愿意，所以只好接受了她的说法。
+
+说实话，现在的状况还有真白的行为都挺可爱的。
+
+voice0	MASHIRO_00326
+【真白】：「那好，让我来听听你的解释」
+
+但说的话一点也不可爱。
+
+【晶也】：「那，首先，对不起」
+
+voice0	MASHIRO_00327
+【真白】：「啊？」
+
+【晶也】：「现在这个情况，是不是也是因为你气得不想看见我的脸？」
+
+我的直觉让我想到，这应该是她不愿意与我当面交谈的原因之一。
+
+我推测这是最大的原因，因此一开始就向她道歉。然而……
+
+voice0	MASHIRO_00328
+【真白】：「…………」
+
+【晶也】：「真白？」
+
+voice0	MASHIRO_00329
+【真白】：「嗯，嗯，这倒也是原因之一啦」
+
+令我意外的是，真白的语气带着犹豫。
+
+@DisableWindow
+.bustshot4 botA01M+botH10Ma X:-360 ORDER:30 TIME:400 Y:180 IX:-560 IY:180
+.bustshot1 X:>@240 TIME:200
+.bustshot2 X:>@240 TIME:200
+execute
+@EnableWindow
+voice0	BOTAN_00022
+【牡丹】：「她只是不好意思而已啦」
+
+【晶也】：「哎？」
+
+@DisableWindow
+bustshot4 botA01M+botH01Ma TIME:200
+bustshot1 quake VECTOR:4 LEVEL:2 TIME:-1
+se0 SE002_012
+bustshot1 ^100
+bustshot1 ^100
+bustshot1 quakestop TIME:0
+@EnableWindow
+voice0	MASHIRO_00330
+【真白】：「妈妈！」
+
+@DisableWindow
+bustshot4 erase TIME:200 Y:220
+bustshot4 botA01S+botH08Sa X:-240 ORDER:35 TIME:400 Y:180 IX:-240 IY:260
+@EnableWindow
+voice0	BOTAN_00023
+【牡丹】：「来，喝茶」
+
+真白的妈妈一副若无其事的表情，递给我一杯茶。
+
+bustshot4 botA01S+botH01Sa TIME:200
+voice0	BOTAN_00024
+【牡丹】：「她一定是不想被你看到满脸通红的样子」
+
+@DisableWindow
+se0 SE002_012
+bustshot1 ^80
+bustshot1 ^80
+@EnableWindow
+voice0	MASHIRO_00331
+【真白】：「喂，妈妈」
+
+bustshot4 botA01S+botH18Sa TIME:200
+voice0	BOTAN_00025
+【牡丹】：「不过，你就原谅她吧。她也是一个女孩子，很容易害羞的」
+
+@DisableWindow
+se0 SE002_012
+bustshot1 ^40
+@EnableWindow
+voice0	MASHIRO_00332
+【真白】：「等等……！」
+
+bustshot4 botA01S+botH01Sa TIME:200
+voice0	BOTAN_00026
+【牡丹】：「你不用担心成一副快哭出来的样子啦。你的表情又没有很奇怪」
+
+@DisableWindow
+bustshot0 masB03SS+masH20SSa X:520 ORDER:20 TIME:400 Y:180 IX:720 IY:180
+@EnableWindow
+voice0	MASHIRO_00333
+【真白】：「咦……？」
+
+【晶也】：「咦？」
+
+这时，真白突然露出头。
+
+@DisableWindow
+bustshot0 +masH17SSb TIME:200
+bustshot0 erase TIME:200 X:920
+@EnableWindow
+voice0	MASHIRO_00334
+【真白】：「！」
+
+但是，一瞬间就又藏起来了。
+
+@DisableWindow
+bustshot4 +botH08Sa TIME:200
+bustshot4 _10
+bustshot4 _10
+@EnableWindow
+voice0	BOTAN_00027
+【牡丹】：「上当了上当了」
+
+@DisableWindow
+bustshot1 +jyaH02S TIME:200
+bustshot1 quake VECTOR:4 LEVEL:2 TIME:-1
+se0 SE002_012
+bustshot1 ^200
+bustshot1 ^200
+bustshot1 quakestop TIME:0
+@EnableWindow
+voice0	MASHIRO_00335
+【真白】：「妈妈！够了，你走开」
+
+@DisableWindow
+.bustshot1 X:<@0 Y:@80 TIME:200
+.bustshot2 X:<@0 Y:@80 TIME:200
+execute
+.bustshot1 X:<@240 TIME:400
+.bustshot2 X:<@240 TIME:400
+.bustshot4 X:>@240 TIME:400
+execute
+@EnableWindow
+voice0	BOTAN_00028
+【牡丹】：「真白好可爱～」
+
+@DisableWindow
+bustshot1 +jyaH01S TIME:200
+se0 SE002_012
+bustshot1 ^30
+bustshot1 ^30
+bustshot1 ^30
+@EnableWindow
+voice0	MASHIRO_00336
+【真白】：「喂～」
+
+@DisableWindow
+@RegisterRouteInfo 0, 0, 200, 0, 0, -1
+@RegisterRouteInfo 0, 0, 400, 0, 0, 2
+@RegisterRouteInfo 0, 0, 400, 0, 0, -2
+@RegisterRouteInfo 0, 0, 400, 0, 0, 2
+@RegisterRouteInfo 0, 0, 200, 0, 0, -1
+@StartMovementOfBSByRouteInfo 1
+@RegisterRouteInfo 0, 0, 200, 0, 0, -1
+@RegisterRouteInfo 0, 0, 400, 0, 0, 2
+@RegisterRouteInfo 0, 0, 400, 0, 0, -2
+@RegisterRouteInfo 0, 0, 400, 0, 0, 2
+@RegisterRouteInfo 0, 0, 200, 0, 0, -1
+@StartMovementOfBSByRouteInfo 4
+@EnableWindow
+真白的妈妈上下摇动着玩偶的胳膊。
+
+明明那并不是真白本人的手，但是她本人却好像感觉到了似的。
+
+@DisableWindow
+bustshot1 +jyaH02S TIME:200
+bustshot1 quake VECTOR:4 LEVEL:2 TIME:-1
+se0 SE002_012
+bustshot1 ^200
+bustshot1 quakestop TIME:0
+@EnableWindow
+voice0	MASHIRO_00337
+【真白】：「妈妈！」
+
+bustshot4 +botH19Sa TIME:200
+voice0	BOTAN_00029
+【牡丹】：「嗯嗯」
+
+可能因为是在跟母亲讲话，她的语气微妙地有些孩子气。
+
+
+//ここでＣＧ消す。真白立ち絵表示です。
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+.bustshot1 erase TIME:400 X:-200
+.bustshot2 erase TIME:400 X:-200
+.bustshot4 erase TIME:400 X:-200
+execute
+bustshot0 masA03S+masH18Sa X:0 ORDER:60 TIME:400 Y:180 IX:240 IY:180
+@EnableWindow
+bgm0 BGM06
+
+voice0	MASHIRO_00338
+【真白】：「……呜呜～」
+
+于是，她本人最后还是出来说话了。
+
+小邪神这个替身到底是干什么用的啊。
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00339
+【真白】：「今天到底是怎么回事？」
+
+【晶也】：「我只是来看望你一下」
+
+【晶也】：「啊，不」
+
+bustshot0 +masH12Sa TIME:200
+voice0	MASHIRO_00340
+【真白】：「？」
+
+现在应该说实话吗？
+
+我想和真白搞好关系。
+
+……说实话，这话直接说出来感觉怪怪的。应该说，连我自己都觉得有点恶心。
+
+不过，还是对她表达出这个意思为好吧。反正我也说不出什么漂亮话。
+
+这是为了社团活动。
+
+如果真白拒绝我的话，只要继续寻找其他办法就行了。
+
+【晶也】：「真白，我想和你更亲近一点」
+
+bustshot0 masA03M+masH46Ma TIME:200
+voice0	MASHIRO_00341
+【真白】：「……啊？」
+
+【晶也】：「啊，当然是说在社团活动时啦」
+
+总之，我选择最直接的方式来表达。
+
+真白的反应究竟会如何呢……
+
+bustshot0 masA03S+masH01Sa TIME:200
+voice0	MASHIRO_00342
+【真白】：「原来如此，是这样啊」
+
+//ここは普通に可愛く読んで下さい。
+//意味合い的には心こもってない感じなのですが、
+//あまり強調すると嫌味になってしまうので（木緒）
+
+bustshot0 +masH38Sa TIME:200
+voice0	MASHIRO_00343
+【真白】：「哇～晶也学长，麻烦你特意过来，真是太感谢了。我也一直很想和你搞好关系呢～」
+
+【晶也】：「…………」
+
+bustshot0 +masH39Sa TIME:200
+voice0	MASHIRO_00344
+【真白】：「今后也务必请你多多关照了哦」
+
+【晶也】：「啊，嗯」
+
+真白露出笑容。
+
+但是她的反应与表情相反，让我有种空虚寂寥的感觉。
+
+她是还在生气，还是说根本没有拿我当一回事呢。
+
+说不定，按照她字面上的意思理解就行了。
+
+不，既然真白都这样说了，我至少应该相信她吧。
+
+【晶也】：「好」
+
+bustshot0 +masH46Sa TIME:200
+voice0	MASHIRO_00345
+【真白】：「……咦？」
+
+【晶也】：「明天开始也请多关照了。还有，今天真的很抱歉」
+
+se0 SE002_013
+我打算站起身。
+
+@DisableWindow
+bustshot0 erase TIME:200
+bustshot0 masB03M+masH20Ma X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+bgm0 fadeout TIME:1500
+voice0	MASHIRO_00346
+【真白】：「等、等一下」
+
+【晶也】：「嗯？」
+
+bustshot0 masB03S+masH15Sa X:0 ORDER:10 TIME:200 Y:180
+bgm0 BGM25
+voice0	MASHIRO_00347
+【真白】：「本来，刚刚谈过了就应该完事了，但是」
+
+【晶也】：「？」
+
+总觉得她的语气听起来犹豫不决。
+
+bustshot0 masB03S+masH30Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MASHIRO_00348
+【真白】：「我有一句话想问你」
+
+【晶也】：「嗯？」
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00349
+【真白】：「那个，学长你给我一种不像同龄人的感觉……啊，并不是那种很成熟，让人很憧憬的感觉哦」
+
+她认真地把ＦＬＡＧ一一折断。
+
+bustshot0 masA03S+masH11Sa TIME:200
+voice0	MASHIRO_00350
+【真白】：「只是，感觉你好像是带着存档在玩游戏的二周目」
+
+voice0	MASHIRO_00351
+【真白】：「总觉得现在的学长好像没有什么感兴趣的事，或者说没有什么能让你产生热情的事……」
+
+se0 SE002_015B
+【晶也】：「！」
+
+bustshot0 masA03S+masH19Sa TIME:200
+voice0	MASHIRO_00352
+【真白】：「……学长？」
+
+真白的声音有些讶异。
+
+bustshot0 masA03S+masH15Sa TIME:200
+voice0	MASHIRO_00353
+【真白】：「那个……我是不是说得太过分了？」
+
+【晶也】：「没事啦，没什么大不了的」
+
+反正她都已经说出来了。
+
+voice0	MASHIRO_00354
+【真白】：「真的吗？」
+
+【晶也】：「我只是有点吃惊，你心里居然想着这种事」
+
+.bustshot0 erase TIME:200
+.bustshot1 masA03M+masH17Ma X:0 ORDER:50 TIME:200 Y:180
+execute
+bustshot1 quake VECTOR:4 LEVEL:5
+voice0	MASHIRO_00355
+【真白】：「……！」
+
+我感到她屏住了呼吸。
+
+看来我刺到了她的痛处。
+
+……就像她刚才说中我的痛处一样。
+
+.bustshot1 erase TIME:200
+.bustshot0 masA03S+masH28Sa X:0 ORDER:50 TIME:200 Y:180
+execute
+voice0	MASHIRO_00356
+【真白】：「…………」
+
+【晶也】：「怎么了？我也说得太过分了吗？」
+
+bustshot0 masB03S+masH28Sa X:0 TIME:200 ORDER:50 Y:180
+voice0	MASHIRO_00357
+【真白】：「其实」
+
+【晶也】：「嗯？」
+
+bustshot0 +masH29Sa TIME:200
+voice0	MASHIRO_00358
+【真白】：「其实我想说得更直接一点，但是我明明不了解你，要是那样说的话可能也有点过分吧」
+
+【晶也】：「不是吧？你还想说更多刺探我内心深处的话吗……？」
+
+真是无尽的恐怖。
+
+bustshot0 masA03M+masH28Ma X:0 ORDER:50 TIME:200 Y:180
+voice0	MASHIRO_00359
+【真白】：「所以拿着这个」
+
+【晶也】：「咦？」
+
+不知何时，真白对我伸出了手。
+
+她递给我的是ＰＳＱ。
+
+【晶也】：「这是……」
+
+bustshot0 masA03S+masH29Sa X:0 ORDER:50 TIME:200 Y:180
+voice0	MASHIRO_00360
+【真白】：「不用客气。我家有３台」
+
+【晶也】：「你怎么有这么多啊。不对，重点不是这个」
+
+bustshot0 masA03S+masH09Sa TIME:200
+voice0	MASHIRO_00361
+【真白】：「既然我们在空竞里是那个样子，就只能找其它办法了吧？」
+
+【晶也】：「我可不擅长玩游戏啊」
+
+bustshot0 masA03S+masH28Sa TIME:200
+voice0	MASHIRO_00362
+【真白】：「我也不擅长空竞。就算一起去集训，也不会被当一回事」
+
+bustshot0 masA03S+masH27Sa TIME:200
+她唰地移开了视线。
+
+咦？她是不是有点记仇？
+
+【晶也】：「可是……」
+
+bustshot0 +masH44Sa TIME:200
+voice0	MASHIRO_00363
+【真白】：「反正，你就玩一下试试嘛。就当是你任性搞砸了之后，被布置的惩罚游戏」
+
+【晶也】：「惩罚游戏……」
+
+bustshot0 +masH01Sa TIME:200
+voice0	MASHIRO_00364
+【真白】：「我只是想看看你玩游戏的样子而已」
+
+【晶也】：「…………」
+
+唔，把游戏当成交流工具的话，倒是可以接受。
+
+【晶也】：「那好吧」
+
+就这样，真白半强迫地把ＰＳＱ递给了我。
+
+scene erase TIME:600 MASK:nBLIND01
+//背景：青空
+
+scene BG00B_s01 TIME:600 MASK:nBLIND01
+
+我离开真白的家，踏上回家的路。
+
+今天，我们的关系不知算是有了点进展，还是一无所获。
+
+【晶也】：「……嗯，这个应该……算是收获吧？」
+
+我看着真白塞给我的ＰＳＱ，试图强迫自己接受。
+
+
+//暗転
+scene erase TIME:1000
+bgm0 fadeout TIME:1000
+
+//時間経過
+
+//背景：晶也の部屋（夜）
+scene BG22C_s03 TIME:1000
+bgm0 BGM37
+
+【晶也】：「……就到这里吧」
+
+我早早结束学习，从包里取出那件东西。
+
+【晶也】：「嗯……」
+
+我把真白借给我的ＰＳＱ摆在面前。
+
+说实话，我不怎么想玩。
+
+
+//回想
+
+scene erase TIME:600
+.bustshot1 FRAME_W X:0 ORDER:20 TIME:0 Y:0
+.bustshot0 masA03S+masH11Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG28A_s02 TIME:600
+voice0	MASHIRO_00351
+【真白】：「总觉得现在的学长好像没有什么感兴趣的事，或者说没有什么能让你产生热情的事…………」
+
+
+scene erase TIME:600
+//背景：晶也の部屋
+scene BG22C_s01 TIME:600
+
+【晶也】：「你还真是口无遮拦啊」
+
+我苦笑着站起身，走向衣柜。
+
+扒开胡乱塞进里面的杂物，拽出深处的某件东西。
+
+那是如今已经变得不合脚的反重力鞋。
+
+明明应该是永远不会再拿出来的东西，但是最近我经常这么拿出它，盯着它看。
+
+【晶也】：「……我是不是还在留恋？」
+
+我自己问自己，但实在是不知道答案。
+
+以前，我不甘心到呼吸困难，各种各样复杂的感情混在一起，导致我只要看到这双鞋，就连站都站不稳。
+
+@RegisterKanaTemporarily 燻,くすぶ
+但是现在，看到它只会让我心中烦闷不已。
+
+……总觉得，这让我很悲伤。
+
+都是过去的事了。反正我都已经重新回到空竞的世界了。
+
+但是说起来，这几年间我都没有再次体会过那时的热情。
+
+或许我无意识地在内心深处为自己踩好了刹车。
+
+也许，这也影响到了我现在的教练工作。
+
+【晶也】：「好久没认真玩过游戏了，这次就来试试吧」
+
+说起来，这也算是个好机会。
+
+总之，试试看吧。
+
+【晶也】：「……不对，要不要先看看攻略？」
+
+虽然我大概看不懂，不过为了让游戏流程更有效率，一开始就考虑好方针比较好吧。
+
+我启动电脑。
+
+bgm0 fadeout TIME:1000
+
+【晶也】：「啊，有邮件」
+
+我浏览一遍邮件，随手回了个信。
+
+……
+
+…………
+
+voice0	RIKA_00325
+【莉佳】：「日向学长？」
+
+在数次邮件来往之后，窗户对面传来声音。
+
+
+//ＣＧ：莉佳の部屋・窓枠
+scene VCG10B_10000 TIME:400
+se0 SE007_019
+
+scene VCG10B_40202 TIME:600 MASK:masktest01_s05
+
+bgm0 BGM04
+
+【晶也】：「市之濑，晚上好」
+
+发来邮件的人是市之濑。
+
+我们交换了前几天集训中拍摄的照片。
+
+scene VCG10B_40105 TIME:200
+voice0	RIKA_00326
+【莉佳】：「啊，太好了～」
+
+她放下心来似的轻声说。
+
+【晶也】：「怎么了？」
+
+scene VCG10B_40102 TIME:200
+voice0	RIKA_00327
+【莉佳】：「没事，只是觉得，平时你都是这样打开窗户说话的，所以担心你今天身体是不是不舒服」
+
+【晶也】：「……市之濑，这是你的真心话吗？」
+
+scene VCG10B_40106 TIME:200
+voice0	RIKA_00328
+【莉佳】：「啊？」
+
+【晶也】：「啊，没什么，不用在意」
+
+都怪今天的经历，我都有点难以相信女生说的话了。
+
+不过，市之濑应该不是那样的人。
+
+【晶也】：「谢谢。看来你是在担心我」
+
+scene VCG10B_40105 TIME:200
+voice0	RIKA_00329
+【莉佳】：「这点小事不用客气啦。如果你正在忙什么的话，我才是打扰你了」
+
+【晶也】：「嗯，刚才确实在干别的，而且也有其它的原因吧」
+
+scene VCG10B_40104 TIME:200
+voice0	RIKA_00330
+【莉佳】：「原因……？」
+
+【晶也】：「我重新想了想，虽然你是我的邻居，但是偷看女孩子的房间毕竟不太好吧」
+
+scene VCG10B_40107 TIME:200
+voice0	RIKA_00331
+【莉佳】：「你偷看了吗？」
+
+【晶也】：「怎么可能！我才没有」
+
+scene VCG10B_40105 TIME:200
+voice0	RIKA_00332
+【莉佳】：「就是嘛」
+
+市之濑点头表示信任我。
+
+scene VCG10B_40115 TIME:200
+voice0	RIKA_00333
+【莉佳】：「而且，我也有仔细采取过防御手段」
+
+是安全裤之类的东西吗。
+
+scene VCG10B_40111 TIME:200
+voice0	RIKA_00334
+【莉佳】：「如果你突然来看，或者强行要看的话，我就很为难啦」
+
+【晶也】：「上次真的很抱歉……」
+
+她提到的把柄，真是让我抬不起头来。
+
+scene VCG10B_40102 TIME:200
+voice0	RIKA_00335
+【莉佳】：「嘿嘿，开玩笑的啦」
+
+【晶也】：「我的罪恶感真的好沉重啊」
+
+voice0	RIKA_00336
+【莉佳】：「我就知道你是这样的人，所以也没有特别提防你啊」
+
+【晶也】：「……谢谢」
+
+她的这份淳朴。
+
+真想让某人好好学学。
+
+scene VCG10B_40104 TIME:200
+voice0	RIKA_00337
+【莉佳】：「话说回来，你为什么会突然在意这个呢？」
+
+【晶也】：「这个，最近嘛，突然有了类似的机会，所以就想学习一下吧……」
+
+scene VCG10B_40103 TIME:200
+voice0	RIKA_00338
+【莉佳】：「类似的机会……？」
+
+【晶也】：「那个，应该说，就是看到女孩子房间的机会」
+
+//あとの台詞に繋がるよう、説明パートを入れました（木緒）
+
+//赤面
+
+scene VCG10B_40211 TIME:200
+voice0	RIKA_00339
+【莉佳】：「～～～！」
+
+市之濑突然沉默了下来。
+
+【晶也】：「……市之濑？」
+
+scene VCG10B_40213 TIME:200
+voice0	RIKA_00340
+【莉佳】：「那当然了！怎么能盯着女孩子的房间来回打量呢……！」
+
+scene VCG10B_40211 TIME:200
+voice0	RIKA_00341
+【莉佳】：「我觉得，明，明日香学姐一定也是拿出了十二分的勇气」
+
+【晶也】：「等等。麻烦你等一下。我感觉你又产生了天大的误会」
+
+
+//暗転
+scene erase TIME:600 MASK:nBLIND01
+
+恐怕她是误会我要去明日香的房间，或者是已经去过明日香的房间了吧。
+
+……市之濑也有市之濑的问题。她总是认为我和明日香是一对。
+
+总之，我把今天发生的事对她和盘托出。
+
+
+//背景戻す
+
+//.bustshot0 AKCG10B_D04 X:0 ORDER:10 TIME:0 Y:0
+//.bustshot1 AKCG10B_C1 X:0 ORDER:20 TIME:0 Y:0
+//scene AKCG10B_A4 TIME:200
+scene VCG10B_40104 TIME:600 MASK:nBLIND01
+【晶也】：「所以，我打算开始玩噬魔猎人」
+
+voice0	RIKA_00342
+【莉佳】：「魔大大吗」
+
+【晶也】：「原来简称真的是这个啊……」
+
+怎么没人阻止一下这个称呼流行起来啊。
+
+voice0	RIKA_00343
+【莉佳】：「不久之前刚出了最新作吧」
+
+【晶也】：「你也在玩吗？」
+
+//.bustshot0 AKCG10B_D03 X:0 ORDER:10 TIME:0 Y:0
+//.bustshot1 AKCG10B_C1 X:0 ORDER:20 TIME:0 Y:0
+//scene AKCG10B_A4 TIME:200
+scene VCG10B_40103 TIME:200
+voice0	RIKA_00344
+【莉佳】：「前作都和朋友一起玩过，不过我最近也开始新的社团活动了，就没玩」
+
+【晶也】：「是吗……」
+
+【晶也】：「那你有没有什么建议能给我？」
+
+//.bustshot0 AKCG10B_D06 X:0 ORDER:10 TIME:0 Y:0
+//.bustshot1 AKCG10B_C1 X:0 ORDER:20 TIME:0 Y:0
+//scene AKCG10B_A4 TIME:200
+scene VCG10B_40106 TIME:200
+voice0	RIKA_00345
+【莉佳】：「建议？」
+
+市之濑抬头望天思考。
+
+//.bustshot0 AKCG10B_D02 X:0 ORDER:10 TIME:0 Y:0
+//.bustshot1 AKCG10B_C1 X:0 ORDER:20 TIME:0 Y:0
+//scene AKCG10B_A4 TIME:200
+scene VCG10B_40102 TIME:200
+voice0	RIKA_00346
+【莉佳】：「这种问题，你还是去问有坂同学比较好吧？」
+
+【晶也】：「您说得对」
+
+我无话可说。
+
+市之濑老师的建议实在太正确了，于是我决定去问邪神大人。
+
+scene erase TIME:1000
+
+//アイキャッチ表示
+@DisableWindow
+voice0 stop
+se0 fadeout TIME:500
+bgm0 fadeout TIME:2000
+
+scene AKECGEX03_s02 TIME:1000
+wait 1000
+scene erase TIME:1000
+
+
+//背景：久奈浜学院・１年生教室
+scene BG04A_s06 TIME:1000
+bgm0 BGM03
+
+@EnableWindow
+第二天一大早，我就跑到真白的教室。
+
+@DisableWindow
+bustshot0 masA03M+masH17Ma X:0 ORDER:10 TIME:400 Y:180 IX:-240 IY:180
+bustshot0 quake VECTOR:4 LEVEL:2
+@EnableWindow
+voice0	MASHIRO_00365
+【真白】：「噫……学长」
+
+bustshot0 masA03S+masH17Sa TIME:200
+【晶也】：「至于那么嫌弃吗。我有点事情想问你……哎，喂」
+
+bustshot0 masA03S+masH08Sa TIME:200
+bustshot0 X:>@60 TIME:200
+真白制止了我，并拉着我的袖子。
+
+bustshot0 X:>@120 TIME:400
+voice0	MASHIRO_00366
+【真白】：「到这边来一下」
+
+@DisableWindow
+bustshot0 erase TIME:400 X:320
+@EnableWindow
+【晶也】：「喂喂」
+
+scene erase TIME:600 MASK:nBLIND01
+
+//背景：久奈浜学院・廊下
+.bustshot0 masB03S+masH30Sa X:0 ORDER:10 TIME:200 Y:180
+scene BG03A_s01 TIME:600 MASK:nBLIND01
+
+她拉着我，从人多的门口附近，来到人少的走廊。
+
+voice0	MASHIRO_00367
+【真白】：「你一大早过来，就是为了让我告诉你武器的特点？」
+
+【晶也】：「因为种类太多了，我看不懂啊」
+
+bustshot0 +masH29Sa TIME:200
+voice0	MASHIRO_00368
+【真白】：「看来你还是想玩的呀」
+
+【晶也】：「那当然了」
+
+刚开始玩这个游戏，我正在通过教学任务，通过实践记住基础操作。
+
+而在任务过程中，首先让我感到迷茫的就是武器。
+
+这武器的种类也太多了吧。
+
+所以，我就来请教资深人士了。
+
+bustshot0 +masH29Sa TIME:200
+voice0	MASHIRO_00369
+【真白】：「话是这么说，但每种武器都有不同的特点和属性，要我推荐一种很难啊」
+
+bustshot0 +masH01Sa TIME:200
+voice0	MASHIRO_00370
+【真白】：「而且你也不用执着于一种武器」
+
+【晶也】：「不是，我才开始玩，学不会用全部武器啊」
+
+bustshot0 +masH29Sa TIME:200
+voice0	MASHIRO_00371
+【真白】：「你有什么喜好吗？前卫后卫之类的。还有近战和远程，重视效率什么的，玩法有很多种」
+
+bustshot0 +masH01Sa TIME:200
+voice0	MASHIRO_00372
+【真白】：「啊，对了，还可以用武器进行性格占卜哦。这个占卜还挺准的，大受欢迎呢。所以从性格反推武器可能也不错」
+
+//「大剣」 読み：『たいけん』です
+bustshot0 masA03S+masH07Sa TIME:200
+voice0	MASHIRO_00373
+【真白】：「学长你……比较怕麻烦，所以就用大剑吧」
+
+【晶也】：「不要随便就把我当成怕麻烦的人。美咲才是这种人吧」
+
+@DisableWindow
+bustshot0 masB03S+masH32Sa TIME:200
+bustshot0 ^10
+bustshot0 ^10
+@EnableWindow
+voice0	MASHIRO_00374
+【真白】：「你不要胡说」
+
+【晶也】：「这还真是抱歉」
+
+明明气氛平和，而且才刚开始讲话，我们就开始互瞪。
+
+……我的目的不是为了解决我们之间的不和吗？
+
+【晶也】：「那我顺便问一句，美咲用什么武器？」
+
+bustshot0 masA03M+masH27Ma TIME:200
+voice0	MASHIRO_00375
+【真白】：「美咲学姐嫌记起来麻烦，所以根本不玩这个游戏」
+
+bustshot0 masA03S+masH30Sa TIME:200
+【晶也】：「那不是和我说的完全一样吗」
+
+这也太符合预想了。
+
+【晶也】：「……不过，这和空竞的思考方式也是相通的」
+
+bustshot0 +masH46Sa TIME:200
+voice0	MASHIRO_00376
+【真白】：「什么？」
+
+【晶也】：「速度型、全能型、战斗型。一个人适合哪种类型，最后基本上还是性格决定的」
+
+……等一下。
+
+那么，真白她。
+
+【晶也】：「……你使用的武器符合你的性格吗？」
+
+bustshot0 +masH28Sa TIME:200
+voice0	MASHIRO_00377
+【真白】：「这是什么意思」
+
+【晶也】：「…………」
+
+呃，就是字面意思啊。
+
+bustshot0 +masH24Sa TIME:200
+voice0	MASHIRO_00378
+【真白】：「哎～我还是别教了吧～学生这么叛逆，让人怎么教嘛～」
+
+【晶也】：「呃……抱歉」
+
+确实，我这不是请教别人的态度。
+
+bustshot0 +masH45Sa TIME:200
+voice0	MASHIRO_00379
+【真白】：「到底教不教呢～」
+
+bustshot0 +masH05Sa TIME:200
+voice0	MASHIRO_00380
+【真白】：「不过，既然对象是学长，我怎么说也没用吧」
+
+【晶也】：「唔……」
+
+真不爽。
+
+voice0	MOB010_00001
+【男人】：「早上好，有坂」
+
+.bustshot0 erase TIME:200
+.bustshot1 masA03L+masH01La X:0 TIME:200 ORDER:50 Y:180 IX:0 IY:280
+execute
+voice0	MASHIRO_00381
+【真白】：「早上好，中岛同学，今天也是一大早就这么精神呀」
+
+bustshot1 masB03M+masH06Ma X:0 TIME:200 ORDER:50 Y:180
+【晶也】：「…………」
+
+变身也太快了。
+
+为了让这个多嘴的家伙闭嘴，我得先提高自己的实力。
+
+scene erase TIME:600 MASK:nBLIND01
+bgm0 fadeout TIME:1000
+
+//背景：久奈浜学院・２年生教室
+.bustshot0 madA01S+madH01Sa X:240 ORDER:30 TIME:200 Y:180
+.bustshot1 asuA03S+asuH01Sa X:-240 ORDER:10 TIME:200 Y:180
+scene BG04A_s01 TIME:600 MASK:nBLIND01
+bgm0 BGM14
+
+voice0	MADOKA_00160
+【窗果】：「喂喂～日向同学，你开始玩魔大大了？」
+
+【晶也】：「因为很多复杂的原因吧」
+
+bustshot1 +asuH03Sa TIME:200
+voice0	ASUKA_00737
+【明日香】：「啊，那等社团活动结束之后大家一起联机吧～」
+
+【晶也】：「可以吗？」
+
+bustshot1 ^10
+voice0	ASUKA_00738
+【明日香】：「当然了」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 madA01M+madH29Ma X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:280
+execute
+@EnableWindow
+bustshot2 change +madH26Ma TIME:100
+voice0	MADOKA_00161
+【窗果】：「我就知道，所以……锵！」
+
+窗果拿出了贴满装饰的ＰＳＱ。
+
+@DisableWindow
+.bustshot2 X:<@240 TIME:400
+.bustshot3 aoiA02S+aoiH14Sd X:240 ORDER:20 TIME:400 Y:180 Z:50 IX:480 IY:180 IZ:50
+execute
+@EnableWindow
+bgm0 BGM05
+
+voice0	AOI_00196
+【葵】：「没收」
+
+bustshot2 +madH30Ma TIME:200
+bustshot2 quake VECTOR:4 LEVEL:1 TIME:-1
+voice0	MADOKA_00162
+【窗果】：「啊……」
+
+【晶也】：「节奏不错」
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot0 madA01S+madH30Sa X:-240 ORDER:30 TIME:400 Y:180 IX:-240 IY:280
+.bustshot1 aoiA02S+aoiH14Sd X:240 ORDER:20 TIME:400 Y:180 IX:240 IY:280
+execute
+bustshot0 ^10
+bustshot0 ^10
+@EnableWindow
+voice0	MADOKA_00163
+【窗果】：「不是你想的这样，老师。我都说了不行，但是ＰＳＱ它自己非要跟过来～！」
+
+bustshot1 +aoiH08Sa TIME:200
+voice0	AOI_00197
+【葵】：「是吗，那么我会好好训一下这个不听话的ＰＳＱ，等放学之后你再过来接它吧」
+
+bustshot0 +madH28Sa TIME:200
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	MADOKA_00164
+【窗果】：「啊……呜……」
+
+bustshot1 +aoiH07Sd TIME:200
+voice0	AOI_00198
+【葵】：「你没意见吧？」
+
+【晶也】：「真是精彩」
+
+@DisableWindow
+.bustshot1 erase TIME:400 X:480
+.bustshot0 X:>@480 TIME:400
+.bustshot2 asuA03S+asuH06Sa X:-240 ORDER:10 TIME:200 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00739
+【明日香】：「啊哈哈，让人无话可说了……」
+
+scene erase TIME:600 MASK:nBLIND01
+bgm0 fadeout TIME:600
+//背景：部室
+scene BG33D_s01 TIME:600 MASK:nBLIND01
+
+bgm0 BGM11
+
+那天的社团活动后。
+
+@DisableWindow
+bustshot3 madA01S+madH25Sa X:0 ORDER:20 TIME:400 Y:180 IX:0 IY:260
+@EnableWindow
+窗果拿回了ＰＳＱ，激动得气喘吁吁的，开始准备联机。
+
+
+@DisableWindow
+.bustshot0 asuA03S+asuH03Sa X:445 ORDER:10 TIME:400 Y:180 IX:865 IY:180
+.bustshot1 masA03S+masH17Sa X:135 ORDER:40 TIME:400 Y:180 IX:555 IY:180
+.bustshot2 misA03S+misH01Sa X:-130 ORDER:30 TIME:400 Y:180 IX:290 IY:180
+.bustshot3 X:<@420 TIME:400
+execute
+@EnableWindow
+voice0	MASHIRO_00382
+【真白】：「居然会来这么多人……」
+
+而作为元凶的真白，面对这个状况却显得有些慌乱。
+
+【晶也】：「那就不玩了？」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot4 masA03M+masH22Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MASHIRO_00383
+【真白】：「晶也学长，你真的很爱欺负人」
+
+被她瞪了一眼，我选择闭嘴。
+
+【晶也】：「那我们真的要在这里玩吗」
+
+还是先问一下社团经理吧。
+
+@DisableWindow
+.bustshot4 erase TIME:400 X:-240
+.bustshot3 madA01S+madH27Sa X:0 ORDER:20 TIME:400 Y:180 IX:240 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00165
+【窗果】：「有种做坏事的感觉，不也挺好的吗？」
+
+【晶也】：「可别到最后所有人的游戏机都被没收了……」
+
+虽说已经放学了，但这里是社团活动室。
+
+如果老师发现了，一定会说我们没有学生的自觉，好好骂我们一顿的。
+
+@DisableWindow
+.bustshot3 erase TIME:200 X:200
+.bustshot2 misA03S+misH01Sa X:-240 ORDER:30 TIME:400 Y:180 IX:-480 IY:180
+.bustshot0 asuA03S+asuH01Sa X:240 ORDER:10 TIME:400 Y:180 IX:0 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00740
+【明日香】：「你玩了多久？」
+
+【晶也】：「刚捏好角色」
+
+【晶也】：「话说，美咲你也要玩？」
+
+bustshot2 +misH30Sa TIME:200
+bustshot2 change +misH01Sa TIME:100
+voice0	MISAKI_00474
+【美咲】：「嗯～大家都玩的话我就玩」
+
+我不讨厌美咲这一点。
+
+【晶也】：「那就玩玩看吧」
+
+
+//時間経過
+scene erase TIME:600 MASK:nBLIND01
+
+scene BG33D_s01 TIME:600 MASK:nBLIND01
+我们选择的狩猎对象，是适合初学者挑战的巨大野猪。
+
+之前在玩教程的时候，我想过把所有武器都用一遍，再选择自己喜欢的，但又嫌麻烦，就放弃了。
+
+//「大剣」 読み：『たいけん』です
+
+@DisableWindow
+bustshot2 misA03M+misH03Ma X:0 ORDER:30 TIME:400 Y:180 IX:-240 IY:180
+@EnableWindow
+voice0	MISAKI_00475
+【美咲】：「就选大剑吧」
+
+【晶也】：「要不要来个性格测试？」
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot1 masA03S+masH22Sa X:0 ORDER:40 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MASHIRO_00384
+【真白】：「不用了」
+
+真白无视了我的调侃。
+
+bustshot1 erase TIME:200
+明日香用单手剑，窗果用弓。
+
+@DisableWindow
+bustshot3 madA01S+madH07Sa X:0 ORDER:20 TIME:600 Y:180 IX:240 IY:180
+bustshot3 change madA01S+madH30Sa TIME:100
+bustshot3 quake VECTOR:4 LEVEL:5
+@EnableWindow
+voice0	MADOKA_00166
+【窗果】：「我窗果可是很优雅的……啊房间满了！」
+
+【晶也】：「因为最多只能４人联机嘛。先到先得」
+
+虽然我觉得从武器和服装的选择上，可以判断对方的性格和与空竞有关的特点，但我才刚开始玩根本判断不出来。
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+
+.bustshot4 AKSD09Ap_s10 X:0 ORDER:40 TIME:0 Y:0//まさや
+.bustshot5 AKSD09Ap_s09 X:0 ORDER:50 TIME:0 Y:0//明日香
+.bustshot6 AKSD09Ap_s08 X:0 ORDER:30 TIME:0 Y:0//真白
+.bustshot7 AKSD09Ap_s07 X:0 ORDER:20 TIME:0 Y:0//みさき
+.bustshot8 AKSD09Ap_s02 X:0 ORDER:10 TIME:0 Y:0//まどか
+.bustshot9 AKSD09Ap_s01 X:0 ORDER:5 TIME:0 Y:0//背景
+scene VSD09A_1 TIME:1000
+@EnableWindow
+
+bgm0 BGM08
+
+总之，先开始游戏试试看。
+
+一开始感觉还好，但是在我开始习惯操作的时候，游戏里出现的敌人把我们打得满地找牙。
+
+bustshot5 quake VECTOR:4 LEVEL:1
+//bustshot0 +asuH17Sa TIME:200
+voice0	ASUKA_00741
+【明日香】：「啊～又死了」
+
+bustshot4 quake VECTOR:4 LEVEL:1
+【晶也】：「等一下，我们真的能打赢这玩意儿吗！？」
+
+完全打不动。
+
+bustshot7 quake VECTOR:4 LEVEL:1
+voice0	MISAKI_00476
+【美咲】：「！」
+
+冲上去的时候，我和明日香被打飞了。与此同时，真白和刚刚开始玩魔大大的美咲打了个滚，躲过了敌人的攻击。
+
+bustshot6 _5
+//bustshot1 +masH03Sa TIME:200
+voice0	MASHIRO_00385
+【真白】：「不愧是美咲学姐！玩得不错！」
+
+@AnimateSprite 0,AKSD09Aa,5,1000,1,null,-320,-360,0,0,0,0,false,false,0,0,11,0,false
+bustshot8 erase TIME:0
+不知道算不算意外，我们３人之中，进步最快的是美咲。
+
+bustshot7 _5
+//bustshot2 +misH10Sa TIME:200
+voice0	MISAKI_00477
+【美咲】：「真白，用刚才那个！」
+
+bustshot6 _5
+voice0	MASHIRO_00386
+【真白】：「好！吃我一记！」
+
+@DisableWindow
+se0 SE013_128B
+flash REP:3 INT:10 RGB:#FFFFFF MODE:1
+@EnableWindow
+画面划过闪光，怪物吃到了混乱的状态异常。
+
+voice0	MASHIRO_00387
+【真白】：「趁现在！」
+
+bustshot7 _5
+se0 SE002_018
+//bustshot2 +misH47Sa TIME:200
+voice0	MISAKI_00478
+【美咲】：「好！」
+
+@DisableWindow
+bustshot5 _5
+se0 SE002_017
+bustshot5 _5
+@EnableWindow
+//bustshot0 +asuH13Sa TIME:200
+voice0	ASUKA_00742
+【明日香】：「哎，哎！」
+
+我当然也……
+
+bustshot4 quake VECTOR:4 LEVEL:1
+【晶也】：「唔哦哦哦哦哦哦哦哦！」
+
+bustshot6 AKSD09Ap_s11 TIME:200
+bustshot6 quake VECTOR:4 LEVEL:1
+//bustshot1 +masH10Sa TIME:200
+voice0	MASHIRO_00388
+【真白】：「为什么你在磨刀啊！」
+
+bustshot4 AKSD09Ap_s12 TIME:200
+bustshot4 quake VECTOR:4 LEVEL:1
+【晶也】：「我还想问呢！」
+
+为什么会这样。
+
+
+//時間経過
+.bustshot9 BG_BLACK X:0 ORDER:90 TIME:0 Y:0
+.bustshot8 VSD09A_3 X:0 ORDER:80 TIME:0 Y:0
+.bustshot7 VSD09A_4 X:0 ORDER:70 TIME:0 Y:0
+.bustshot6 VSD09A_5 X:0 ORDER:60 TIME:0 Y:0
+scene VSD09A_2 TIME:800
+bgm0 fadeout TIME:1000
+
+//背景：部室前
+.bustshot1 masA03S+masH34Sa X:240 ORDER:40 TIME:0 Y:180
+.bustshot2 misA03S+misH47Sa X:-240 ORDER:30 TIME:0 Y:180
+scene BG33D_s01 TIME:800
+
+bgm0 BGM03
+bustshot1 ^20
+bustshot1 ^20
+voice0	MASHIRO_00389
+【真白】：「美咲学姐，你好厉害！你是天才！」
+
+bustshot2 +misH46Sa TIME:200
+voice0	MISAKI_00479
+【美咲】：「虽然这话也没让我很高兴，不过还是谢谢你」
+
+第一次玩的结果。
+
+美咲→出乎意料的才能。
+明日香→只要习惯之后还可以。
+
+我→连按钮都按不准。
+
+@RegisterKanaTemporarily 暗澹,あんたん
+真是前途无亮的结果。
+
+我居然如此不擅长玩游戏……不，我觉得我这样应该算普通人水平吧。
+
+@DisableWindow
+bustshot1 +masH03Sa TIME:200
+bustshot1 ^10
+bustshot1 ^10
+@EnableWindow
+voice0	MASHIRO_00390
+【真白】：「下次我们一起去打丝瓜吧！」
+
+bustshot2 +misH32Sa TIME:200
+voice0	MISAKI_00480
+【美咲】：「不好意思，我听不懂你在说什么～」
+
+她们两个玩得很开心。
+
+我感觉自己像是拼命挣扎也没能得奖的选手，正仰望着领奖台上的获奖者。
+
+我有自信，这个比喻绝对不合适。
+
+@DisableWindow
+.bustshot1 erase TIME:200 X:0
+.bustshot2 erase TIME:200 X:-480
+.bustshot0 asuA03S+asuH49Sa X:0 ORDER:10 TIME:400 Y:180 IX:240 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00743
+【明日香】：「晶也同学，原来你也有不擅长的东西呀」
+
+【晶也】：「我哪有那么万能啊」
+
+我与同样没能得奖的明日香互相安慰着。
+
+@DisableWindow
+.bustshot0 X:>@240 TIME:400
+.bustshot1 masA03S+masH03Sa X:-240 ORDER:40 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	MASHIRO_00391
+【真白】：「明日香学姐，你可能比较适合这种装备吧」
+
+bustshot0 +asuH01Sa TIME:200
+bustshot0 ^10
+voice0	ASUKA_00744
+【明日香】：「哪个哪个？」
+
+【晶也】：「……那个，我说」
+
+我瞬间失去了互相安慰的对象。
+
+真的成了孤家寡人了。
+
+bustshot0 +asuH36Sa TIME:200
+voice0	ASUKA_00745
+【明日香】：「那个，你也帮晶也同学推荐一下……」
+
+总觉得她邀请我的方式显得我很悲惨。
+
+bustshot1 +masH29Sa TIME:200
+voice0	MASHIRO_00392
+【真白】：「学长的实力还不够」
+
+喂……虽然这是事实。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 masB03M+masH01Ma X:0 ORDER:40 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MASHIRO_00393
+【真白】：「学长」
+
+bustshot2 masA03M+masH01Ma TIME:200
+真白伸出右手。
+
+【晶也】：「？」
+
+voice0	MASHIRO_00394
+【真白】：「这是右手。你知道吗？」
+
+【晶也】：「你的意思是我的游戏水平蹩脚到左右不分吗？」
+
+@DisableWindow
+bustshot2 +masH45Ma TIME:200
+bustshot2 X:<@0 Y:@60 TIME:200
+bustshot2 _20
+bustshot2 _20
+bustshot2 _20
+bustshot2 _20
+@EnableWindow
+voice0	MASHIRO_00395
+【真白】：「……我磨我磨我磨我磨」
+
+【晶也】：「不要学磨刀的样子，也不要发出声音」
+
+……我们的立场倒转得如此彻底，反而让我有种一切都无所谓了的感受。
+
+@DisableWindow
+bustshot2 +masH39Ma TIME:200
+bustshot2 X:<@0 Y:@-60 TIME:200
+@EnableWindow
+voice0	MASHIRO_00396
+【真白】：「哎嘿嘿～好爽啊」
+
+好吧，她看起来心情不错，就随她去吧。
+
+bustshot2 erase TIME:200
+【晶也】：「好，那我先把操作记住」
+
+趁真白放过我的时候，我自言自语复习操作。
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot3 madA01S+madH20Sa X:480 ORDER:20 TIME:400 Y:180 Z:100 IX:680 IY:180 IZ:100
+execute
+@EnableWindow
+voice0	MADOKA_00167
+【窗果】：「那个～」
+
+【晶也】：「我要这么想，这都是为了交流……」
+
+
+@DisableWindow
+bustshot3 +madH22Sa TIME:200
+bustshot3 X:<@100 TIME:400
+@EnableWindow
+voice0	MADOKA_00168
+【窗果】：「等等，我呢？那个，喂」
+
+【晶也】：「明天至少要掌握按钮操作！」
+
+@DisableWindow
+bustshot3 +madH30Sa TIME:0
+bustshot3 _20
+bustshot3 _20
+@EnableWindow
+voice0	MADOKA_00169
+【窗果】：「喂！我要哭了哦！要嚎啕大哭了哦！」
+
+
+//暗転
+scene AKECG02_s02 TIME:800
+
+哎……
+
+不管怎么说，以真白为中心的“社团活动后游戏俱乐部”，虽然有点乱糟糟的感觉，不过也算是顺利迈出了第一步。
+
+scene erase TIME:1000
+//SDアイキャッチ表示
+@DisableWindow
+scene BG_WHITE TIME:400
+@DrawSpriteEx 0,SDEC01.bm,2,null,-640,-360,0,0,0,0,0,0,false,false,0,0,10,0,false
+wait 1000
+bgm0 fadeout TIME:4000
+wait 3000
+voice0 stop
+se0 stop
+
+//背景：部室
+
+.bustshot4 AKSD09Ap_s10 X:0 ORDER:40 TIME:0 Y:0//まさや
+.bustshot5 AKSD09Ap_s09 X:0 ORDER:50 TIME:0 Y:0//明日香
+.bustshot6 AKSD09Ap_s08 X:0 ORDER:30 TIME:0 Y:0//真白
+.bustshot7 AKSD09Ap_s07 X:0 ORDER:20 TIME:0 Y:0//みさき
+.bustshot8 AKSD09Ap_s02 X:0 ORDER:10 TIME:0 Y:0//まどか
+.bustshot9 AKSD09Ap_s01 X:0 ORDER:5 TIME:0 Y:0//背景
+scene BG_BLACK TIME:1000
+@AnimateSprite 0,AKSD09Aa,5,1000,1,null,-320,-360,0,0,0,0,false,false,0,0,11,0,false
+bustshot8 erase TIME:0
+
+@EnableWindow
+而在第二天。
+
+bgm0 BGM10
+
+//bustshot2 +misH32Sa TIME:200
+voice0	MISAKI_00481
+【美咲】：「死三次就失败了，晶也你退后一点」
+
+bustshot4 AKSD09Ap_s12 TIME:400
+【晶也】：「……抱歉」
+
+今天的表现也是一塌糊涂。
+
+可以说我被她远远甩下了。
+
+女孩子们愉快地交谈着。
+
+而我则严重感到自己被孤立了。
+
+【晶也】：「可恶，我根本玩不好」
+
+没办法做出想要的动作。
+
+立场倒转得太彻底，我连插嘴都很难。
+
+//bustshot0 +asuH03Sa TIME:200
+voice0	ASUKA_00746
+【明日香】：「能看到晶也同学跟平时不同的一面，我感觉挺新奇的」
+
+【晶也】：「呜呜……」
+
+bustshot5 AKSD09Ap_s13 TIME:400
+//bustshot0 +asuH06Sa TIME:200
+voice0	ASUKA_00747
+【明日香】：「不，不要一副快哭出来的表情啊。好，好了，不哭不哭」
+
+明日香摸着我的头，我完全不明白她是什么意思。
+
+【晶也】：「……谢谢」
+
+话说，我原来这么悲惨的吗。
+
+我都有点想哭了。这下真的要努力了。
+
+//bustshot1 +masH28Sa TIME:200
+voice0	MASHIRO_00397
+【真白】：「…………」
+
+voice0	MASHIRO_00398
+【真白】：「学长」
+
+【晶也】：「我能分清左右的，可以靠自己玩下去的」
+
+bustshot6 quake VECTOR:4 LEVEL:1
+//bustshot1 +masH09Sa TIME:200
+voice0	MASHIRO_00399
+【真白】：「……」
+
+voice0	MASHIRO_00400
+【真白】：「那好吧」
+
+在那之后，真白没有再理我。
+
+【晶也】：「她到底想说什么啊」
+
+scene erase TIME:1000
+bgm0 fadeout TIME:1000
+//暗転
+
+//背景：夜の空
+
+//飛行中
+.bustshot3 rikF05M+rikG04Ma X:700 ORDER:10 TIME:0 Y:300
+scene AKECG13L_s01 TIME:600 MASK:masktest01_s14
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,20,0,false
+@ScrollSpriteContinuously 0,-640
+
+bgm0 BGM04
+【晶也】：「很好，就这样保持姿势」
+
+bustshot3 +rikG02Ma TIME:200
+voice0	RIKA_00347
+【莉佳】：「好！」
+
+
+【晶也】：「ＯＫ，在这边转身！」
+
+@DisableWindow
+se0 SE013_122
+@StopBustshotFloating 3
+bustshot3 erase X:400 TIME:400
+@EnableWindow
+voice0	RIKA_00348
+【莉佳】：「好……！」
+
+scene erase TIME:400
+.bustshot4 rikI05M+rikJ04Ma X:-700 ORDER:10 TIME:0 Y:300
+scene AKECG13L_s01 TIME:400
+@FloatBustshot 4, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,40,0,false
+@ScrollSpriteContinuously 0,640
+
+【晶也】：「很好！」
+
+在加速状态下直接转身，而且前面还接了一个假动作。
+
+考虑到市之濑的飞行风格，我本以为这种动作对她来说会比较难。但她轻松地完成了，说明她的判断力相当优秀。
+
+bustshot4 +rikJ15Ma TIME:200
+voice0	RIKA_00349
+【莉佳】：「呼、呼，我，我做得还好吗……？」
+
+市之濑累得上气不接下气，而我用双手对她比出一个大大的圆。
+
+【晶也】：「嗯，做得不错。对手一定看不出来你的假动作」
+
+bustshot4 +rikJ01Ma TIME:200
+voice0	RIKA_00350
+【莉佳】：「太好了……！」
+
+市之濑松了一口气。
+
+bustshot4 +rikJ02Ma TIME:200
+voice0	RIKA_00351
+【莉佳】：「那个」
+
+【晶也】：「嗯？要再试一次吗？还是说试试别的动作」
+
+bustshot4 rikI05M+rikJ21Mb+rikJ02Mb TIME:200
+voice0	RIKA_00352
+【莉佳】：「不是，我是想说，谢谢你」
+
+【晶也】：「咦？啊，不用在意」
+
+bustshot4 rikI05M+rikJ02Ma TIME:200
+voice0	RIKA_00353
+【莉佳】：「可我就是会在意啊。就算你不在意，我也要道谢」
+
+【晶也】：「你可真守规矩啊……」
+
+
+//暗転
+@StopBustshotFloating 4
+scene erase TIME:600
+
+事情的契机发生于在高藤的训练之后。
+
+在集训中，我受了她很多照顾……不过，也出了一些小小的事故。
+
+因此我问她有什么可以报答她的。
+
+voice0	RIKA_00354
+【莉佳】：「那么，能答应我一个小小的请求吗？」
+
+voice0	RIKA_00355
+【莉佳】：「这件事我只能拜托日向学长你了」
+
+我心里还想市之濑到底要拜托我什么事……结果她的请求确实很有她的风格。
+
+
+//背景：夜の空
+.bustshot3 rikF05M+rikG02Ma X:700 ORDER:10 TIME:0 Y:300
+scene AKECG13L_s01 TIME:600 MASK:masktest01_s14
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,20,0,false
+@ScrollSpriteContinuously 0,-640
+
+voice0	RIKA_00356
+【莉佳】：「你能陪我训练，我真的非常感激」
+
+【晶也】：「哦，这点小事不算什么。每周只需要３次，每次也只要１小时左右」
+
+听到我的回答，市之濑摇摇头。
+
+bustshot3 +rikG13Ma TIME:200
+voice0	RIKA_00357
+【莉佳】：「不，你这么热心地指导我，而且还占用了你的时间，我真的很不好意思」
+
+//$bustshot3 +rikG01Ma TIME:200
+bustshot3 rikF05M+rikG21Mb+rikG01Mb TIME:200
+voice0	RIKA_00358
+【莉佳】：「我得想想怎么报答你才行呢……」
+
+【晶也】：「不，这是我在报答你呢……」
+
+bustshot3 +rikG02Ma TIME:200
+voice0	RIKA_00359
+【莉佳】：「但是，我只是个外校的人啊」
+
+【晶也】：「不不不，你不需要介意这个啦」
+
+两个人一直互相谢来谢去，感觉也很麻烦。
+
+【晶也】：「话说回来，市之濑……怎么说呢，你真的很认真」
+
+bustshot3 +rikG01Ma TIME:200
+voice0	RIKA_00360
+【莉佳】：「没有啦」
+
+【晶也】：「是真的。比我们这的认真多了……」
+
+bustshot3 +rikG05Ma TIME:200
+voice0	RIKA_00361
+【莉佳】：「啊，教练，不能这么说哦」
+
+【晶也】：「哎？」
+
+voice0	RIKA_00362
+【莉佳】：「就算是开玩笑，也不可以这样说自己学校的选手」
+
+bustshot3 +rikG15Ma TIME:200
+voice0	RIKA_00363
+【莉佳】：「不论发生什么，你都应该做她们坚强的后盾……」
+
+确实没错。刚刚是我失言了。
+
+【晶也】：「谢谢。你说得对。我会反省的」
+
+bustshot3 rikF05M+rikG03Ma TIME:200
+bustshot3 change rikF05M+rikG21Mb+rikG03Mb TIME:100
+voice0	RIKA_00364
+【莉佳】：「没有啦。被你夸奖我也很开心」
+
+//小声で
+//bustshot3 +rikG01Ma TIME:200
+bustshot3 rikF05M+rikG21Mb+rikG01Mb TIME:200
+voice0	RIKA_00365
+【莉佳】：「……说真的，我都想让你来当我的队友了」
+
+//ＳＥ：風の音
+se0 SE009_003
+
+【晶也】：「咦，不好意思，风太大我没听清楚」
+
+se0 fadeout TIME:500
+bustshot3 rikF05M+rikG11Ma TIME:200
+voice0	RIKA_00366
+【莉佳】：「没，没事，没什么」
+
+不过，我想继续陪市之濑训练可能不太容易。
+
+既然我们在同一个地区，那我们的选手与她们学校的选手在大赛中一定会碰上。
+
+等大赛接近，夜间训练可能也会变得很难。
+
+【晶也】：（到时候该怎么办呢……）
+
+
+//■■■選択肢■■■
+EP04_SEL2:
+@InitializeSelectedItem
+select 0:"继续与莉佳训练" 1:"差不多该结束了" OUTLINE:"与莉佳的夜间训练…"
+
+	if lwrk[0] == 0	//選択結果（0：1番目を選択時）
+	jump :EP04_SEL2_1
+
+	else
+	if lwrk[0] == 1	//選択結果（1：2番目を選択時）
+	jump :EP04_SEL2_2
+
+	endif
+	endif
+
+EP04_SEL2_1:
+//選択肢
+//１．莉佳との練習を続ける
+
+
+bustshot3 +rikG01Ma TIME:200
+其实我不用太在意这个。
+
+看学校整体实力的话，久奈滨离高藤还差得很远。
+
+对我来说，多接触接触市之濑这种用正统方式训练出的选手，好处应该会更多吧。
+
+【晶也】：（毕竟我们这边不走寻常路的选手太多了……）
+
+而且，她能迅速吸收我教的东西，身为教练我也很有成就感。
+
+从我自己的动机出发，这样的夜间训练也不错。
+
+……我让自己这样想。嗯。
+
+
+//莉佳好感度＋【１】
+lwrk[4] = lwrk[4] + 1
+
+//合流へ
+jump :EP04_SEL2_END	//先の合流部分へジャンプ
+
+
+EP04_SEL2_2:
+//２．そろそろ最後にする
+
+
+bustshot3 +rikG01Ma TIME:200
+【晶也】：（还是不太好吧……）
+
+像久奈滨这种实力比较弱的学校，选手的个人实力固然重要，但比赛战略的重要性更高。
+
+虽然我不可能把战术透露给市之濑，不过与她接触太多的话，可能会造成社团成员的不安。
+
+所以，我只打算和她适度交换情报，而这种密度较高的训练，就早点结束吧。
+
+她应该不会因为这点小事就跟我疏远。
+
+……而且，如果我再多撞见几次那种福利场面的话，绝对会让她的好感度下降得更厉害。
+
+
+//合流へ
+
+
+//選択後合流
+EP04_SEL2_END://合流用ラベル
+
+bustshot3 +rikG07Ma TIME:200
+voice0	RIKA_00367
+【莉佳】：「日向学长，你在想事情吗……？」
+
+【晶也】：「嗯，没什么，稍微想了点事」
+
+我不可能把刚刚思考的事直接说出来，于是换了个话题。
+
+【晶也】：「不过，市之濑，你还真是很想变强啊」
+
+她才一年级，就已经有了当上高藤的首发选手的实力。
+
+这就已经很厉害了，但她还拥有继续努力的上进心，这让我发自内心感到敬佩。
+
+bustshot3 +rikG01Ma TIME:200
+voice0	RIKA_00368
+【莉佳】：「是呀，我想变得更强」
+
+市之濑微笑着说道。而她的话又让我想起了其它事。
+
+【晶也】：「想变得更强……啊」
+
+她的说法，不禁让我想起了游戏。
+
+bustshot3 +rikG02Ma TIME:200
+voice0	RIKA_00369
+【莉佳】：「那个……在想事情？」
+
+【晶也】：「嗯，啊……我想到一点事」
+
+【晶也】：「等回家再说吧，是跟空竞无关的事」
+
+voice0	RIKA_00370
+【莉佳】：「……？」
+
+@StopBustshotFloating 3
+scene erase TIME:600 MASK:nBLIND01
+bgm0 fadeout TIME:1500
+//ＣＧ：莉佳の部屋・窓枠
+
+//.bustshot0 AKCG10B_D03 X:0 ORDER:10 TIME:0 Y:0
+//.bustshot1 AKCG10B_C1 X:0 ORDER:20 TIME:0 Y:0
+//scene AKCG10B_A3 TIME:600 MASK:nBLIND01
+//VCG10B_30103＝Ａ３＋Ｂなし＋Ｃ１＋Ｄ０３　の組み合わせです
+scene VCG10B_30103 TIME:600 MASK:nBLIND01
+bgm0 BGM06
+
+voice0	RIKA_00371
+【莉佳】：「喔……原来是这样，辛苦你了」
+
+我对市之濑讲了社团活动里发生的事。
+
+在开始玩游戏之前我就找她商量过一下，所以她立刻理解了来龙去脉。
+
+她的反应显得有点哭笑不得。也许她心里是在想，我怎么还在这种事上浪费训练的时间。
+
+市之濑本来就一板一眼的，会这么想也不奇怪。
+
+【晶也】：「怎么办呢。我把社团改成游戏社比较好吗」
+
+//bustshot0 AKCG10B_D05 TIME:200
+scene VCG10B_30105 TIME:200
+voice0	RIKA_00372
+【莉佳】：「日向学长，你在空竞以外的事情上还挺丢人的呢」
+
+【晶也】：「空竞方面其实也没有那么靠谱」
+
+scene VCG10B_30104 TIME:200
+voice0	RIKA_00373
+【莉佳】：「你这样说就太谦虚啦」
+
+【晶也】：「先不说这个，我可没有多少身处弱势的经验」
+
+scene VCG10B_30105 TIME:200
+voice0	RIKA_00374
+【莉佳】：「现在完全变成被教的一方了呀」
+
+【晶也】：「嗯，没想到原来这么累」
+
+而且每当发生点什么，真白都要报复我之前的行为。
+
+她都站在高人一等的立场上了，就不能多教教我吗。
+
+【晶也】：「首先，游戏的操作就很麻烦」
+
+我开始描述对我来说最难的操作问题，我总是按错按钮。
+
+【晶也】：「所以这个也是……」
+
+为了说明哪里对我比较难，我一边说着，一边从包里掏出ＰＳＱ。
+
+【晶也】：「嗯？」
+
+我发现有一样东西塞在包里，我不记得有放这个进去。
+
+这是什么？
+
+scene VCG10B_30116 TIME:200
+voice0	RIKA_00375
+【莉佳】：「体验一下被别人教的感觉，说不定也是种不错的经验哦？」
+
+攻略书？事到如今？
+
+为什么包里会有这玩意……
+
+……是谁放的？
+
+//scene AKCG10B_A2 TIME:600
+scene VCG10B_20000 TIME:600 MASK:BLIND_UD1
+voice0	RIKA_00376
+【莉佳】：「我去泡杯茶」
+
+啊。
+
+上面贴着便签纸。
+
+scene AKECG28_s01 TIME:1000 MASK:CLOCK2
+『加油』
+
+后面的内容被笔划得乱七八糟。
+
+从背面透光看过去……原来是邪神大人的画像。
+
+【晶也】：「…………」
+
+scene VCG10B_31116 TIME:400
+voice0	RIKA_00377
+【莉佳】：「好，我泡好茶了，你慢慢说吧」
+
+【晶也】：「还是算了」
+
+scene VCG10B_31112 TIME:200
+voice0	RIKA_00378
+【莉佳】：「咦，咦——？」
+
+【晶也】：「我总算明白了被人教的感觉」
+
+scene VCG10B_31107 TIME:200
+voice0	RIKA_00379
+【莉佳】：「在这几分钟之内？」
+
+【晶也】：「嗯」
+
+我轻轻握住便签纸。
+
+【晶也】：「学生果然还是需要赞扬和鼓励的」
+
+//bustshot0 AKCG10B_D11 TIME:200
+scene VCG10B_31111 TIME:200
+voice0	RIKA_00380
+【莉佳】：「哦、哦……」
+
+【晶也】：「那晚安啦」
+
+.bustshot9 VCG10B_31101 TIME:0 X:0 Y:0
+scene VCG10B_31101 TIME:200
+bustshot9 change VCG10B_31116 TIME:100
+voice0	RIKA_00381
+【莉佳】：「好，你明白了就好吧……？那晚安啦」
+
+//背景：空（夜）
+
+scene BG00C_s03 TIME:800
+于是，就这样。
+
+历经种种不可思议的波折之后，久奈滨学院的游戏部出现了这样神奇的一幕……
+
+本来是教练的选手，在本来是选手的教练的激励之下奋发图强……
+
+scene erase TIME:1000
+bgm0 fadeout TIME:2000
+
+//背景：ましろうどん店内
+
+.bustshot0 masB03M+masH46Ma X:0 ORDER:30 TIME:0 Y:180
+scene BG28A_s01 TIME:1000
+bgm0 BGM11
+
+voice0	MASHIRO_00401
+【真白】：「……太令我惊讶了」
+
+过了几天，选手已经熟练得让教练都惊讶了。
+
+虽然也就是达到了可以正常游戏的水平而已。
+
+bustshot0 +masH20Ma TIME:200
+voice0	MASHIRO_00402
+【真白】：「学长，你玩得这么熟练了啊」
+
+【晶也】：「是吗？」
+
+bustshot0 +masH30Ma TIME:200
+voice0	MASHIRO_00403
+【真白】：「是啊」
+
+【晶也】：「多谢夸奖」
+
+虽然我嘴上谦虚着，不过心里还是有点终于做到了的得意感。
+
+bustshot0 masB03S+masH45Sa TIME:200
+voice0	MASHIRO_00404
+【真白】：「我们来打这个吧，是雷属性的」
+
+【晶也】：「这个是亚种，应该是火属性吧」
+
+bustshot0 masA03S+masH46Sa TIME:200
+voice0	MASHIRO_00405
+【真白】：「啊，确实」
+
+bustshot0 +masH28Sa TIME:200
+之后，我们俩沉默着玩了一会儿ＰＳＱ。
+
+虽然这个时间段店里人很少，但就我们俩在店里的角落啪嗒啪嗒地打游戏，还是有点奇特。
+
+我心里想着要是有人来了就换个地方，但总之先集中精力对付眼前的敌人。
+
+bustshot0 +masH19Sa TIME:200
+voice0	MASHIRO_00406
+【真白】：「……好厉害」
+
+真白突然低声赞叹道。
+
+【晶也】：「什么好厉害？」
+
+bustshot0 +masH28Sa TIME:200
+voice0	MASHIRO_00407
+【真白】：「就是没想到你能学得这么快……」
+
+【晶也】：「是你教得好啦」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 masA03M+masH27Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:280
+execute
+@EnableWindow
+voice0	MASHIRO_00408
+【真白】：「那为什么我在空竞上就是没有长进呢」
+
+【晶也】：「……是因为我教的方式不够体贴吗？」
+
+我问了一个已经知道答案的问题，一个通过这次的事已经领悟到答案的问题。
+
+bustshot1 masB03M+masH15Ma TIME:200
+voice0	MASHIRO_00409
+【真白】：「学长有对我体贴过吗？」
+
+实际上确实没有体贴学员的必要。
+
+不过好好确认一下我们之间的距离感还是有必要的。
+
+正当我在心中觉得对不起她时，她突然说道。
+
+@DisableWindow
+bgm0 fadeout TIME:1500
+.bustshot1 erase TIME:200
+.bustshot0 masA03S+masH24Sa X:0 ORDER:50 TIME:200 Y:180 IX:0 IY:280
+execute
+@EnableWindow
+bgm0 BGM39
+voice0	MASHIRO_00410
+【真白】：「对不起。我说谎了」
+
+【晶也】：「？为什么真白要道歉？」
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00411
+【真白】：「学长没有做错什么」
+
+voice0	MASHIRO_00412
+【真白】：「学长明明还是魔大大新手，和刚开始玩空竞的我一样」
+
+voice0	MASHIRO_00413
+【真白】：「明明和现在的我是一样的心情，却还是没有放弃训练」
+
+voice0	MASHIRO_00414
+【真白】：「学长和自暴自弃的我不一样，并没有在别人身上找理由，而是一直在自己努力训练」
+
+bustshot0 +masH40Sa TIME:200
+voice0	MASHIRO_00415
+【真白】：「所以，错的不是学长」
+
+bustshot0 _10
+voice0	MASHIRO_00416
+【真白】：「对不起」
+
+她没有和我对视，一口气说出了这些话。
+
+【晶也】：「好啦，要争谁对谁错就没完没了了」
+
+而且本来也不是说的这个。
+
+【晶也】：「不过，要不是真白遇上挫折退缩了，我现在也没机会理解你的心情啊」
+
+当我站到真白的主场——游戏世界里时，才理解了她为什么会有这种感情。
+
+要是不明白她的心情，恐怕我现在还完全无法理解真白是怎么想的吧。
+
+【晶也】：「都是因为真白认真教我了啊」
+
+【晶也】：「抱歉。但是比起道歉我现在更想跟你道谢」
+
+这次轮到我不敢把视线移开游戏机屏幕了。
+
+本来，这种话应该好好看着对方的眼睛说才行……
+
+但这么羞耻的话说不定只有不看着对方才能说得出口。
+
+bustshot0 +masH15Sb TIME:200
+voice0	MASHIRO_00417
+【真白】：「～」
+
+【晶也】：「咦，等等，真白？」
+
+@DisableWindow
+bustshot0  erase TIME:400 X:240
+.bustshot2 jyaA01S X:0 ORDER:20 TIME:200 Y:180 
+.bustshot1 jyaA02S+jyaH03S X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:-60
+execute
+@EnableWindow
+真白让自己操作的角色离开了ＢＯＳＳ所在的区域，然后像往常一样把代替自己的玩偶放在原本坐的位置上。
+
+而她本人唰地一下藏到了柱子背后，只探出眼睛来看着我。
+
+【晶也】：「真白……？」
+
+@DisableWindow
+se0 SE002_012
+bustshot1 ^20
+bustshot1 ^20
+@EnableWindow
+voice0	MASHIRO_00418
+【真白】：「你别问了，我现在没法回复你」
+
+【晶也】：「啊，是吗……」
+
+她是不喜欢我对她的这番感谢的话语吗。
+
+她这应该是……拒绝的意思吧？
+
+【晶也】：「…………」
+
+我看着座位上的玩偶。
+
+以前我不知道这玩偶是什么，不过现在我知道了。它是游戏里的角色，虽然经常损主人但还是为主人尽心尽力。
+
+虽然是邪神……但你是个好伙伴啊。
+
+我抱着疼爱小动物的感觉摸了摸玩偶。
+
+@EnableWindow
+bgm0 fadeout TIME:600
+se0 SE002_012
+bustshot1 jyaA02S+jyaH01S X:0 ORDER:30 TIME:80 Y:-180 IX:0 IY:180
+bustshot1 quake VECTOR:4 LEVEL:1 TIME:-1
+@RegisterRouteInfo 0, 0, 100, 0, 0, 2
+@RegisterRouteInfo 0, 0, 200, 0, 0, -4
+@RegisterRouteInfo 0, 0, 200, 0, 0, 3
+@RegisterRouteInfo 0, 0, 200, 0, 0, -2
+@RegisterRouteInfo 0, 0, 200, 0, 0, 2
+@RegisterRouteInfo 0, 0, 200, 0, 0, -2
+@RegisterRouteInfo 0, 0, 200, 0, 0, 1
+@StartMovementOfBSByRouteInfo 2
+bgm0 BGM30
+voice0	MASHIRO_00419
+【真白】：「呀——！！！」
+
+【晶也】：「怎、怎么了？」
+
+@DisableWindow
+bustshot1 X:<@0 Y:@360 TIME:400
+@EnableWindow
+voice0	MASHIRO_00420
+【真白】：「你、你你你你做什么……」
+
+【晶也】：「哎？我怎么了」
+
+@DisableWindow
+bustshot0 masA03L+masH41Lb X:0 ORDER:90 TIME:400 Y:180 IX:0 IY:260
+bustshot0 quake VECTOR:4 LEVEL:5
+quake LEVEL:30 VECTOR:4 
+@EnableWindow
+voice0	MASHIRO_00421
+【真白】：「！没什么！」
+
+@DisableWindow
+bustshot0 erase TIME:200 Y:@60
+bustshot0 masA03S+masH15Sb X:120 ORDER:10 TIME:400 Y:180 IX:60 IY:260
+bustshot0 X:<@0 BANK:@4 TIME:200
+bustshot1 X:>@80 Y:@-10 TIME:200
+.bustshot0 erase TIME:400 X:160
+.bustshot1 erase TIME:400 X:160
+execute
+@EnableWindow
+
+真白只留下这句话，就抓起玩偶冲回了自己的房间。
+
+【晶也】：「？」
+
+真是搞不懂……
+
+
+bgm0 fadeout TIME:1000
+scene erase TIME:600 MASK:nBLIND01
+
+//背景：真白の部屋
+
+.bustshot0 masA03M+masH15Mb X:0 ORDER:10 TIME:0 Y:180
+scene BG29A_s01 TIME:600 MASK:nBLIND01
+bgm0 BGM18
+voice0	MASHIRO_00422
+【真白】：「哈、哈……他竟然这么做，他到底在想什么啊……」
+
+@DisableWindow
+.bustshot0 X:<@240 TIME:400
+.bustshot1 botA01S+botH01Sa X:240 ORDER:10 TIME:400 Y:180 Z:100 IX:240 IY:180 IZ:100
+execute
+@EnableWindow
+voice0	BOTAN_00030
+【牡丹】：「这样好吗？你就这么回房间了」
+
+bustshot0 +masH10Mb TIME:200
+bustshot0 ^10
+voice0	MASHIRO_00423
+【真白】：「无所谓啦！就算待在这里他也能听见我说话！」
+
+bustshot1 +botH03Sa TIME:200
+voice0	BOTAN_00031
+【牡丹】：「这样啊。嘻嘻」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 masA03S+masH08Sa X:-240 ORDER:10 TIME:400 Y:180 IX:-480 IY:180
+.bustshot3 botA01S+botH01Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MASHIRO_00424
+【真白】：「……妈、妈妈，你找我有什么事？」
+
+bustshot3 +botH06Sa TIME:200
+voice0	BOTAN_00032
+【牡丹】：「之后把这个借给我好不好呀？」
+
+bustshot2 +masH46Sa TIME:200
+voice0	MASHIRO_00425
+【真白】：「咦？」
+
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot0 botA01M+botH08Ma X:0 ORDER:20 TIME:400 Y:180
+execute
+voice0	BOTAN_00033
+【牡丹】：「就是这个玩偶」
+
+bustshot0 masA03M+masH17Mb X:0 ORDER:20 TIME:200 Y:180
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	MASHIRO_00426
+【真白】：「～～～～！！！」
+
+.bustshot0 erase TIME:200
+.bustshot2 masA03S+masH10Sb X:-240 ORDER:10 TIME:400 Y:180 IX:-480 IY:180
+.bustshot3 botA01S+botH08Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+bustshot2 quake VECTOR:4 LEVEL:5
+voice0	MASHIRO_00427
+【真白】：「我、我怎么可能答应啊！？」
+
+bustshot3 +botH05Sa TIME:200
+voice0	BOTAN_00034
+【牡丹】：「不可以吗？难道你今晚要抱着它睡？」
+
+@DisableWindow
+bustshot2 +masH32Sa TIME:200
+bustshot2 ^20
+bustshot2 ^20
+@EnableWindow
+voice0	MASHIRO_00428
+【真白】：「才不抱呢！只是要好好喷一喷除臭剂！」
+
+bustshot3 +botH06Sa TIME:200
+voice0	BOTAN_00035
+【牡丹】：「又来了」
+
+bustshot2 +masH36Sa TIME:200
+voice0	MASHIRO_00429
+【真白】：「而且妈妈为什么要这个玩偶啊！你又不需要！」
+
+bustshot3 +botH02Sa TIME:200
+voice0	BOTAN_00036
+【牡丹】：「讨厌，我只是想稍微改造它一下」
+
+bustshot2 +masH21Sa TIME:200
+voice0	MASHIRO_00430
+【真白】：「改造……？」
+
+bustshot3 +botH08Sa TIME:200
+voice0	BOTAN_00037
+【牡丹】：「我只是在想，要是给它安上个双马尾，让它跟某人很像，等人家再摸过后，真白会有什么反应呢」
+
+@DisableWindow
+bustshot3 +botH18Sa TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 X:>@240 TIME:200
+.bustshot0 masA03L+masH36Lb X:0 ORDER:40 TIME:400 Y:180 IX:0 IY:260
+execute
+bustshot0 quake VECTOR:4 LEVEL:5
+@EnableWindow
+voice0	MASHIRO_00431
+【真白】：「出去！快出去啦！！」
+
+
+//背景：ましろうどん
+scene BG28A_s01 TIME:1000
+
+//ＳＥ：ドタバタと物音（２階から聞こえる）
+streamse0 SE002_107L
+bgm0 fadeout TIME:1000
+【晶也】：「…………」
+
+真白和她妈妈不明所以的对话我全听见了。
+
+这对母女到底在吵什么呢。
+
+//時間経過
+scene erase TIME:800
+streamse0 fadeout TIME:500
+//SDアイキャッチ表示
+@DisableWindow
+scene BG_WHITE TIME:400
+@DrawSpriteEx 0,SDEC01.bm,2,null,-640,-360,0,0,0,0,0,0,false,false,0,0,10,0,false
+wait 1000
+bgm0 fadeout TIME:2000
+wait 3000
+voice0 stop
+se0 stop
+
+//背景：部室
+
+//時間設定としては放課後です
+scene BG33D_s01 TIME:1000
+
+@EnableWindow
+众人对于狩猎的热情渐渐平息，平静的日子慢慢也回来了。
+
+@DisableWindow
+bustshot0 misA03S+misH01Sa X:0 ORDER:10 TIME:400 Y:180 IX:-240 IY:180
+@EnableWindow
+bgm0 BGM02
+
+voice0	MISAKI_00482
+【美咲】：「你在打啊」
+
+美咲凑过来看我的ＰＳＱ画面。
+
+而她自己似乎已经玩够了，把ＰＳＱ扔在了家里。
+
+【晶也】：「在啊」
+
+美咲的提问包含了两层含义。
+
+而我回答的是其中的另一层含义。
+
+bustshot0 +misH02Sa TIME:200
+voice0	MISAKI_00483
+【美咲】：「加油啊」
+
+【晶也】：「为了你的乌冬面，我也要加油啊」
+
+bustshot0 +misH06Sa TIME:200
+voice0	MISAKI_00484
+【美咲】：「就是啊，不然你先付了也可以」
+
+【晶也】：「这个就算了，要是真白和你在一起的话倒是可以考虑」
+
+bustshot0 +misH13Sa TIME:200
+voice0	MISAKI_00485
+【美咲】：「哎～感觉好麻烦啊」
+
+什么叫麻烦……
+
+我这个局外人都觉得，真白这么仰慕你，你还觉得麻烦，也有点太过分了。
+
+【晶也】：「你啊，就不能多体贴下真白吗？」
+
+bustshot0 misA03L+misH31La TIME:200
+voice0	MISAKI_00486
+【美咲】：「终日相伴并不是真正的温柔」
+
+bustshot0 misA03L+misH03La TIME:200
+voice0	MISAKI_00487
+【美咲】：「……我这话说得是不是很酷？」
+
+【晶也】：「算了，反正我也是多管闲事。自己都感觉自己这样有点恶心」
+
+bustshot0 misA03S+misH30Sa TIME:200
+voice0	MISAKI_00488
+【美咲】：「……晶也，你有注意到吗？」
+
+【晶也】：「注意到什么？」
+
+bustshot0 misA03S+misH28Sa TIME:200
+voice0	MISAKI_00489
+【美咲】：「我们都和真白认识很久了，她还是第一次说出那种话」
+
+【晶也】：「……也许吧」
+
+bustshot0 +misH33Sa TIME:200
+voice0	MISAKI_00490
+【美咲】：「真白虽然又怕寂寞又警戒心强，但她一旦娇起来可是不得了的」
+
+voice0	MISAKI_00491
+【美咲】：「你要做好心理准备，草率行动可是会小命不保的哦」
+
+【晶也】：「你这是过来人的经历？」
+
+bustshot0 +misH36Sa TIME:200
+voice0	MISAKI_00492
+【美咲】：「我还没做什么她就那样了，所以我才害怕啊」
+
+【晶也】：「哦……」
+
+不过，现在真白对我的好感度也就刚从负数变成了零。
+
+而且我本来就没有这方面的打算，所以事情总不会往这方面发展。
+
+【晶也】：「没事的，不会发生什么的」
+
+bustshot0 +misH39Sa TIME:200
+voice0	MISAKI_00493
+【美咲】：「要是这样就好了。那今天我就先回去了」
+
+【晶也】：「嗯，辛苦啦」
+
+@DisableWindow
+bustshot0 erase TIME:400 X:-240
+@EnableWindow
+我向准备回家的美咲轻轻挥了挥手。
+
+环顾着空荡荡的活动室，总觉得忘了点什么。
+
+【晶也】：「……到底是什么呢」
+
+都怪美咲把话题往奇怪的方向带，我完全想不起来是什么了……
+
+
+//時間経過
+
+scene erase TIME:800
+bgm0 fadeout TIME:1000
+
+scene BG33D_s01 TIME:600
+【晶也】：「……嗯？」
+
+我回过神来看了一下时间。
+
+再不离开学校就太晚了。
+
+我关掉了ＰＳＱ，拿起了包。
+
+【晶也】：「好，走吧」
+
+然后站起来，出了活动室。
+
+
+//背景：部室前
+.bustshot0 aoiA02M+aoiH01Md X:0 ORDER:10 TIME:400 Y:180 IX:-240 IY:180
+scene BG34A_s01 TIME:600 MASK:nBLIND01
+
+bgm0 BGM14
+
+voice0	AOI_00199
+【葵】：「哟」
+
+【晶也】：「噫」
+
+bustshot0 aoiA02S+aoiH02Sd TIME:200
+voice0	AOI_00200
+【葵】：「竟然发出这种声音，我是做了什么让你讨厌的事吗」
+
+【晶也】：「没、没有」
+
+我慌忙背着手把ＰＳＱ塞进腰带里藏起来。
+
+bustshot0 +aoiH08Sd TIME:200
+voice0	AOI_00201
+【葵】：「又没什么见不得人的。你只是放学以后待在活动室里而已，没错吧？」
+
+【晶也】：「是、是的」
+
+voice0	AOI_00202
+【葵】：「是忘了东西来取吗？」
+
+【晶也】：「……算是吧」
+
+bustshot0 +aoiH04Sd TIME:200
+voice0	AOI_00203
+【葵】：「果然和我想的一样」
+
+【晶也】：「是吗」
+
+葵姐真是难得通情达理。
+
+bustshot0 +aoiH05Sd TIME:200
+voice0	AOI_00204
+【葵】：「那就把你后面那只手藏的东西拿出来给我看看吧」
+
+【晶也】：「…………」
+
+原来早被她发现了。
+
+【晶也】：「对不起」
+
+我只能老实交出ＰＳＱ。
+
+我原本以为会被她骂——
+
+bustshot0 +aoiH03Sd TIME:200
+voice0	AOI_00205
+【葵】：「……那你有和她搞好关系吗？」
+
+【晶也】：「哎？」
+
+她的话让我十分惊讶。
+
+没想到老师开口并没有责怪我带游戏进学校、或者玩游戏的事。
+
+问的却是玩游戏背后的真意，问的是关于我和社团的内情。
+
+【晶也】：「……是从窗果那里听说的吗？」
+
+voice0	AOI_00206
+【葵】：「没错。她虽然表面上大大咧咧的，其实她很认真的。她把这件事报告给我了」
+
+bustshot0 +aoiH16Sd TIME:200
+voice0	AOI_00207
+【葵】：「她说虽然你们在活动室里玩游戏，但只玩一阵就会不玩了所以让我睁一只眼闭一只眼」
+
+窗果这家伙，虽然平时那个样子，还挺会为我说好话的。
+
+我在心里默默给葵姐和窗果道谢。
+
+bustshot0 +aoiH02Sd TIME:200
+voice0	AOI_00208
+【葵】：「所以呢，怎么样了？」
+
+【晶也】：「还行吧。我觉得我们比以前更理解对方了」
+
+voice0	AOI_00209
+【葵】：「是吗，那就好」
+
+【晶也】：「虽然这种方式多少有点胡来，但为了这位让人费心的选手，我总算是办到了」
+
+说着，我也在心里默默反省自己，毕竟自己也是要人操心的主啊。
+
+bustshot0 aoiA02M+aoiH04Md TIME:200
+voice0	AOI_00210
+【葵】：「……真让人怀念啊」
+
+【晶也】：「怀念什么？」
+
+葵姐笑了。
+
+bustshot0 +aoiH06Md TIME:200
+voice0	AOI_00211
+【葵】：「曾经有个小不点说自己要当职业选手所以不用上学，只知道在天上飞翔，我想起劝解那个小不点的日子了」
+
+【晶也】：「呃、唔……」
+
+葵姐还是这么毫不留情。
+
+那时候的我十分傲慢。
+
+以为所有事都会如自己所愿。
+
+甚至觉得蓝色的天空都是为我而存在的。
+
+现在想想太丢人了。
+
+【晶也】：「我和那个时候已经不一样了」
+
+bustshot0 +aoiH01Md TIME:200
+voice0	AOI_00212
+【葵】：「是吗……？有什么不同？」
+
+【晶也】：「还是多少成长了一些的。变得理性了」
+
+bustshot0 +aoiH05Md TIME:200
+voice0	AOI_00213
+【葵】：「我倒是有点心焦，也不知道你要把旧伤养到什么时候」
+
+【晶也】：「虽然我还没整理好自己的心情，没法重回赛场……但至少我和那个时候已经不一样了」
+
+空竞对我来说……用恶心一点的词语形容，那就是初恋。
+
+我已经度过甜蜜的初恋期了，无论谁都有这样的经历，无论世上哪里都有类似的故事。
+
+就连现在依然心存不舍，也像是对初恋不舍一般，叫我羞涩难当。
+
+bustshot0 aoiA02S+aoiH06Sd TIME:200
+voice0	AOI_00214
+【葵】：「算了，不管手段如何，晶也表情变开朗了，我也很高兴」
+
+【晶也】：「……嗯」
+
+bustshot0 +aoiH01Sd TIME:200
+voice0	AOI_00215
+【葵】：「做你想做的就好。只要不是太过分我都不会反对的」
+
+【晶也】：「葵姐」
+
+bustshot0 +aoiH03Sd TIME:200
+voice0	AOI_00216
+【葵】：「嗯？」
+
+【晶也】：「我想起来了，我是个不服输的人」
+
+//voice0	AOI_00217
+//【葵】「…………」と次の「ふっ」を合体１ボイスに。217は欠番
+
+bustshot0 +aoiH04Sd TIME:200
+//#VoiceNumber:葵:00218
+voice0	AOI_00218
+【葵】：「…………噗」
+
+葵姐噗地一声笑了出来。
+
+voice0	AOI_00219
+【葵】：「你这不是没想起来嘛。这个自我评价我要给不及格。不，算是将将及格吧」
+
+【晶也】：「哎？」
+
+bustshot0 +aoiH07Sd TIME:200
+voice0	AOI_00220
+【葵】：「你是超级不服输。只是不想认输才故意不去感兴趣」
+
+【晶也】：「…………」
+
+voice0	AOI_00221
+【葵】：「虽然你现在也不错，但以前那个笨蛋晶也我也很喜欢」
+
+【晶也】：「…………」
+
+bustshot0 aoiA02S+aoiH04Sd TIME:200
+voice0	AOI_00222
+【葵】：「好久没和你聊这些了，挺开心的」
+
+bustshot0 erase TIME:400 X:-240
+葵姐挥挥手和我再见。
+
+这个人也和以前一样一点没变。
+
+@DisableWindow
+bustshot0 aoiA02S+aoiH16Sd X:0 ORDER:10 TIME:400 Y:180 IX:-240 IY:180
+@EnableWindow
+voice0	AOI_00223
+【葵】：「哦对了，差点忘把重要的事情告诉你了」
+
+葵姐突然转过身，把沉浸在回忆中的我拉回现实。
+
+【晶也】：「咦，你找我是有什么事吗？」
+
+bustshot0 aoiA02S+aoiH08Sd TIME:200
+voice0	AOI_00224
+【葵】：「是啊，我是来给你一个忠告的」
+
+说完，她露出了得意的笑容。
+
+@DisableWindow
+bustshot0 aoiA02M+aoiH02Md X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+@EnableWindow
+voice0	AOI_00225
+【葵】：「你们期中考试是不是准备周全了？」
+
+film TYPE:4 TIME:200
+se0 SE012_002B
+quake LEVEL:10 VECTOR:4
+【晶也】：「～～～～～！！」
+
+film erase TIME:200
+我、我想起来了……！！
+
+刚才我在活动室里没想起来的事就是这个。
+
+差不多快到期中考试了，我们几乎完全没有准备。
+
+bustshot0 aoiA02S+aoiH08Sd TIME:200
+voice0	AOI_00226
+【葵】：「看你这幅样子，看来是完全没有准备啊」
+
+葵姐一副拿我没办法的语气。
+
+【晶也】：「……大概有三个人我很担心」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 aoiA02L+aoiH16Ld X:-360 ORDER:50 TIME:400 Y:260 IX:-360 IY:360
+execute
+bustshot9 BG_BLACK X:0 ORDER:45 TIME:200 Y:0 TP:128
+bustshot4 sioA01S+sioH23Sd X:360 ORDER:10 TIME:800 Y:180 Z:200 IX:360 IY:260 IZ:200
+bustshot3 masB03S+masH35Sa X:520 ORDER:40 TIME:800 Y:180 Z:200 IX:520 IY:260 IZ:200
+bustshot2 asuA03S+asuH30Sa X:120 ORDER:20 TIME:800 Y:180 Z:200 IX:120 IY:260 IZ:200
+@EnableWindow
+voice0	AOI_00227
+【葵】：「哦，一个，两个……再加上刚转学来的那个吧」
+
+看来老师根据以前的聊天内容也推断出来了这些人是谁。
+
+@DisableWindow
+.bustshot4 +sioH15Sd TIME:200
+.bustshot3 +masH31Sa TIME:200
+.bustshot2 +asuH35Sa TIME:200
+execute
+.bustshot1 erase TIME:200
+.bustshot9 erase TIME:200
+.bustshot2 erase TIME:400 X:360
+.bustshot3 erase TIME:400 X:760
+.bustshot4 erase TIME:400 X:600
+.bustshot0 aoiA02M+aoiH07Md X:0 ORDER:50 TIME:400 Y:180 IX:-360 IY:180
+execute
+@EnableWindow
+voice0	AOI_00228
+【葵】：「学习上的教练你也要当好啊，晶也」
+
+【晶也】：「这、这也要我来吗」
+
+bustshot0 +aoiH06Md TIME:200
+voice0	AOI_00229
+【葵】：「你都有闲心玩ＰＳＱ了，辅导下学习肯定难不倒你吧？」
+
+【晶也】：「呃……唔」
+
+bustshot0 aoiA02S+aoiH04Sd TIME:200
+voice0	AOI_00230
+【葵】：「光她们自己努力念书是不够的，还得你教得好。估计会让你辛苦下了，不过这也是宝贵的经验，加油吧」
+
+bustshot0 +aoiH03Sd TIME:200
+voice0	AOI_00231
+【葵】：「那，祝你顺利」
+
+@DisableWindow
+bustshot0 erase TIME:400 X:-240
+@EnableWindow
+葵姐说完后，终于离开了社团活动室。
+
+【晶也】：「糟了……得想想办法才行」
+
+只剩我一个人流着冷汗捏着ＰＳＱ站在原地。
+
+【晶也】：「……必须得想个办法」
+
+但是又不可能马上想出什么好主意。
+
+
+//時間経過
+scene erase TIME:1000
+
+//アイキャッチ表示
+@DisableWindow
+voice0 stop
+se0 fadeout TIME:500
+scene AKECGEX03_s02 TIME:1000
+bgm0 fadeout TIME:2000
+wait 1000
+scene erase TIME:1000
+
+//背景：久奈浜学院・２年生教室
+.bustshot1 misA03S+misH01Sa X:-240 ORDER:30 TIME:0 Y:180
+.bustshot2 madA01S+madH02Sa X:240 ORDER:20 TIME:0 Y:180
+scene BG04A_s01 TIME:1000
+
+bgm0 BGM15
+@EnableWindow
+【晶也】：「综上，我们再不抓紧时间学习，就要出大问题了」
+
+我向大家宣布了这个消息后，有一个人表情僵硬了起来。
+
+@DisableWindow
+.bustshot1 erase TIME:400 X:-480
+.bustshot2 erase TIME:400 X:00
+.bustshot0 asuA03S+asuH32Sa X:0 ORDER:10 TIME:400 Y:180 Z:200 IX:0 IY:260 IZ:200
+execute
+@EnableWindow
+voice0	ASUKA_00748
+【明日香】：「说的也是，再不学习……就来不及了」
+
+我感觉好像是第一次见到明日香这种表情。
+
+虽然这个表情很稀有，但我并不希望总是看着她这副表情。
+
+为了她着想，也应该让她尽早恢复笑容。
+
+
+@DisableWindow
+.bustshot0 X:>@240 TIME:400
+.bustshot2 madA01M+madH02Ma X:-240 ORDER:20 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00170
+【窗果】：「就是啊，要是再不想想办法，社团就真的没法开展活动了」
+
+【晶也】：「嗯，所以对考试没什么把握的部员，请你们提前一周开始学习」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 misB03M+misH42Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+execute
+bustshot3 ^20
+bustshot3 ^20
+@EnableWindow
+voice0	MISAKI_00494
+【美咲】：「太好了，社团没有活动啦！」
+
+bustshot3 misB03S+misH42Sa TIME:200
+【晶也】：「说什么风凉话呢，美咲你也要来帮忙」
+
+bustshot3 +misH16Sa TIME:200
+voice0	MISAKI_00495
+【美咲】：「哎，我也要？」
+
+【晶也】：「没错。成绩好的人要给成绩不好的辅导学习。这是社团活动的内容」
+
+@DisableWindow
+bustshot3 +misH25Sa TIME:200
+bustshot3 ^20
+bustshot3 ^20
+@EnableWindow
+voice0	MISAKI_00496
+【美咲】：「学习才不叫社团活动吧！不要不要——」
+
+【晶也】：「就算你装可爱也不行。美咲你负责辅导明日香学习」
+
+@DisableWindow
+.bustshot3 X:<@240 TIME:400
+.bustshot2 madA01S+madH17Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00171
+【窗果】：「不是帮真白吗？」
+
+【晶也】：「你想想，要是美咲帮真白，真白能静下心学习吗？」
+
+bustshot2 +madH06Sa TIME:200
+voice0	MADOKA_00172
+【窗果】：「啊……」
+
+窗果一脸恍然大悟的表情。
+
+看来解释到这里就够了。
+
+bustshot3 +misH06Sa TIME:200
+voice0	MISAKI_00497
+【美咲】：「知道了。那考试结束以后要请我吃乌冬哦」
+
+【晶也】：「不在你头顶挂个胡萝卜你就知道不干活吗……行吧，我请你，等考试结束后我们就去吃乌冬」
+
+@DisableWindow
+bustshot3 +misH42Sa TIME:200
+se0 SE012_109
+bustshot3 ^20
+bustshot3 ^20
+@EnableWindow
+voice0	MISAKI_00498
+【美咲】：「哇，乌冬乌冬！」
+
+美咲高兴得跳了起来，看来她真的很开心。
+
+这就是全年级成绩的佼佼者吗，神在创造人的时候到底是怎么分配属性点的。
+
+@DisableWindow
+.bustshot3 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot0 asuA03M+asuH32Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+execute
+bustshot0 quake VECTOR:4 LEVEL:1 TIME:-1
+@EnableWindow
+voice0	ASUKA_00749
+【明日香】：「我会加油的……会加油的」
+
+和乌冬面暴食怪比起来，明日香就像漏了气的皮球。
+
+//「地頭」読み：じあたま、です
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 asuA03S+asuH32Sa X:-240 ORDER:10 TIME:400 Y:180 IX:0 IY:180
+.bustshot2 madA01S+madH06Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00173
+【窗果】：「没关系的，明日香又不笨，只要掌握学习的要领，成绩就能上来的」
+
+【晶也】：「嗯……对了，窗果，有件事不知当说不当说……」
+
+@DisableWindow
+.bustshot1 erase TIME:400 X:-480
+.bustshot2 X:<@240 TIME:400
+execute
+bustshot2 +madH26Sa TIME:200
+@EnableWindow
+voice0	MADOKA_00174
+【窗果】：「我知道的。我会好好监督哥哥督促他学习的」
+
+根据之前调查到的信息，部长似乎每次考试都勉强擦边及格。
+
+他比我们年长，我们也教不了他学的那部分，所以得让他一个人努力了。
+
+也正因如此，他每次考试都能擦边过，对现在的我们来说真是好消息。
+
+【晶也】：「好。那……就只剩一个人了」
+
+bustshot2 +madH25Sa TIME:200
+voice0	MADOKA_00175
+【窗果】：「嗯。要去告诉她吗？」
+
+【晶也】：「好，走吧」
+
+然后我就带着窗果，去找那位最难啃的硬骨头了。
+
+scene erase TIME:800 MASK:nBLIND01
+bgm0 fadeout TIME:1000
+
+//背景：廊下
+.bustshot2 madA01M+madH20Ma X:0 ORDER:10 TIME:0 Y:180
+scene BG03A_s03 TIME:600 MASK:nBLIND01
+
+bgm0 BGM39
+voice0	MADOKA_00176
+【窗果】：「总觉得这样做有些紧张啊」
+
+【晶也】：「有吗？」
+
+bustshot2 madA01S+madH07Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MADOKA_00177
+【窗果】：「走在寂静的走廊里，能听到的只有脚步声，去找人宣布些什么，不觉得这种情景很令人紧张吗？」
+
+窗果觉得我们成了狱卒吗。
+
+【晶也】：「不是宣布，结果还没出来呢，只是警告」
+
+还不到死刑的时候。为了防止事态发展到无可挽回，我们要预先排除危险。
+
+bustshot2 +madH17Sa TIME:200
+voice0	MADOKA_00178
+【窗果】：「不过真白看起来是个很认真的孩子，没想到她考试成绩那么差」
+
+【晶也】：「她那种认真劲是做给别人看的」
+
+只有深入接触才知道一个人到底是怎么样的。
+
+scene erase TIME:600 MASK:nBLIND01
+//場面転換
+
+scene BG03A_s03 TIME:600 MASK:nBLIND01
+一年级似乎还在上课，走廊里鸦雀无声。
+
+我们静静地走着，尽量不发出脚步声。
+
+@DisableWindow
+bustshot2 madA01S+madH17Sa X:0 ORDER:10 TIME:400 Y:180 IX:240 IY:180
+@EnableWindow
+voice0	MADOKA_00179
+【窗果】：「啊，就是这里」
+
+终于到了真白的教室。
+
+里面果然还在上课。
+
+【晶也】：「没想到来早了，要不要等会儿再来呢……」
+
+bustshot2 +madH02Sa TIME:200
+voice0	MADOKA_00180
+【窗果】：「嗯，不过至少先看看真白表现怎么样吧」
+
+什么叫至少啊……虽然心里想这么吐槽，但我也有点在意起来。
+
+平时又不是经常能看到真白上课时什么样。
+
+【晶也】：「那就只看一眼……」
+
+我们从旁经过的时候偷偷瞟了一眼教室里。
+
+她总不会偷偷在桌子底下玩游戏吧。
+
+感觉她还是很注重形象的，总不会做出这种事……
+
+
+bgm0 fadeout TIME:1000
+//ＣＧ：めがね真白
+
+scene VCG07_11 TIME:1000
+bgm0 BGM12
+
+我根本不知道真白的座位在哪里，但不可思议的是马上就发现她了。
+
+她坐在挨着窗户的座位上。
+
+还戴着平时没见她戴过的眼镜。
+
+【晶也】：「……？」
+
+原来她视力很差？
+
+她意外的一面让我有些惊讶。
+
+scene BG03A_s03 TIME:200
+【晶也】：「……你知道她戴眼镜的吗？」
+
+我问了问身旁的窗果。
+
+@DisableWindow
+bustshot2 madA01M+madH20Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+bustshot2 X:>@40 TIME:100
+bustshot2 X:<@80 TIME:200
+bustshot2 X:>@80 TIME:200
+bustshot2 X:<@40 TIME:100
+@EnableWindow
+voice0	MADOKA_00181
+【窗果】：「不知道啊」
+
+窗果摇摇头。
+
+看来窗果也很意外。
+
+voice0	MASHIRO_00432
+【真白】：「……？」
+
+突然，真白注意到了我们。
+
+//.bustshot2 erase TIME:0
+scene VCG07_12 TIME:200
+voice0	MASHIRO_00433
+【真白】：「！」
+
+我和她眼神对上了。
+
+//息を飲む感じで
+voice0	MASHIRO_00434
+【真白】：「…………！」
+
+【晶也】：「…………」
+
+//『んむ～っ』って感じの不満げな声で
+
+scene VCG07_13 TIME:200
+voice0	MASHIRO_00435
+【真白】：「……～～～」
+
+//このシーン、実際に声は晶也たちに聞こえていませんが、
+//演出的にこういう声のあった方がわかりやすいと思うので
+//どちらもボイス有りでお願いします。
+
+在对视了一会儿之后。
+
+
+//暗転
+
+scene erase TIME:600
+真白慌慌张张地……啊，摘下了眼镜。
+
+最好还是不要在这里呆太久。
+
+.bustshot2 madA01S+madH10Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG03A_s03 TIME:600
+【晶也】：「……走吧」
+
+voice0	MADOKA_00182
+【窗果】：「……嗯」
+
+直到我们离去之前，真白都在又羞又气地看着我们。
+
+@DisableWindow
+bgm0 fadeout TIME:1500
+scene erase TIME:600 MASK:nBLIND01
+
+//背景：久奈浜学院・２年生教室
+
+.bustshot2 misA03S+misH01Sa X:0 ORDER:30 TIME:0 Y:180
+scene BG04A_s01 TIME:600 MASK:nBLIND01
+bgm0 BGM02
+@EnableWindow
+voice0	MISAKI_00499
+【美咲】：「啊，你们发现了啊。也难怪，真白在上课所以就大意了」
+
+@DisableWindow
+.bustshot2 X:>@240 TIME:400
+.bustshot0 asuA03S+asuH49Sa X:-240 ORDER:10 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00750
+【明日香】：「大意了？」
+
+bustshot2 +misH27Sa TIME:200
+voice0	MISAKI_00500
+【美咲】：「她很怕别人看到自己戴眼镜，毕竟小时候因为戴眼镜被同学年的男生笑话了」
+
+@DisableWindow
+.bustshot0 X:<@120 TIME:200
+.bustshot2 X:<@240 TIME:400
+execute
+.bustshot0 asuA03S+asuH01Sa TIME:200
+.bustshot3 madA01S+madH06Sa X:360 ORDER:20 TIME:400 Y:180 IX:600 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00183
+【窗果】：「真是小孩子气啊……」
+
+【晶也】：「那时候就是小孩子吧，也没办法」
+
+bustshot2 +misH09Sa TIME:200
+voice0	MISAKI_00501
+【美咲】：「真白很害怕自己隐藏的一面被人看到。比如说她的本性啊，在乌冬店里的打扮啊，还有戴眼镜这件事啊」
+
+bustshot3 +madH20Sa TIME:200
+voice0	MADOKA_00184
+【窗果】：「是这样的吗？」
+
+bustshot2 +misH21Sa TIME:200
+voice0	MISAKI_00502
+【美咲】：「嗯？」
+
+bustshot3 +madH07Sa TIME:200
+voice0	MADOKA_00185
+【窗果】：「我觉得被发现戴眼镜是她最慌张的一次」
+
+bustshot2 +misH20Sa TIME:200
+voice0	MISAKI_00503
+【美咲】：「是吗？先不提乌冬店里的打扮，应该没有比暴露本性更难堪的事情了吧」
+
+bustshot3 +madH17Sa TIME:200
+voice0	MADOKA_00186
+【窗果】：「难道还有什么其它理由？」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot4 asuA03M+asuH46Ma X:0 ORDER:20 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	ASUKA_00751
+【明日香】：「还是说有了其它理由」
+
+bustshot4 asuA03S+asuH01Sa TIME:200
+【晶也】：「什么意思啊」
+
+@DisableWindow
+.bustshot4 X:<@240 TIME:400
+.bustshot2 misA03S+misH03Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MISAKI_00504
+【美咲】：「不过晶也能看到她的这一面，是不是觉得很幸运」
+
+【晶也】：「……确实有点引起我的兴趣了」
+
+虽然这么说很对不起真白，但她慌张和害羞的样子真可爱到不知该如何形容……
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot4 erase TIME:200
+.bustshot1 misA03M+misH33Ma X:0 ORDER:20 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MISAKI_00505
+【美咲】：「终于让你知道了她视力很差」
+
+……哎，啊，对了。
+
+我差点忘了。
+
+//〓〓木緒〓〓　ここから追加 9/12
+
+真白现在是战斗型选手，视力好坏是胜负的关键。
+
+我早就想让真白转型当速度型选手了，今天的发现更是给我平添了说服力。
+
+//〓〓木緒〓〓　ここまで追加
+
+//〓〓木緒〓〓　以下の２セリフをコメントアウト
+
+//真白のスタイル換えの尻尾をつかんだんじゃないか。
+
+//うっかり何考えてたんだ俺は。
+
+//〓〓木緒〓〓　以下の１セリフを代わりに追加
+
+我好不容易才知道了这个事实，却在胡思乱想些什么啊。
+
+//〓〓木緒〓〓　ここまで
+
+bustshot1 misA03S+misH33Sa TIME:200
+【晶也】：「是啊，这可是个好机会，真是幸运，嗯」
+
+……不过美咲竟然还记得这件事。
+
+我记得在开会的时候，变更风格的话题只说过一两次。
+
+@DisableWindow
+.bustshot1 X:<@240 TIME:400
+.bustshot3 madA01S+madH20Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00187
+【窗果】：「讲句话都断断续续的」
+
+【晶也】：「唔……」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot2 madA01M+madH07Ma X:0 ORDER:20 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MADOKA_00188
+【窗果】：「你心里想的事和嘴上说的不一样……是吧？」
+
+被发现了！
+
+为什么窗果总是能敏锐地察觉到对我不利的地方啊！
+
+bustshot2 erase TIME:200
+【晶也】：「总之，既然学习的事定下来了，大家一定要加油！」
+
+bustshot1 misA03M+misH41Ma X:-240 ORDER:20 TIME:400 Y:180 IX:-480 IY:180
+voice0	MISAKI_00506
+【美咲】：「好，让我们一起加油吧，明日香」
+
+@DisableWindow
+bustshot0 asuA03S+asuH05Sa X:360 ORDER:20 TIME:400 Y:180 Z:100 IX:360 IY:260 IZ:100
+bustshot0 X:>@40 TIME:200
+bustshot0 X:>@40 TIME:200
+bustshot0 X:>@40 TIME:200
+@EnableWindow
+voice0	ASUKA_00752
+【明日香】：「好、好的……」
+
+【晶也】：「那我也去活动室了！窗果，接下来就拜托你了！」
+
+@DisableWindow
+.bustshot0 erase TIME:200 X:720
+.bustshot1 erase TIME:200 X:0
+.bustshot2 madA01M+madH30Ma X:0 ORDER:20 TIME:200 Y:180 IX:0 IY:260
+execute
+bustshot2 ^20
+bustshot2 ^20
+@EnableWindow
+voice0	MADOKA_00189
+【窗果】：「喂，不要一看情况不妙就逃跑啊！」
+
+
+//背景：廊下
+scene BG02A_s01 TIME:600 MASK:nBLIND01
+
+我没有理会她的叫喊，一路跑到了活动室。
+
+总之得在跟她商量变更风格之前，
+
+让大家不要察觉到真白戴眼镜这件事。
+
+@DisableWindow
+bgm0 fadeout TIME:2000
+
+//暗転
+scene erase TIME:600 MASK:nBLIND01
+//背景：部室
+.bustshot1 masB03S+masH08Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG33D_s01 TIME:1000
+@EnableWindow
+那天的训练结束后。
+
+我告诉闹别扭的真白，让她好好复习备考。
+
+听我说完后，真白沉默了。
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot0 masA03M+masH08Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:280
+execute
+@EnableWindow
+bgm0 BGM03
+voice0	MASHIRO_00436
+【真白】：「…………」
+
+【晶也】：「你默默掏出ＰＳＱ给我干什么，求您说句话吧」
+
+bustshot0 +masH09Ma TIME:200
+voice0	MASHIRO_00437
+【真白】：「这你还不明白吗？死刑犯在临死前还会吃一顿好吃的呢」
+
+刚才窗果也说监狱看守什么的，难道现在流行这个吗？
+
+【晶也】：「我知道了，在进入学习周之前你还想最后再狩猎一次是不是？」
+
+bustshot0 masB03S+masH28Sa TIME:200
+bustshot0 _10
+真白点了点头。
+
+bustshot0 +masH12Sa TIME:200
+voice0	MASHIRO_00438
+【真白】：「我也不好意思约大家玩」
+
+【晶也】：「毕竟快考试了嘛」
+
+说着，我也打开ＰＳＱ的电源。
+
+
+//時間経過
+@DisableWindow
+scene BG_BLACK TIME:600 MASK:nBLIND01
+.bustshot0 masA03S+masH12Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG33D_s01 TIME:400 MASK:nBLIND01
+bustshot0 _5
+bustshot0 _5
+bustshot0 _5
+@EnableWindow
+voice0	MASHIRO_00439
+【真白】：「学长最近很少问我问题了」
+
+【晶也】：「因为我差不多也知道该怎么玩了啊」
+
+@DisableWindow
+bustshot0 +masH30Sa TIME:200
+bustshot0 _5
+bustshot0 _5
+bustshot0 _5
+bustshot0 _5
+@EnableWindow
+voice0	MASHIRO_00440
+【真白】：「哼～」
+
+【晶也】：「…………」
+
+@DisableWindow
+bustshot0 +masH28Sa TIME:200
+bustshot0 _5
+bustshot0 _5
+bustshot0 _5
+@EnableWindow
+voice0	MASHIRO_00441
+【真白】：「是嘛……」
+
+为什么她有些不高兴啊。
+
+@DisableWindow
+bustshot0 +masH08Sa TIME:200
+bustshot0 _5
+bustshot0 _5
+@EnableWindow
+voice0	MASHIRO_00442
+【真白】：「晶也学长，我感觉你有点像那种找女孩骗吃骗喝再一屁股甩掉的渣男」
+
+【晶也】：「为什么要把我说得那么过分啊」
+
+@DisableWindow
+bustshot0 _5
+bustshot0 _5
+bustshot0 _5
+bustshot0 +masH08Sa TIME:200
+bustshot0 _5
+bustshot0 _5
+@EnableWindow
+voice0	MASHIRO_00443
+【真白】：「就是……这么觉得而已」
+
+你倒是考虑一下被你鄙视的我的心情啊。
+
+【晶也】：「真白……难道你很想和我一起玩游戏吗？」
+
+@DisableWindow
+bustshot0 _5
+bustshot0 _5
+@EnableWindow
+voice0	MASHIRO_00444
+【真白】：「……你瞎说什么呢」
+
+然后她陷入了沉默。
+
+只有手指一直在不停地按着按键。
+
+@DisableWindow
+bustshot0 _5
+bustshot0 _5
+bustshot0 _5
+bustshot0 +masH12Sa TIME:200
+@EnableWindow
+voice0	MASHIRO_00445
+【真白】：「你……看到了吧」//「……到了吧」
+
+突然真白小声嘟囔了一句。
+
+【晶也】：「嗯？」
+
+voice0	MASHIRO_00446
+【真白】：「你看到了吧，我戴着眼镜的样子」
+
+【晶也】：「啊～」
+
+原来是这件事啊。
+
+【晶也】：「看到了看到了」
+
+voice0	MASHIRO_00447
+【真白】：「……」
+
+【晶也】：「…………」
+
+voice0	MASHIRO_00448
+【真白】：「……？」
+
+【晶也】：「…………」
+
+bustshot0 +masH17Sa TIME:200
+bustshot0 ^20
+voice0	MASHIRO_00449
+【真白】：「那、那个」
+
+【晶也】：「嗯？」
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00450
+【真白】：「这种时候，一般来说会说些什么吧」
+
+不管我说什么她都有可能会生气，所以我就没开口。
+
+不过我也不知道该说些什么。
+
+bustshot0 +masH28Sa TIME:200
+voice0	MASHIRO_00451
+【真白】：「我不会生气的，你就说说你的感想吧」
+
+【晶也】：「倒也没有什么感想」
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00452
+【真白】：「比如戴上怪不怪之类的」
+
+【晶也】：「我要是说你戴眼镜很可爱你会信吗」
+
+bustshot0 masA03M+masH31Mb TIME:200
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	MASHIRO_00453
+【真白】：「可、可爱……！」
+
+【晶也】：「你不是说不生气的吗？」
+
+bustshot0 masA03S+masH18Sb TIME:200
+voice0	MASHIRO_00454
+【真白】：「唔～」
+
+真白气得满脸通红。
+
+【晶也】：「反正你戴眼镜很可爱是事实，信不信由你」
+
+我一边说一边把怪物逼至绝境。
+
+大概还差一两下就能结果它了。
+
+【晶也】：「好，最后一击！今天由我来打出最后一击！」
+
+我按住按键蓄力。
+
+第二阶段、第三阶段……随着我的蓄力等级和特效变化，这招的威力也提高了不少，只要松开按键，这沉重的一击必定能结果怪物……
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 masB03M+masH33Ma X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:260
+execute
+bustshot1 _10
+@EnableWindow
+voice0	MASHIRO_00455
+【真白】：「嘿」
+
+se0 SE012_119
+wait 200
+【晶也】：「哎，你为什么踢我！？」
+
+@DisableWindow
+bustshot1 masA03S+masH34Sa TIME:200
+bustshot1 _10
+@EnableWindow
+voice0	MASHIRO_00456
+【真白】：「啊，对不起。我按错按键了。嘿嘿」
+
+【晶也】：「我听到你故意叫出声了！」
+
+我的致命一击被真白阻碍，结果害得怪物趁机溜回巢穴回复了体力，
+
+结果一直到差点时间限制结束我们才干掉了它。
+
+@DisableWindow
+bgm0 fadeout TIME:1500
+
+//時間経過
+//背景：空
+scene BG00B_s02 TIME:1000
+bgm0 BGM06
+
+@EnableWindow
+
+就这样，最后的游戏代替了最后的晚餐。接下来的一段日子里，我们空竞部全身心投入了学习中。
+
+美咲辅导明日香学习，窗果辅导真白学习，部长就……只能光荣地自习了。
+
+有人教、有人学，大家都静静地复习迎考（除了美咲被我碰巧发现过因为乌冬面不足出去买乌冬面吃）。
+
+scene erase TIME:800
+bgm0 fadeout TIME:1000
+
+就这样，我们迎来了期中考试。
+
+
+//背景：久奈浜学院・教室
+
+scene BG04A_s02 TIME:1000
+教室里鸦雀无声。
+
+这与平日吵闹的教室截然不同，我有点静不下心来，心里满是对空竞部员们成绩的担心。
+
+【晶也】：（也不知大家考得怎么样了……）
+
+总之先看看教室里的情况。
+
+@DisableWindow
+bustshot0 misA03S+misH28Sa X:0 ORDER:10 TIME:200 Y:180
+@FloatBustshot 0, 10, 2, 0, 70, 0, 0, 0, 0, 140
+bgm0 BGM11
+
+voice0	MISAKI_00507
+【美咲】：「呼……呼……」
+
+美咲已经把答题纸翻了过来，趴在桌上睡着了。
+
+这家伙的厉害之处就在于她这样不是放弃了考试，而是已经胜券在握。
+
+想必那张翻过来的答题纸正面一定已经写满了几乎满分的答案吧。
+
+【晶也】：（反正这家伙不用管，先看看明日香吧……）
+
+我偷偷瞄了一眼明日香的座位。
+
+@DisableWindow
+@StopBustshotFloating 0
+.bustshot0 erase TIME:400 X:200
+.bustshot1 asuA03S+asuH26Sa X:0 ORDER:20 TIME:400 Y:180 IX:-200 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00753
+【明日香】：（………………）
+
+她沉默着睁大眼睛专注地在答题纸上写着什么。
+
+那副杀气腾腾的样子，应该是相当认真了……至少看上去是的。
+
+【晶也】：（总之她也没有绝望的样子，太好了）
+
+从她的样子看来，应该不会不及格。
+
+@DisableWindow
+bustshot1 erase TIME:400 X:200
+@EnableWindow
+【晶也】：（接下来就只剩一个人了……）
+
+我一边轻轻叹了口气，一边思考着楼上的学妹现在怎么样了。
+
+要是真白不克服这道难关，我好不容易和她拉近距离就白费了。
+
+无论如何，我都希望她能及格。
+
+【晶也】：（要是我能代替她考试就好了）
+
+【晶也】：（…………）
+
+【晶也】：（……不，这么想太宠她了）
+
+最近我一直和真白呆在一起，所以不知不觉中就宠起她来了。
+
+scene erase TIME:600 MASK:nBLIND01
+//場面転換
+
+scene BG04A_s02 TIME:600 MASK:nBLIND01
+为期三天的期中考试总算平安结束。
+
+分数统计完后，批好的答题纸也发了下来。
+
+【晶也】：「……也就差不多这样吧」
+
+我自己的分数还算凑合。
+
+大部分的科目都８０多分，只有不拿手的数学７４分，但也离不及格很远。
+
+bustshot0 aoiA02S+aoiH02Sd X:0 ORDER:10 TIME:200 Y:180 IX:200 IY:180
+voice0	AOI_00232
+【葵】：「期中考试就此结束」
+
+老师说完这句话后，期中考试总算结束了。
+
+voice0	AOI_00233
+【葵】：「好，青柳，敬礼」
+
+@DisableWindow
+.bustshot0 X:>@240 TIME:400
+.bustshot1 madA01S+madH01Sa X:-240 ORDER:10 TIME:400 Y:180 IX:-240 IY:360
+execute
+@EnableWindow
+voice0	MADOKA_00190
+【窗果】：「好的，起立！敬礼！」
+
+我们社团能不能继续活动就看这次考试结果了。
+
+我忐忑地站了起来。
+
+
+//暗転
+scene erase TIME:600 MASK:nBLIND01
+//背景：久奈浜学院・２年生教室
+
+scene BG04A_s01 TIME:600 MASK:nBLIND01
+【晶也】：「明日香」
+
+@DisableWindow
+bustshot0 asuA03M+asuH17Ma X:0 ORDER:30 TIME:800 Y:180 IX:0 IY:360
+bustshot0 quake VECTOR:4 LEVEL:1
+@EnableWindow
+voice0	ASUKA_00754
+【明日香】：「呜」
+
+【晶也】：「……你吓得发出这种声音让我有些不安啊」
+
+bustshot0 +asuH13Ma TIME:200
+voice0	ASUKA_00755
+【明日香】：「啊哈哈哈，没有的事，没有……应该」
+
+【晶也】：「难、难道是不及格吗？」
+
+明日香无力地笑了笑。
+
+bustshot0 +asuH08Ma TIME:200
+voice0	ASUKA_00756
+【明日香】：「不及格倒不至于……」
+
+她拿给我几张答题纸。
+
+@DisableWindow
+bustshot0 erase TIME:800 X:360
+@EnableWindow
+【晶也】：「我看看……」
+
+确实没有不及格
+
+几乎所有科目她都拿到了及格分。这样一来，就不用担心她参加不了社团活动了。
+
+不过，也就是将将及格的分数而已。
+
+【晶也】：「嗯…………」
+
+@DisableWindow
+bustshot0 asuA03S+asuH43Sa X:0 ORDER:30 TIME:800 Y:180 IX:0 IY:360
+@EnableWindow
+voice0	ASUKA_00757
+【明日香】：「晶也同学，你这一脸困扰的表情……」
+
+就和她说的一样。
+
+明日香平均分也就５０～６０，实在让人不知道该不该夸她。
+
+按照一般人的感觉来说应该是希望她再多加把劲吧。
+
+@DisableWindow
+.bustshot0 X:<@240 TIME:400
+.bustshot2 madA01S+madH01Sa X:240 ORDER:10 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00191
+【窗果】：「哦，分数报告会开始了呀」
+
+【晶也】：「也就是随便看看分数而已」
+
+bustshot2 +madH03Sa TIME:200
+voice0	MADOKA_00192
+【窗果】：「明日香这不是全都及格了嘛。太好了」
+
+bustshot0 +asuH08Sa TIME:200
+voice0	ASUKA_00758
+【明日香】：「嗯、嗯……」
+
+明日香的回答很不干脆。看来她自己也明白，自己的成绩并不算很好。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot1 misA03M+misH39Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MISAKI_00508
+【美咲】：「喂喂，要不要看看我的答题纸？」
+
+【晶也】：「窗果，部长考的如何？」
+
+bustshot1 +misH23Ma TIME:200
+bustshot1 ^20
+voice0	MISAKI_00509
+【美咲】：「喂，你别无视我呀」
+
+【晶也】：「你的成绩不用想都知道，不看也罢」
+
+以前也说过，这家伙的学习成绩好得过分，简直就像开了挂一样。
+
+//性格とかメシ食わないと死ぬ性質とかについては、
+//頭の具合を調整した方が良さそうだけど。
+
+但她这古怪的性格，还那有不吃乌冬面就会死的问题，就不能用脑子调整一下吗？
+
+bustshot1 misA03S+misH08Sa TIME:200
+voice0	MISAKI_00510
+【美咲】：「看一下又能怎样啊。行了别管这些了，我们赶紧一起开乌冬庆祝会吧」
+
+她一边粗暴地拿自己的答题纸折纸飞机一边说。
+
+我们能瞟见她的答题纸分数不是１００就是９８，真是令人瞠目结舌的才能。
+
+@DisableWindow
+.bustshot1 X:<@240 TIME:400
+.bustshot2 madA01S+madH27Sa X:240 ORDER:10 TIME:400 Y:180 IX:480 IY:180
+execute
+bustshot1 +misH01Sa TIME:200
+@EnableWindow
+voice0	MADOKA_00193
+【窗果】：「我就知道美咲不用操心」
+
+【晶也】：「那部长呢？」
+
+窗果苦笑着回答我的问题。
+
+bustshot2 +madH05Sa TIME:200
+voice0	MADOKA_00194
+【窗果】：「他还是老样子，就跟故意的一样所有科目都是４０到４２分」
+
+【晶也】：「这样啊……」
+
+我松了一口气，但还是为他的分数捏一把汗。
+
+要是我和部长是同学年的，还能提醒他多注意一下学习，但他是我的学长，我也没法提醒他。
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 madA01M+madH29Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MADOKA_00195
+【窗果】：「反正我已经替你踢过他的屁股了」
+
+【晶也】：「谢谢……剩下的就只有她了」
+
+平时她在上完课后总会立马跑过来。
+
+@DisableWindow
+bustshot3 erase TIME:400 X:240
+bustshot1 misA03M+misH25Ma X:0 ORDER:10 TIME:400 Y:180 IX:-240 IY:180
+@EnableWindow
+voice0	MISAKI_00511
+【美咲】：「既然她还不来……我总有种不祥的预感」
+
+【晶也】：「去看看吧」
+
+大家都同意了我的提案。
+
+scene erase TIME:600 MASK:nBLIND01
+
+//背景：久奈浜学院・１年生教室
+scene BG04A_s06 TIME:600 MASK:nBLIND01
+
+我们到了真白的教室，只见班会已经结束了。
+
+大部分的学生都已经走了，教室里只剩下几个人。
+
+其中就有她。
+
+@DisableWindow
+bustshot0 masB03M+masH46Ma X:0 ORDER:30 TIME:400 Y:180 IX:-240 IY:180
+@EnableWindow
+【晶也】：「真白——」
+
+@DisableWindow
+bustshot0 +masH31Ma TIME:200
+bustshot0 ^40
+@EnableWindow
+听到我喊她的名字，她吓得跳了起来。
+
+bgm0 fadeout TIME:600
+
+bustshot0 +masH35Ma TIME:200
+bustshot0 quake VECTOR:2 LEVEL:1 TIME:-1
+bgm0 BGM10
+voice0	MASHIRO_00457
+【真白】：「学、学学学学学长，你你你你你来做什咩？」
+
+@DisableWindow
+.bustshot1 madA01S+madH06Sa X:360 ORDER:20 TIME:400 Y:180 IX:600 IY:180
+.bustshot2 asuA03S+asuH06Sa X:-360 ORDER:10 TIME:400 Y:180 IX:-120 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00196
+【窗果】：「真白你话都不会说了」
+
+voice0	ASUKA_00759
+【明日香】：「简直像住在森林里的老奶奶说话一样」
+
+先不提明日香这个形容，总之真白看起来确实很慌。
+
+【晶也】：「成绩怎么样啊，真白」
+
+听我这么说，真白立马站在课桌前护住桌斗。
+
+bustshot0 quakestop TIME:0
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot0 masA03M+masH32Ma TIME:200
+execute
+voice0	MASHIRO_00458
+【真白】：「……不要」
+
+【晶也】：「真白……」
+
+@DisableWindow
+bustshot0 masA03L+masH32La TIME:200
+bustshot0 ^20
+bustshot0 ^20
+@EnableWindow
+voice0	MASHIRO_00459
+【真白】：「不要，才不给你看」
+
+真白的答题纸就放在桌斗里，她却不愿意拿出来。
+
+明明就算这么做分数也不会有任何改变……
+
+@DisableWindow
+.bustshot0 X:<@360 TIME:400
+.bustshot1 misA03S+misH03Sa X:360 ORDER:20 TIME:400 Y:180 Z:100 IX:600 IY:180 IZ:100
+execute
+@EnableWindow
+voice0	MISAKI_00512
+【美咲】：「真白」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot0 erase TIME:200
+.bustshot2 misA03S+misH03Sa X:240 ORDER:20 TIME:400 Y:180 IX:240 IY:260
+.bustshot4 masA03S+masH34Sa X:-240 ORDER:30 TIME:400 Y:180 IX:-240 IY:260
+execute
+@EnableWindow
+voice0	MASHIRO_00460
+【真白】：「是」
+
+bustshot2 +misH06Sa TIME:200
+voice0	MISAKI_00513
+【美咲】：「好了，我们不会生气的，快给我们看看」
+
+@DisableWindow
+bustshot4 +masH40Sa TIME:200
+bustshot4 X:<@0 Y:@20 TIME:400
+bustshot4 X:<@0 Y:@20 TIME:400
+@EnableWindow
+voice0	MASHIRO_00461
+【真白】：「是的……」
+
+美咲都发话了。
+
+bustshot0 quake VECTOR:2 LEVEL:1 TIME:-1
+@DisableWindow
+bustshot4 erase TIME:400 Y:260
+bustshot2 erase TIME:400 Y:260
+@EnableWindow
+真白只能一脸不情愿地拿出答题纸。
+
+@DisableWindow
+.bustshot1 misA03L+misH48La X:0 ORDER:30 TIME:400 Y:220 IX:0 IY:360
+.bustshot2 madA01L+madH17La X:360 ORDER:10 TIME:400 Y:220 IX:360 IY:360
+.bustshot3 asuA03L+asuH49La X:-360 ORDER:20 TIME:400 Y:220 IX:-360 IY:360
+execute
+@EnableWindow
+【晶也】：「啊……」
+
+bustshot1 +misH37La TIME:200
+voice0	MISAKI_00514
+【美咲】：「嗯——」
+
+bustshot2 +madH20La TIME:200
+voice0	MADOKA_00197
+【窗果】：「这是……」
+
+bustshot3 +asuH13La TIME:200
+execute
+voice0	ASUKA_00760
+【明日香】：「那、那个」
+
+虽然我们每个人反应都不一样，不过大家心里想的应该都是一样的。
+
+真白的分数大部分都在５０分以下。
+
+要是光这样就好了，但她古文３１分，地理２８分。
+
+不及格。
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot0 masA03M+masH11Ma X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	MASHIRO_00462
+【真白】：「对不起……我还是没能做到」
+
+真白一脸失落，耷拉着肩膀。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 masA03S+masH11Sa X:-240 ORDER:30 TIME:400 Y:180 IX:0 IY:180
+.bustshot3 madA01S+madH12Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+她身旁的窗果抱起了脑袋。
+
+voice0	MADOKA_00198
+【窗果】：「嗯嗯，预测的出题范围应该没错才对……到底是哪里出了问题呢……」
+
+她作为负责教导真白的老师想必也对这个结果感到痛心。
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot0 masA03M+masH15Ma X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+bgm0 fadeout TIME:1000
+voice0	MASHIRO_00463
+【真白】：「学长」
+
+【晶也】：「嗯……？」
+
+bgm0 BGM25
+voice0	MASHIRO_00464
+【真白】：「那个……我是不是没法继续社团活动了？」
+
+真白的脸上写满了不安。
+
+我也没心情捉弄她了，为了让她安心，我笑着说。
+
+bustshot0 masA03S+masH15Sa TIME:200
+【晶也】：「没关系，还有补考。只要补考能通过就行」
+
+bustshot0 masB03S+masH05Sa TIME:200
+bustshot0 ^10
+voice0	MASHIRO_00465
+【真白】：「对、对啊，说的也是」
+
+看来她真的十分伤心，连补考这码事都忘了。
+
+@DisableWindow
+.bustshot0 X:<@240 TIME:200
+.bustshot3 madA01S+madH02Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00199
+【窗果】：「补考在考试结束的后天，只要好好复习就没问题的」
+
+bustshot0 +masH27Sa TIME:200
+bustshot0 _10
+voice0	MASHIRO_00466
+【真白】：「对不起，学姐」
+
+bustshot3 +madH05Sa TIME:200
+voice0	MADOKA_00200
+【窗果】：「没关系的，我们好好学习通过补考，然后大家一起放心地一起开乌冬庆祝会吧」
+
+@DisableWindow
+bgm0 fadeout TIME:1500
+.bustshot0 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot2 masA03M+masH27Ma X:0 ORDER:30 TIME:400 Y:180 IX:-240 IY:180
+.bustshot4 madA01M+madH06Ma X:360 ORDER:10 TIME:400 Y:180 IX:240 IY:180
+.bustshot1 misA03S+misH44Sa X:-520 ORDER:20 TIME:400 Y:180 Z:100 IX:-760 IY:180 IZ:100
+execute
+bustshot1 ^20
+bustshot1 ^20
+@EnableWindow
+bgm0 BGM15
+voice0	MISAKI_00515
+【美咲】：「乌冬！你刚才是不是说了乌冬！」
+
+美咲你好烦。
+
+@DisableWindow
+.bustshot1 erase TIME:200 X:-600
+.bustshot2 erase TIME:200 X:-240
+.bustshot4 madA01S+madH06Sa X:-240 ORDER:10 TIME:400 Y:180 IX:360 IY:180
+.bustshot6 asuA03S+asuH02Sa X:240 ORDER:30 TIME:400 Y:180 IX:480 IY:180
+execute
+@EnableWindow
+voice0	ASUKA_00761
+【明日香】：「说起来，我还没去过真白家呢」
+
+bustshot4 +madH03Sa TIME:200
+voice0	MADOKA_00201
+【窗果】：「这样啊，那你就期待着吧～」
+
+@DisableWindow
+.bustshot4 erase TIME:400 X:0
+.bustshot6 erase TIME:400 X:480
+.bustshot0 masB03S+masH27Sa X:0 ORDER:30 TIME:400 Y:180 IX:-240 IY:180
+execute
+@EnableWindow
+【晶也】：「不过还需要真白再加一把劲才行啊」
+
+bustshot0 +masH43Sa TIME:200
+voice0	MASHIRO_00467
+【真白】：「我、我知道的……我当然会努力的」
+
+@DisableWindow
+bustshot0 +masH15Sa TIME:200
+.bustshot0 X:<@240 TIME:400
+.bustshot1 madA01S+madH02Sa X:240 ORDER:20 TIME:400 Y:180 IX:480 IY:180
+execute
+se0 SE002_007B
+@EnableWindow
+窗果拍了拍自己的胸口安慰不安的真白。
+
+bustshot1 +madH04Sa TIME:200
+bustshot1 _10
+voice0	MADOKA_00202
+【窗果】：「你肯定能行的，等考试完了我们就去吃庆祝的乌冬面！交给我吧！」
+
+bustshot0 masA03S+masH15Sa TIME:200
+voice0	MASHIRO_00468
+【真白】：「我……我真的能行吗……！」
+
+bustshot1 _10
+voice0	MADOKA_00203
+【窗果】：「当然了！打起精神，好好努力吧！」
+
+@DisableWindow
+bustshot0 +masH39Sa TIME:200
+bustshot0 _10
+bustshot0 _10
+@EnableWindow
+voice0	MASHIRO_00469
+【真白】：「我会努力的，过了补考我要玩个痛快！」
+
+每到这种时候，我就很感谢窗果总能调动气氛。
+
+她的这点和明日香的直率有些许不同，至于美咲，脑子里除了自己的乌冬面之外什么也不会考虑。
+
+【晶也】：「经理，辛苦你了」
+
+@DisableWindow
+.bustshot0 erase TIME:400 X:-480
+.bustshot1 erase TIME:200
+.bustshot2 madA01M+madH05Ma X:0 ORDER:20 TIME:400 Y:180 IX:240 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00204
+【窗果】：「谢谢，不过那边就要靠你去说了」
+
+窗果的表情突然僵硬了，她一脸僵硬的笑容对着我。
+
+bgm0 fadeout TIME:100
+【晶也】：「……哎？」
+
+bustshot2 +madH06Ma TIME:200
+voice0	MADOKA_00205
+【窗果】：「日向，后面后面」
+
+.bustshot2 erase TIME:400 X:-240
+execute
+我慢慢、慢慢地转过头，感觉脖颈都要发出吱呀的声音了。
+
+@DisableWindow
+.bustshot4 aoiA02S+aoiH08Sd X:360 ORDER:50 TIME:1600 Y:180 Z:100 IX:600 IY:180 IZ:100
+.bustshot2 masB03L+masH35La X:-240 ORDER:30 TIME:800 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+bgm0 BGM30
+voice0	AOI_00234
+【葵】：「玩个痛快是吧。这想法不错」
+
+只见葵姐不知从何时起站在了我身后，她冷笑着说道。
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot4 erase TIME:200
+.bustshot0 masB03S+masH31Sa X:-240 ORDER:30 TIME:400 Y:180 IX:-240 IY:260
+.bustshot1 aoiA02S+aoiH01Sd X:240 ORDER:50 TIME:400 Y:180 IX:240 IY:260
+execute
+bustshot0 quake VECTOR:4 LEVEL:5
+@EnableWindow
+voice0	MASHIRO_00470
+【真白】：「哇，老、老师！」
+
+bustshot1 +aoiH15Sd TIME:200
+voice0	AOI_00235
+【葵】：「……有坂你知道吗，休息是为了缓解紧张的情绪、转换心情的」
+
+@DisableWindow
+bustshot0 masA03S+masH35Sa TIME:200
+bustshot0 _20
+bustshot0 _20
+@EnableWindow
+voice0	MASHIRO_00471
+【真白】：「我、我知道」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 aoiA02M+aoiH04Md X:0 ORDER:50 TIME:800 Y:180 IX:0 IY:260
+execute
+@EnableWindow
+voice0	AOI_00236
+【葵】：「知道就好。那你也知道自己现在应该……怎么做吧？」
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot0 masB03M+masH31Ma X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:260
+execute
+bustshot0 ^40
+@EnableWindow
+voice0	MASHIRO_00472
+【真白】：「是、是的，我会加油补考的！」
+
+@DisableWindow
+bustshot0 quake VECTOR:4 LEVEL:1 TIME:-1
+bustshot0 X:>@40 TIME:100
+bustshot0 X:<@80 TIME:100
+bustshot0 X:>@40 TIME:100
+bustshot0 quakestop TIME:0
+@EnableWindow
+voice0	MASHIRO_00473
+【真白】：「怎、怎么大家突然不见了」
+
+
+//暗転
+scene erase TIME:600 MASK:nBLIND01
+
+在那之后，关于真白是怎么从怒发冲冠的老师那里逃走的，没人知道确切的情况。
+
+我们只知道，真白在此之后以前所未有的认真程度，一心只为了通过补考而努力学习。
+
+最后真白总算通过补考取得了及格分，我们也不必停止社团活动了。
+
+不过。
+
+在那之后，葵姐把我这个负责人好好地“教导”了一顿，还让我一定要在期末考试前好好抓她的学习。
+
+……虽然留下了这么个大隐患，但我们还是去吃了乌冬面。
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+
+//背景：ましろうどん店内
+//ＳＥ：引き戸
+se0 SE007_008
+scene BG28A_s02 TIME:1000
+bustshot1 misB03S+misH42Sa X:-240 ORDER:80 TIME:400 Y:180 IX:-480 IY:180
+bgm0 BGM16
+@EnableWindow
+voice0	MISAKI_00516
+【美咲】：「你好」
+
+
+bustshot0 botA01S+botH01Sa X:240 ORDER:40 TIME:400 Y:180 IX:480 IY:180
+voice0	BOTAN_00038
+【牡丹】：「哎呀美咲，好久不见了」
+
+bustshot1 +misH39Sa TIME:200
+voice0	MISAKI_00517
+【美咲】：「那个，现在很忙吗？」
+
+voice0	BOTAN_00039
+【牡丹】：「完全没有。大家也别都在那站着，赶紧进来吧」
+
+voice0	MISAKI_00518
+【美咲】：「那个，真白在吗？」
+
+voice0	BOTAN_00040
+【牡丹】：「真白啊……」
+
+.bustshot0 erase TIME:400 X:0
+.bustshot1 erase TIME:400 X:-480
+.bustshot2 masA03S+masH34Sa X:0 ORDER:50 TIME:400 Y:180 IX:240 IY:180
+execute
+bustshot2 change +masH17Sa TIME:100
+voice0	MASHIRO_00474
+【真白】：「我感应到了美咲学姐的气息……啊」
+
+真白这个混蛋看到我的脸竟然啊了一声。
+
+而且还皱了皱眉头，是几个意思啊。
+
+.bustshot2 erase TIME:200
+.bustshot3 asuA03S+asuH03Sa X:0 ORDER:60 TIME:400 Y:180 IX:-240 IY:180
+execute
+voice0	ASUKA_00762
+【明日香】：「真白，你好呀」
+
+.bustshot3 X:>@240 TIME:400
+.bustshot4 madA01S+madH04Sa X:-240 ORDER:30 TIME:400 Y:180 IX:-480 IY:180
+execute
+voice0	MADOKA_00206
+【窗果】：「打扰了——」
+
+.bustshot3 X:>@120 TIME:400
+.bustshot4 X:>@240 TIME:400
+.bustshot5 sioA01S+sioH03Sd X:-360 ORDER:10 TIME:400 Y:180 IX:-600 IY:180
+execute
+voice0	SHION_00193
+【紫苑】：「哟」
+
+不过她看到大家都来了，表情也马上变了。
+
+.bustshot3 erase TIME:200
+.bustshot4 erase TIME:200
+.bustshot5 erase TIME:200
+.bustshot0 sioA01S+sioH28Sd X:-360 ORDER:10 TIME:400 Y:180 Z:200 IX:-600 IY:180 IZ:200
+.bustshot1 madA01S+madH26Sa X:-580 ORDER:40 TIME:400 Y:180 Z:200 IX:-820 IY:180 IZ:200
+.bustshot6 asuA03S+asuH35Sa X:-120 ORDER:20 TIME:400 Y:180 Z:200 IX:-360 IY:180 IZ:200
+.bustshot2 masA03L+masH11La X:360 ORDER:50 TIME:400 Y:180 IX:360 IY:260
+execute
+voice0	MASHIRO_00475
+【真白】：「唔……真的要搞乌冬庆祝会啊」
+
+【晶也】：「我们不是都说过好多次了嘛」
+
+
+.bustshot0 erase TIME:400 X:-600
+.bustshot1 erase TIME:400 X:-820
+.bustshot2 erase TIME:400 X:600
+.bustshot6 erase TIME:400 X:-360
+execute
+其实真白直到最后都不愿意搞乌冬庆祝会。
+
+但由于整个社团只有她不及格，再加上她最爱的美咲学姐想吃乌冬面，所以她只能“迫不得已”同意。
+
+.bustshot1 botA01S+botH01Sa X:240 ORDER:40 TIME:200 Y:180 Z:100 IX:240 IY:260 IZ:100
+.bustshot2 masA03L+masH11La X:-360 ORDER:50 TIME:400 Y:180 IX:-360 IY:260
+execute
+voice0	BOTAN_00041
+【牡丹】：「好了好了，总之大家先坐下来吧」
+
+bustshot2 +masH20La TIME:200
+bustshot2 quake VECTOR:4 LEVEL:5
+voice0	MASHIRO_00476
+【真白】：「等等，妈妈！」
+
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot0 botA01M+botH01Ma X:0 ORDER:40 TIME:400 Y:180 IX:0 IY:260
+execute
+voice0	BOTAN_00042
+【牡丹】：「还是说要让大家去你的那·个房间呢」
+
+.bustshot0 erase TIME:200
+.bustshot3 masA03M+masH11Ma X:0 ORDER:50 TIME:400 Y:180 IX:0 IY:260
+execute
+voice0	MASHIRO_00477
+【真白】：「唔……」
+
+bustshot3 +masH15Ma X:0 ORDER:50 TIME:200
+voice0	MASHIRO_00478
+【真白】：「……请来这边」
+
+真白总算是放弃了抵抗，让我们赶紧上座。
+
+
+//時間経過
+scene erase TIME:600 MASK:nBLIND01
+
+
+.bustshot1 asuA03S+asuH03Sa X:0 ORDER:60 TIME:0 Y:180
+scene BG28A_s01 TIME:600 MASK:nBLIND01
+voice0	ASUKA_00763
+【明日香】：「我最近才知道真白家是开乌冬面馆的，这还是第一次来呢」
+
+【晶也】：「其实，我也是上次来了之后才知道」
+
+bustshot1 masA03S+masH22Sa TIME:200
+voice0	MASHIRO_00479//ここのボイスが無く、以降ずれています。→データ補正済み（おおくま）
+【真白】：「明日香学姐是转校生就算了，学长你怎么也不知道啊」
+
+.bustshot1 X:>@200 TIME:400
+.bustshot2 madA01S+madH07Sa X:-200 ORDER:20 TIME:200 Y:180
+execute
+voice0	MADOKA_00207
+【窗果】：「我是早就知道了，和美咲聊天的时候她说过」
+
+bustshot1 +masH40Sa TIME:200
+voice0	MASHIRO_00480
+【真白】：「晶也学长在某些方面真是冷淡」
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+bustshot6 botA01S+botH01Sa X:0 ORDER:40 TIME:400 Y:180 IX:240 IY:180
+bustshot6 _20
+execute
+@EnableWindow
+voice0	BOTAN_00043
+【牡丹】：「面来了，各位请慢用」
+
+就在这时，牡丹阿姨把面端了过来。
+
+【晶也】：「谢谢您的款待」
+
+bustshot7 madA01S+madH20Sa X:-360 ORDER:30 TIME:400 Y:180 IX:-560 IY:180
+voice0	MADOKA_00208
+【窗果】：「趁机转移话题了」
+
+bustshot8 masA03S+masH33Sa X:360 ORDER:50 TIME:400 Y:180 IX:560 IY:180
+voice0	MASHIRO_00481
+【真白】：「真是个坏男人」
+
+我把她们俩的吐槽当耳边风。
+
+.bustshot6 botA01S+botH01Sa TIME:200
+.bustshot8 erase TIME:400 X:@200
+execute
+voice0	BOTAN_00044
+【牡丹】：「没事的啦，社团里的朋友能来玩，我真的太高兴了」
+
+voice0	BOTAN_00045
+【牡丹】：「而且真白的伤马上就能痊愈了」
+
+bustshot7 madA01S+madH17Sa TIME:200
+voice0	MADOKA_00209
+【窗果】：「对啊，还要庆祝真白痊愈呢——」
+
+@DisableWindow
+bustshot8 masA03S+masH37Sa X:360 ORDER:50 TIME:400 Y:180 IX:560 IY:180
+bustshot8 _20
+@EnableWindow
+voice0	MASHIRO_00482
+【真白】：「对不起，让大家担心了」
+
+说着，真白端来了乌冬汤。
+
+@DisableWindow
+.bustshot6 erase TIME:200
+.bustshot7 erase TIME:200
+.bustshot8 erase TIME:200
+execute
+bustshot1 asuA03M+asuH35Ma X:0 ORDER:60 TIME:400 Y:180 IX:0 IY:260
+@EnableWindow
+voice0	ASUKA_00764
+【明日香】：「哇，看起来好好吃！」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot3 asuA03S+asuH35Sa X:-240 ORDER:65 TIME:400 Y:180 IX:-240 IY:180
+.bustshot4 masA03S+masH01Sa X:240 ORDER:50 TIME:400 Y:180
+execute
+@EnableWindow
+voice0	MASHIRO_00483
+【真白】：「明日香学姐可能不清楚，四岛列岛的四岛乌冬，其实是个很有名的特产」
+
+bustshot3 +asuH01Sa TIME:200
+voice0	ASUKA_00765
+【明日香】：「哎，是特产呀」
+
+@DisableWindow
+bustshot0 sioA01SS+sioH02SSd X:-420 ORDER:10 TIME:400 Y:180 IX:-600 IY:180
+@EnableWindow
+voice0	SHION_00194
+【紫苑】：「咱们这不光有很多乌冬店，还有很多做面的作坊」
+
+@DisableWindow
+scene BG28A_s01 TIME:200
+bustshot1 misB03L+misH37La X:0 ORDER:90 TIME:800 Y:180 IX:0 IY:260
+bustshot1 quake VECTOR:4 LEVEL:1 TIME:-1
+@EnableWindow
+voice0	MISAKI_00519
+【美咲】：「…………」
+
+@DisableWindow
+bustshot3 asuA03SS+asuH47SSa X:-360 ORDER:60 TIME:400 Y:180 IX:-600 IY:180
+bustshot3 quake VECTOR:4 LEVEL:5
+@EnableWindow
+voice0	ASUKA_00766
+【明日香】：「啊，美咲看着乌冬面就在眼前却不能吃，开始不高兴了！」
+
+@DisableWindow
+bustshot4 masA03SS+masH03SSa X:360 ORDER:50 TIME:400 Y:180 IX:600 IY:180
+bustshot4 ^20
+bustshot4 ^20
+@EnableWindow
+voice0	MASHIRO_00484
+【真白】：「快吃吧美咲学姐！大家也快吃吧」
+
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot4 erase TIME:200
+.bustshot0 asuA03S+asuH35Sa X:120 ORDER:10 TIME:400 Y:180 IX:120 IY:260
+.bustshot2 misA03S+misH03Sa X:-165 ORDER:40 TIME:400 Y:180 IX:-165 IY:260
+.bustshot5 sioA01S+sioH03Sd X:-450 ORDER:30 TIME:400 Y:180 IX:-450 IY:260
+.bustshot6 madA01S+madH04Sa X:450 ORDER:20 TIME:400 Y:180 IX:450 IY:260
+execute
+@EnableWindow
+voice0	ASUKA_00767
+【明日香】：「我开动了——」
+
+【晶也】：「我开动了」
+
+我们一起吃了乌冬面。
+
+bgm0 fadeout TIME:600
+scene AKECG27_s01 TIME:600
+bgm0 BGM01
+voice0	ASUKA_00768
+【明日香】：「哇——面好细」
+
+voice0	MASHIRO_00485
+【真白】：「这是我爸爸引以为傲的的手拉乌冬！」
+
+voice0	ASUKA_00769
+【明日香】：「手拉乌冬和手擀乌冬有什么不一样呢？」
+
+voice0	MASHIRO_00486
+【真白】：「真正的含义我也没那么懂，但手擀乌冬一般是把面条擀到可以吃的长度就开切了」
+
+voice0	MASHIRO_00487
+【真白】：「而手拉乌冬会把乌冬拉到很细才会动刀」
+
+voice0	ASUKA_00770
+【明日香】：「哇，听起来好像很费劲」
+
+voice0	BOTAN_00046
+【牡丹】：「很费劲的，从头做要足足做上９到１０个小时呢」
+
+voice0	MADOKA_00210
+【窗果】：「听上去好厉害啊，虽然不太明白……」
+
+voice0	BOTAN_00047
+【牡丹】：「现在外面有很多专门做面的作坊，但孩子她爸还是执意要自己做面」
+
+
+voice0	MISAKI_00520
+【美咲】：「正因为这样才好吃呀」
+
+@DisableWindow
+scene BG28A_s01 TIME:600 MASK:nBLIND01
+bustshot4 asuA03M+asuH21Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+bustshot4 _30
+@EnableWindow
+voice0	ASUKA_00771
+【明日香】：「让我尝尝……吸溜」
+
+@DisableWindow
+bustshot4 asuB03M+asuH35Ma TIME:200
+bustshot4 quake VECTOR:4 LEVEL:5
+bustshot4 ^20
+bustshot4 ^20
+@EnableWindow
+voice0	ASUKA_00772
+【明日香】：「嗯——！好好吃！嗯——！」
+
+【晶也】：「你的词汇量也太差了吧，只有这个形容嘛」
+
+.bustshot4 erase TIME:200 X:240
+.bustshot3 madA01M+madH26Ma X:0 ORDER:20 TIME:200 Y:180 IX:-240 IY:180
+execute
+voice0	MADOKA_00211
+【窗果】：「感觉面在嘴里蹦跳了起来，就像银鱼一样」
+
+窗果的形容也够极端的。也不知她是被哪本廉价漫画杂志毒害了。
+
+bustshot3 erase TIME:200
+.bustshot1 asuA03S+asuH03Sa X:-200 ORDER:10 TIME:200 Y:180
+.bustshot0 masB03S+masH01Sa X:200 ORDER:40 TIME:200 Y:180
+execute
+voice0	ASUKA_00773
+【明日香】：「而且这个汤也很好喝！这是什么做的啊」
+
+bustshot0 +masH03Sa TIME:200
+voice0	MASHIRO_00488
+【真白】：「是用明日香学姐最喜欢的东西做的」
+
+bustshot1 +asuH49Sa TIME:200
+voice0	ASUKA_00774
+【明日香】：「哎，真的假的……」
+
+bustshot1 X:<@0 Y:@30 TIME:200
+bustshot1 X:<@0 Y:@30 TIME:200
+明日香用一副不敢相信的表情看着自己的碗。
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+bustshot2 asuB03M+asuH01Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:260
+voice0	ASUKA_00775
+【明日香】：「芭菲？」
+
+【晶也】：「！」
+
+看她这么认真，我差点笑喷出来。
+
+bustshot2 erase TIME:200
+.bustshot0 masB03SS+masH01SSa X:480 ORDER:10 TIME:200 Y:180
+.bustshot1 botA01S+botH01Sa X:240 ORDER:20 TIME:400 Y:180
+.bustshot3 asuA03S+asuH38Sa X:-240 ORDER:30 TIME:200 Y:180
+execute
+voice0	BOTAN_00048
+【牡丹】：「哎呀，你喜欢这飞鱼汤吗」
+
+bustshot3 asuA03S+asuH30Sa X:-240 ORDER:30 TIME:200 Y:180
+voice0	ASUKA_00776
+【明日香】：「飞鱼？」
+
+bustshot0 erase TIME:400 X:600
+bustshot0 masB03S+masH06Sa X:360 ORDER:40 TIME:200 Y:180
+voice0	MASHIRO_00489
+【真白】：「就是把飞鱼烤过晒成干以后熬出的高汤」
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot4 asuA03M+asuH30Ma X:0 ORDER:30 TIME:200 Y:180
+execute
+bustshot4 quake VECTOR:4 LEVEL:5
+voice0	ASUKA_00777
+【明日香】：「飞鱼！？」
+
+bustshot4 erase TIME:200
+.bustshot0 asuA03S+asuH30Sa X:200 ORDER:30 TIME:200 Y:180
+.bustshot1 madA01S+madH05Sa X:-200 ORDER:20 TIME:200 Y:180
+execute
+voice0	MADOKA_00212
+【窗果】：「是不是很棒啊，明日香」
+
+bustshot0 asuA03S+asuH12Sa TIME:200
+bustshot0 _10
+voice0	ASUKA_00778
+【明日香】：「呜呜……我喜欢飞鱼也不是说喜欢吃它啊……吸溜」
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+bustshot2 asuA03M+asuH19Ma X:0 ORDER:10 TIME:200 Y:180 IX:0 IY:260
+voice0	ASUKA_00779
+【明日香】：「对不起，但真的很好吃～」
+
+明日香很开心，却是一副要哭出来的样子。
+
+.bustshot2 erase TIME:200
+.bustshot3 masB03S+masH39Sa X:0 ORDER:10 TIME:200 Y:180
+execute
+bustshot3 ^20
+voice0	MASHIRO_00490
+【真白】：「毕竟这是我爸爸亲手做的面加上妈妈熬的汤！」
+
+真白挺着胸口满脸自豪。
+
+.bustshot3 X:>@200 TIME:200
+.bustshot1 madA01S+madH03Sa X:-200 ORDER:20 TIME:200 Y:180
+execute
+voice0	MADOKA_00213
+【窗果】：「现在你知道为什么美咲和真白关系那么好了吧」
+
+【晶也】：「嗯」
+
+bustshot3 +masH22Sa TIME:200
+voice0	MASHIRO_00491
+【真白】：「请不要把学姐说得好像她就图个乌冬面似的」
+
+bustshot0 botA01S+botH08Sa X:480 ORDER:20 TIME:200 Y:180 IX:600 IY:180
+voice0	BOTAN_00049
+【牡丹】：「美咲，是这样的吗？」
+
+
+bustshot2 misA03S+misH25Sa X:-480 ORDER:20 TIME:200 Y:180 IX:-720 IY:180
+voice0	MISAKI_00521
+【美咲】：「不不，怎么会呢……窗果，别在牡丹阿姨面前乱说啊」
+
+bustshot1 +madH07Sa TIME:200
+voice0	MADOKA_00214
+【窗果】：「哎呀，我就是感叹一下真白的爱得不到回报嘛」
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+execute
+bustshot4 sioA01S+sioH22Sd X:0 ORDER:20 TIME:200 Y:180 IX:0 IY:180
+voice0	SHION_00195
+【紫苑】：「……喂，日向，她们在说什么啊？」
+
+【晶也】：「我觉得你不要理她们，默默吃乌冬面才是正确的选择」
+
+我是真的这么想的。
+
+bustshot4 erase TIME:200
+.bustshot1 madA01S+madH06Sa X:-200 ORDER:10 TIME:200 Y:180
+.bustshot2 masA03S+masH15Sa X:200 ORDER:20 TIME:200 Y:180
+execute
+voice0	MASHIRO_00492
+【真白】：「其实……我和美咲学姐不就是各取所需吗，就跟商业伙伴一样」
+
+voice0	MADOKA_00215
+【窗果】：「商业伙伴这个比方不太恰当吧……」
+
+//.bustshot1 erase TIME:200
+//.bustshot2 erase TIME:200
+//execute
+//bustshot0 masA03L+masH34La X:0 ORDER:20 TIME:400 Y:180 IX:0 IY:280
+scene VSD10_1 TIME:800
+voice0	MASHIRO_00493
+【真白】：「而且美咲学姐吃的乌冬不是我家请的，是只是赊账而已」
+
+
+//----------------------------------------このあたりＳＤ候補
+
+//bustshot0 erase TIME:200
+bgm0 BGM05
+
+voice0	MISAKI_00522
+【美咲】：「哎……」
+
+voice0	BOTAN_00050
+【牡丹】：「哎呀，我还是第一次知道」
+
+voice0	MISAKI_00523
+【美咲】：「怎么办啊……我少说也吃了三位数的乌冬」
+
+【晶也】：「你倒是少吃点啊」
+
+voice0	MASHIRO_00494
+【真白】：「没关系的，不必担心」
+
+voice0	ASUKA_00780
+【明日香】：「为什么？」
+
+voice0	MASHIRO_00495
+【真白】：「这个是我听说的，虽然不知道是真是假」
+
+scene VSD10_2 TIME:400
+se0 SE002_019
+voice0	MASHIRO_00496
+【真白】：「我听说就算欠了债，只要结婚成为夫妻就能一笔勾销哦？」
+
+scene VSD10_3 TIME:400
+streamse0 SE002_079L
+voice0	MISAKI_00524
+【美咲】：「牡丹阿姨……我会用自家摘的竹笋和野菜来还钱的，请您一定要让我还啊」
+
+voice0	BOTAN_00051
+【牡丹】：「哎呀」
+
+scene VSD10_4 TIME:400
+voice0	MASHIRO_00497
+【真白】：「美咲学姐我开玩笑的，我开玩笑的！」
+
+scene VSD10_3 TIME:400
+se0 SE002_019
+voice0	MASHIRO_00498
+【真白】：「……现在还只是开玩笑的」
+
+//----------------------------------------このあたりまでＳＤ候補
+
+streamse0 fadeout TIME:500
+.bustshot0 madA01S+madH20Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG28A_s01 TIME:200
+voice0	MADOKA_00216
+【窗果】：「等下，真白好像是认真的啊？」
+
+.bustshot0 X:>@200 TIME:200
+.bustshot1 asuA03S+asuH13Sa X:-200 ORDER:30 TIME:200 Y:180
+execute
+voice0	ASUKA_00781
+【明日香】：「就、就算你问我，我也不知道啊」
+
+//ＳＥ：ビシッ（打撃音）
+
+.bustshot2 misA03S+misH25Sa X:-200 ORDER:30 TIME:200 Y:180
+.bustshot3 madA01S+madH29Sa X:200 ORDER:20 TIME:200 Y:180
+scene BG28A_s01 TIME:200
+voice0	MISAKI_00525
+【美咲】：「别讲这么大声，窗果」
+
+se0 SE012_119
+bustshot3 +madH30Sa TIME:200
+bustshot3 quake VECTOR:4 LEVEL:5
+voice0	MADOKA_00217
+【窗果】：「好痛」
+
+@DisableWindow
+bgm0 fadeout TIME:600
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+execute
+bustshot4 sioA01S+sioH18Sd X:0 ORDER:10 TIME:400 Y:180
+@EnableWindow
+bgm0 BGM06
+voice0	SHION_00196
+【紫苑】：「为什么鸢泽和有坂的关系那么好？有什么起因的吗？」
+
+//.bustshot1 asuA03S+asuH36Sa X:-200 ORDER:30 TIME:200 Y:180
+//execute
+//voice0	ASUKA_00782
+//【明日香】
+//「あ、それはちょっと気になります」
+
+.bustshot4 X:>@200 TIME:200
+.bustshot3 madA01SS+madH17SSa X:-480 ORDER:20 TIME:200 Y:180 IX:-720 IY:180
+execute
+voice0	MADOKA_00218
+【窗果】：「比起有坂家开乌冬面店，我也更常听人聊起她们的关系」
+
+【晶也】：「她们俩的关系可真好」
+
+bustshot4 +sioH26Sa TIME:200
+voice0	SHION_00197
+【紫苑】：「嗯……日向也知道吗？」
+
+【晶也】：「哎？我也没听她们说起过……」
+
+@DisableWindow
+.bustshot3 erase TIME:200
+.bustshot4 erase TIME:200 X:200
+//.bustshot1 X:>@400 TIME:400
+.bustshot2 madA01S+madH15Sa X:-200 ORDER:20 TIME:400 Y:180 IX:-480 IY:180
+execute
+@EnableWindow
+voice0	MADOKA_00219
+【窗果】：「啥？」
+
+bustshot1 asuA03S+asuH16Sa X:200 ORDER:30 TIME:200 Y:180
+voice0	ASUKA_00783
+【明日香】：「晶也同学，这不对吧！我都听说过，所以你肯定也听说过！」
+
+【晶也】：「是吗？」
+
+我也好多次看过真白热情洋溢的讲述。
+
+对了，我是她问我感想又不好回答，所以我每次都不听。
+
+即使听过了又如何，我该说什么好呢。
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+execute
+bustshot0 masA03M+masH15Ma X:0 ORDER:20 TIME:400 Y:180
+@EnableWindow
+voice0	MASHIRO_00499
+【真白】：「…………」
+
+她看我的眼神不太对劲。
+
+【晶也】：「这个……能请你告诉我一下吗？」
+
+bustshot0 masB03M+masH15Ma X:0 ORDER:20 TIME:200 Y:180
+voice0	MASHIRO_00500
+【真白】：「你真问起来，我又不想说了」
+
+@DisableWindow
+bustshot0 erase TIME:200
+bustshot0 masB03S+masH15Sa X:200 ORDER:40 TIME:200 Y:180
+bustshot1 madA01S+madH20Sa X:-200 ORDER:20 TIME:200 Y:180
+@EnableWindow
+voice0	MADOKA_00220
+【窗果】：「但平时你总是自顾自说得那么欢的！」
+
+bustshot0 +masH39Sa TIME:200
+voice0	MASHIRO_00501
+【真白】：「自己的东西有人要了，自己才会觉得珍惜，大概是这样的道理」
+
+@DisableWindow
+.bustshot0 masB03M+masH39Ma X:440 ORDER:40 TIME:400 Y:180 IX:200 IY:180
+.bustshot1 madA01M+madH20Ma X:40 ORDER:20 TIME:400 Y:180 IX:-200 IY:180
+execute
+bustshot2 misA03SS+misH03SSa X:-420 ORDER:30 TIME:400 Y:180 IX:-640 IY:180
+bustshot2 ^20
+bustshot2 ^20
+@EnableWindow
+voice0	MISAKI_00526
+【美咲】：「请给我再添一碗乌冬面！」
+
+我们都在聊美咲，但美咲却依然跟平时一样我行我素。
+
+.bustshot0 masB03S+masH39Sa X:200 ORDER:40 TIME:400 Y:180 IX:440 IY:180
+.bustshot1 madA01S+madH20Sa X:-200 ORDER:20 TIME:400 Y:180 IX:40 IY:180
+.bustshot2 erase TIME:400 X:-640
+execute
+【晶也】：「美咲真是随性啊」
+
+bustshot0 +masH34Sa TIME:200
+voice0	MASHIRO_00502
+【真白】：「就是这样的学姐才好啊」
+
+我唯一能回的话，只有一句“这样啊”。
+
+@DisableWindow
+bustshot2 erase TIME:400 X:-640
+bustshot2 misA03S+misH06Sa X:-420 ORDER:30 TIME:400 Y:180 IX:-620 IY:180
+@EnableWindow
+voice0	MISAKI_00527
+【美咲】：「窗果，你不吃的话，天妇罗就归我了」
+
+@DisableWindow
+bustshot2 X:>@100 TIME:200
+bustshot1 +madH30Sa TIME:200
+bustshot2 erase TIME:200 X:-540
+bustshot1 quake VECTOR:4 LEVEL:5
+@EnableWindow
+voice0	MADOKA_00221
+【窗果】：「住手，那是我藏起来的宝贝！」
+
+【晶也】：「她这样子你都不在乎的吗？」
+
+bustshot0 +masH40Sa TIME:200
+voice0	MASHIRO_00503
+【真白】：「……还在我容忍范围之内」
+
+真白叹了叹气，不过她依然朝美咲直眨巴眼睛，肯定还是在意的吧。
+
+不过美咲本人完全迷上了乌冬面，真白传达不到的爱顿显酸楚了起来。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+bustshot2 masB03M+masH28Ma X:0 ORDER:40 TIME:200 Y:180
+@EnableWindow
+voice0	MASHIRO_00504
+【真白】：「学长，你能过来一下吗？」
+
+真白突然叫了叫我。
+
+她扯着我的袖子，把我拉到了门外。
+
+@DisableWindow
+.bustshot2 masB03S+masH28Sa X:-200 ORDER:40 TIME:400 Y:180 IX:0 IY:180
+.bustshot1 asuA03S+asuH44Sa X:200 ORDER:10 TIME:400 Y:180
+execute
+@EnableWindow
+voice0	ASUKA_00784
+【明日香】：「你们要出去做什么？」
+
+bustshot2 +masH01Sa TIME:200
+voice0	MASHIRO_00505
+【真白】：「关于社团活动有点事要商量」
+
+voice0	ASUKA_00785
+【明日香】：「是这样吗？」
+
+【晶也】：「应该是吧」
+
+@DisableWindow
+bustshot2 erase TIME:400 X:-400
+@EnableWindow
+我跟着真白一起出了门。
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot0 misA03M+misH31Ma X:0 ORDER:30 TIME:200 Y:180
+execute
+@EnableWindow
+bgm0 fadeout TIME:1000
+voice0	MISAKI_00528
+【美咲】：「…………」
+
+scene erase TIME:600 MASK:nBLIND01
+
+//背景：ましろうどん外観
+se0 SE007_008
+.bustshot0 masB03S+masH28Sa X:0 ORDER:10 TIME:0 Y:180
+scene BG27B_s01 TIME:600 MASK:nBLIND01
+//ＳＥ：引き戸
+【晶也】：「怎么了？如果你是想让美咲别那么关注乌冬面的话，我也没办法啊」
+
+voice0	MASHIRO_00506
+【真白】：「我不是要跟你讨论那么困难的问题，只是有件事想问问」
+
+【晶也】：「有事想问？」
+
+想问什么？
+
+bustshot0 masA03S+masH12Sa TIME:200
+bgm0 BGM12
+voice0	MASHIRO_00507
+【真白】：「学长，你觉得美咲学姐她……最近的训练怎么样？」
+
+【晶也】：「怎么了？你想知道她最近关不关心你吗？」
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00508
+【真白】：「不是这样的……怎么说呢」
+
+【晶也】：「不好解释吗？」
+
+bgm0 BGM12
+voice0	MASHIRO_00509
+【真白】：「就是美咲学姐的干劲方面」
+
+【晶也】：「……哦」
+
+我突然想起真白不在的时候，美咲拿出了我都没见过的气势飞行。
+
+bustshot0 masB03S+masH12Sa TIME:200
+voice0	MASHIRO_00510
+【真白】：「学姐的干劲怎么样？」
+
+【晶也】：「这个，该怎么说呢」
+
+干劲肯定是有的，否则她也不可能用那种方式飞行。
+
+只是她的干劲计量条肯定在别人很难观察到的地方，也仅此而已。
+
+所以我很想安慰真白，让她不用担心这个。
+
+【晶也】：（但也不能把真白不知晓的美咲的另一面告诉她）
+
+我知道一个真白所不知晓的美咲。
+
+真白有可能因此讨厌起我来，就算不像曾经那么有敌意，也叫我隐隐不安。
+
+我不知道该不该开这个口。
+
+voice0	MASHIRO_00511
+【真白】：「自从前阵子的训练之后，美咲学姐的样子就有些不对劲」
+
+【晶也】：「你是说跟高藤的训练之后吗？」
+
+bustshot0 _10
+真白沉默着点点头。
+
+bustshot0 masA03S+masH11Sa TIME:200
+voice0	MASHIRO_00512
+【真白】：「我觉得她一定是盯上了高藤空竞部的部长，把对方视为对手了吧……」
+
+【晶也】：「嗯，毕竟实力差距摆在眼前了」
+
+……老实说，美咲也有些不错的表现。
+
+但正因为之前一直所向披靡，第一次直面障碍的瞬间才有那么大影响力。
+
+voice0	MASHIRO_00513
+【真白】：「她好像训练时会发愣，会若有所思似的」
+
+bustshot0 masB03S+masH12Sa TIME:200
+voice0	MASHIRO_00514
+【真白】：「所以我担心她是不是没有继续练空竞的动力了」
+
+……我明白了。
+
+真白也在以她的方式关注着美咲，只是她的看法与我稍有不同。
+
+【晶也】：「不用担心，她一直用自己的方式努力着呢」
+
+bustshot0 masB03M+masH19Ma TIME:200
+voice0	MASHIRO_00515
+【真白】：「真的吗？」
+
+【晶也】：「嗯，美咲不会因为这点挫折就失去热情的」
+
+【晶也】：「真白应该比我更了解美咲这一点吧？」
+
+真白似乎吓了一跳，向后退了一步。
+
+bustshot0 masA03S+masH27Sa TIME:200
+voice0	MASHIRO_00516
+【真白】：「……居然被学长教育了」
+
+【晶也】：「不高兴了吗？」
+
+bustshot0 masB03S+masH05Sa TIME:200
+voice0	MASHIRO_00517
+【真白】：「没有，因为学长说的没错。学长也对美咲学姐很关照呢」
+
+【晶也】：「关于这一点，我会这么关注美咲，可能只是情况所迫吧」
+
+bustshot0 +masH19Sa TIME:200
+voice0	MASHIRO_00518
+【真白】：「……？」
+
+她与强敌正面交锋，落得一败涂地。
+
+这股不甘心用在正确的方向可以发挥很大的作用，但也可能偏向错误的方向。
+
+我不希望美咲走错方向，那么至少要盯紧她的表现。
+
+所以才关注着美咲对待训练的态度。
+
+现在看来只是我多虑了。
+
+【晶也】：「你想问的就这个吗？」
+
+bustshot0 +masH06Sa TIME:200
+bustshot0 _10
+voice0	MASHIRO_00519
+【真白】：「是的，谢谢你」
+
+真白对我鞠躬道谢。
+
+【晶也】：「那明天起要继续好好表现」
+
+bustshot0 _10
+voice0	MASHIRO_00520
+【真白】：「也请你多多指教」
+
+说完，刚准备回店里的时候我突然想起了什么。
+
+【晶也】：「啊」
+
+bustshot0 +masH01Sa TIME:200
+voice0	MASHIRO_00521
+【真白】：「什么事？」
+
+【晶也】：「我能问个问题吗？不是以教练身份，只是一个简单的问题」
+
+bustshot0 +masH19Sa TIME:200
+voice0	MASHIRO_00522
+【真白】：「这个嘛……你不问的话，我也不知道好不好回答」
+
+【晶也】：「真白，你喜欢空竞吗？」
+
+我就想问这个问题。
+
+真白愣了几秒。
+
+bustshot0 +masH40Sa TIME:200
+voice0	MASHIRO_00523
+【真白】：「学长……我刚才就在想了」
+
+她轻轻叹了口气。
+
+bustshot0 masB03M+masH29Ma TIME:200
+voice0	MASHIRO_00524
+【真白】：「你受明日香学姐影响太大了吧？」
+
+【晶也】：「哎？」
+
+
+scene BG00B_s02 TIME:600 MASK:nBLIND01
+
+//背景：空（夕方）
+
+.bustshot3 asuF01M+asuG07Ma X:900 ORDER:10 TIME:0 Y:280
+scene AKECG12L_s01 TIME:600 MASK:nBLIND01
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@FloatBustshot 4, 30, 3, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,20,0,false
+@ScrollSpriteContinuously 0,-640
+
+离开真白乌冬店，我们走上回家的路。
+
+我在起落站和明日香一道往家飞。
+
+voice0	ASUKA_00786
+【明日香】：「～♪」
+
+明日香一脸开心的表情飞着，是不是因为吃得很饱呢。
+
+【晶也】：「明日香」
+
+bustshot3 +asuG03Ma TIME:200
+voice0	ASUKA_00787
+【明日香】：「怎么了吗？」
+
+【晶也】：「你喜欢空竞吗？」
+
+【明日香】：「……」
+
+明日香愣了几秒。
+
+bustshot3 +asuG05Ma TIME:200
+voice0	ASUKA_00788
+【明日香】：「我当然喜欢啦」
+
+【晶也】：「这样啊」
+
+她的答复是那么斩钉截铁，叫我苦笑了起来。
+
+bustshot3 +asuG01Ma TIME:200
+voice0	ASUKA_00789
+【明日香】：「怎么了吗？」
+
+【晶也】：「只是觉得你能讲得这么干脆，真的挺厉害的」
+
+bustshot3 +asuG10Ma TIME:200
+voice0	ASUKA_00790
+【明日香】：「承认自己喜欢的东西，就是很厉害的事吗？」
+
+【晶也】：「有这么纯粹的信念已经很了不起了」
+
+voice0	ASUKA_00791
+【明日香】：「是、是这样吗……？」
+
+明日香似乎完全没有料到我会这么说，歪着头显得非常不解。
+
+bustshot3 +asuG07Ma TIME:200
+voice0	ASUKA_00792
+【明日香】：「嗯，我真的很喜欢」
+
+【晶也】：「那就好」
+
+看着开心地说着爱好的明日香，我也有点开心了起来。
+
+这肯定是受了明日香的影响吧。
+
+我想到刚刚和真白的聊天内容。
+
+
+scene erase TIME:600
+
+//背景：ましろうどん外観（回想）
+
+.bustshot0 FRAME_W X:0 ORDER:20 TIME:0 Y:0
+.bustshot1 masB03M+masH29Ma X:0 ORDER:10 TIME:0 Y:180
+scene BG27B_s01 TIME:600 MASK:CIRCLE2
+voice0	MASHIRO_00525
+【真白】：「你受明日香学姐影响太大了吧？」
+
+【晶也】：「是吗」
+
+bustshot1 +masH42Ma TIME:200
+voice0	MASHIRO_00526
+【真白】：「不过我也觉得……」
+
+bustshot1 +masH26Ma TIME:200
+voice0	MASHIRO_00527
+【真白】：「现在我可能真的会喜欢上空竞」
+
+bustshot1 +masH02Ma TIME:200
+voice0	MASHIRO_00528
+【真白】：「嘻嘻，我也有点被明日香学姐影响了」
+
+
+scene erase TIME:600 MASK:CIRCLE1
+
+//背景：夕空
+
+.bustshot3 asuF01M+asuG10Ma X:900 ORDER:10 TIME:0 Y:280
+scene AKECG12L_s01 TIME:600
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,20,0,false
+@ScrollSpriteContinuously 0,-640
+voice0	ASUKA_00793
+
+【明日香】：「晶也，你遇上什么开心事了吗？」
+
+【晶也】：「哎？」
+
+我突然回过神来，拍了拍自己的脸。
+
+【晶也】：「我刚才笑了吗？」
+
+bustshot3 +asuG13Ma TIME:200
+voice0	ASUKA_00794
+【明日香】：「笑了啊，是不是怪我有点太吵闹啦？」
+
+明日香沮丧地低下头。
+
+【晶也】：「不是的，明日香很了不起」
+
+我衷心地这么想。
+
+【晶也】：「能衷心表达喜爱之情的人是最了不起的」
+
+bustshot3 +asuG10Ma TIME:200
+voice0	ASUKA_00795
+【明日香】：「是、是这样吗……？」
+
+【晶也】：「嗯，所以你要努力，在这一点上不能输给任何人」
+
+bustshot3 +asuG08Ma TIME:200
+voice0	ASUKA_00796
+【明日香】：「那我是很有信心的！」
+
+明日香掷地有声地说道。就在她身后，一轮夕阳正缓缓下落。
+
+在这么叫人感动的美丽景色中，明日香一如既往积极乐观地飞着。
+
+看着她的样子，我掩饰不住心底的喜悦，却又感到了一丝害怕。
+
+她对空竞究竟能有多大的信任呢。
+
+她究竟能对天空有多大的喜爱呢。
+
+有一位选手曾经因为受挫而让葵姐心碎。
+
+为了不让悲剧重演，我愿意付出一切努力。
+
+这是我真心的想法。
+
+【晶也】：「明天开始又要训练了」
+
+bustshot3 +asuG04Ma TIME:200
+voice0	ASUKA_00797
+【明日香】：「是啊，真白也说她的伤快差不多要好了」
+
+对啊，明天大家要去医院听她的痊愈报告。
+
+【晶也】：「好，明天开始还要打起精神来」
+
+bustshot3 +asuG05Ma TIME:200
+voice0	ASUKA_00798
+【明日香】：「是，教练！」
+
+明日香握紧拳头，用她干劲十足的样子给我打气。
+
+明日香、真白还有美咲。
+
+她们都是些让人费心的选手，身为教练，我很想做她们的明灯。
+
+【晶也】：「责任很重啊……」
+
+我一个人叨念着，飞驰过晚霞色的天空。
+
+夜幕从天边渐渐笼罩天空，但我的干劲却越来越汹涌澎湃。
+
+
+//暗転
+@StopBustshotFloating 3
+scene erase TIME:1000
+
+//アイキャッチ表示
+@DisableWindow
+voice0 stop
+se0 fadeout TIME:500
+bgm0 fadeout TIME:2000
+scene AKECGEX03_s02 TIME:1000
+wait 1000
+scene erase TIME:1000
+//時間経過
+
+//背景：繁華街
+
+.bustshot0 asuB03S+asuH18Sa X:0 ORDER:30 TIME:0 Y:180
+.bustshot1 misA03S+misH41Sa X:340 ORDER:20 TIME:0 Y:180
+.bustshot2 madA01S+madH02Sa X:-340 ORDER:10 TIME:0 Y:180
+scene BG14A_s01 TIME:1000
+@EnableWindow
+到了第二天。
+
+按照前一天商量好的，我们都来到了正骨医院见证真白的痊愈。
+
+bustshot0 ^20
+voice0	ASUKA_00799
+【明日香】：「我有点紧张起来了」
+
+bustshot2 +madH08Sa TIME:200
+voice0	MADOKA_00222
+【窗果】：「虽然已经知道结果了，但毕竟是受过伤了」
+
+【晶也】：「是啊，以后一定要小心谨慎」
+
+voice0	MISAKI_00529
+【美咲】：「之前吃的乌冬面可真好吃啊」
+
+我们（除了某一位）都在谈真白和伤情的事。
+
+bustshot2 +madH17Sa TIME:200
+voice0	MADOKA_00223
+【窗果】：「啊，她出来了」
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+execute
+bustshot3 masB03M+masH30Ma X:0 ORDER:10 TIME:400 Y:180 IX:240 IY:180
+真白从正骨医院大门口走了出来。
+
+bustshot3 masA03M+masH30Ma TIME:200
+她一出来就给我们比划了个Ｖ字手势。
+
+bgm0 BGM14
+bustshot3 +masH03Ma TIME:200
+voice0	MASHIRO_00529
+【真白】：「我彻底痊愈了」
+
+【晶也】：「恭喜你」
+
+.bustshot3 X:>@360 TIME:400
+.bustshot2 madA01SS+madH04SSa X:-60 ORDER:20 TIME:400 Y:180 IX:-300 IY:180
+execute
+voice0	MADOKA_00224
+【窗果】：「哇」
+
+bustshot1 misA03SS+misH06SSa X:-290 ORDER:10 TIME:400 Y:180 IX:-550 IY:180
+voice0	MISAKI_00530
+【美咲】：「好！」
+
+bustshot0 asuA03SS+asuH39SSa X:-520 ORDER:40 TIME:400 Y:180 IX:-760 IY:180
+bustshot0 ^10
+voice0	ASUKA_00800
+【明日香】：「恭喜你！」
+
+大家喜气洋洋。
+
+bustshot3 +masH23Ma TIME:200
+voice0	MASHIRO_00530
+【真白】：「大家这么关心我……」
+
+真白感动得泪眼婆娑。
+
+不过我明白发生这种状况的原因。
+
+这感人的情节其实是有内幕的。
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+execute
+.bustshot4 masA03S+masH03Sa X:200 ORDER:40 TIME:200 Y:180
+.bustshot5 misB03S+misH01Sa X:-200 ORDER:30 TIME:200 Y:180
+execute
+voice0	MISAKI_00531
+【美咲】：「恭喜你，恢复自由身啦」
+
+bustshot4 +masH34Sa TIME:200
+bustshot4 _20
+bustshot4 X:<@80 TIME:200
+voice0	MASHIRO_00531
+【真白】：「嗯，终于能和美咲学姐尽情地……」
+
+bustshot5 +misH32Sa TIME:200
+bustshot5 X:<@80 TIME:400
+voice0	MISAKI_00532
+【美咲】：「那是另一回事」
+
+真白马上跟美咲你侬我侬了起来。
+
+我在一旁看着她们。
+
+.bustshot4 erase TIME:200
+.bustshot5 erase TIME:200
+execute
+bustshot0 asuA03M+asuH02Ma X:0 ORDER:40 TIME:400 Y:180
+【晶也】：「明日香」
+
+bustshot0 +asuH36Ma TIME:200
+voice0	ASUKA_00801
+【明日香】：「什么？」
+
+我轻声在明日香耳边说道。
+
+【晶也】：「……为了真白，你也费了不少心吧」
+
+bustshot0 +asuH44Ma TIME:200
+voice0	ASUKA_00802
+【明日香】：「哎，你指什么？」
+
+【晶也】：「你特意为她许过愿吧，听说甜食你都没吃呢」
+
+bustshot0 +asuH17Ma TIME:200
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	ASUKA_00803
+【明日香】：「……！！」
+
+bustshot0 asuB03M+asuH13Ma TIME:200
+voice0	ASUKA_00804
+【明日香】：「你、你听谁说的？」
+
+【晶也】：「我是自己感觉出来的，后来也问了窗果，不过当时已经有把握了」
+
+.bustshot0 asuB03S+asuH13Sa X:200 ORDER:30 TIME:400 Y:180
+.bustshot1 madA01S+madH06Sa X:-200 ORDER:20 TIME:400 Y:180 IX:-440 IY:180
+execute
+voice0	MADOKA_00225
+【窗果】：「抱歉，我泄密了」
+
+bustshot0 asuA03S+asuH33Sa TIME:200
+voice0	ASUKA_00805
+【明日香】：「人、人家叫你别说出去的嘛，窗果……」
+
+看着惊慌失措的明日香，我又跟着补了一刀。
+
+【晶也】：「而且听说你想借不吃甜食的机会减肥啊」
+
+bustshot0 +asuH13Sa TIME:200
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	ASUKA_00806
+【明日香】：「为、为为为为什么这你都知道！？」
+
+bustshot1 +madH05Sa TIME:200
+bustshot1 _20
+voice0	MADOKA_00226
+【窗果】：「抱歉抱歉抱歉」
+
+bustshot0 +asuH13Sa TIME:200
+voice0	ASUKA_00807
+【明日香】：「窗、窗果……」
+
+窗果是个优秀的社团经理，但要跟她交朋友，就需要有强大的包容力了……
+
+【晶也】：「不过这不是坏事」
+
+bustshot0 asuB03S+asuH20Sa TIME:200
+bustshot0 ^20
+voice0	ASUKA_00808
+【明日香】：「真、真的吗？」
+
+【晶也】：「是啊。体重控制本来就很重要，不谈某个乌冬面暴食怪，大多数人还是要控制饮食的」
+
+……虽然现在明日香已经很瘦了，不过在摸索最适合的体重的过程中，还是有必要采集足够数据的。
+
+bustshot0 asuA03S+asuH06Sa TIME:200
+voice0	ASUKA_00809
+【明日香】：「太、太好了……」
+
+bustshot0 +asuH49Sa TIME:200
+voice0	ASUKA_00810
+【明日香】：「不过芭菲怎么办……？」
+
+【晶也】：「嗯，那就稍微再忍耐一下如何？」
+
+bustshot0 +asuH13Sa TIME:200
+bustshot0 quake VECTOR:4 LEVEL:5
+voice0	ASUKA_00811
+【明日香】：「果然……」
+
+明日香露出了闷闷不乐的表情。
+
+不过我没有欺负她的意思，就算现在伤心一下，最后还是会对她好的。
+
+bustshot0 +asuH08Sa TIME:200
+voice0	ASUKA_00812
+【明日香】：「总、总之先祝贺一下真白痊愈吧……」
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+.bustshot2 asuA03S+asuH08Sa X:-200 ORDER:30 TIME:400 Y:180 IX:-440 IY:180
+.bustshot3 masA03S+masH46Sa X:200 ORDER:40 TIME:400 Y:180 IX:440 IY:180
+execute
+明日香摇摇晃晃地靠近真白。
+
+voice0	MASHIRO_00532
+【真白】：「明日香学姐……」
+
+bustshot2 asuB03S+asuH33Sa TIME:200
+voice0	ASUKA_00813
+【明日香】：「呜呜呜，真白恭喜你～」
+
+bustshot3 +masH04Sa TIME:200
+voice0	MASHIRO_00533
+【真白】：「看你哭的，原来你这么担心我啊……」
+
+虽然我觉得泪水既有纯粹的祝贺、也有与喜欢的东西隔绝的心痛，但这一点就按在心底不表了吧。
+
+不过大家确实都很担心真白。
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+//暗転
+
+//時間経過
+
+//背景：空（夕方）
+scene BG00B_s02 TIME:600 MASK:nBLIND01
+wait 1000
+
+//二人は空を飛んでいます
+
+.bustshot3 masF01M+masG02Ma X:700 ORDER:10 TIME:0 Y:340
+scene AKECG12L_s01 TIME:600 MASK:nBLIND01
+@FloatBustshot 3, 36, 5, 0, 50, 0, 0, 0, 0, 200
+@DrawSprite 0,AKECG18LP_p02,null,-640,-360,0,0,0,0,false,false,0,128,20,0,false
+@ScrollSpriteContinuously 0,-640
+bgm0 BGM06
+@EnableWindow
+voice0	MASHIRO_00534
+【真白】：「好久没像今天这样训练了」
+
+【晶也】：「嗯，毕竟之前医生都不让你练嘛」
+
+期中考结束，备考的日子总算告一段落。与此同时，真白的伤也终于痊愈了。
+
+虽然中途也有意外，但考虑到我们的收获，倒也是不错的小插曲。
+
+voice0	MASHIRO_00535
+【真白】：「学长，那个……」
+
+【晶也】：「放心吧，没事的，约好了结束后要玩的嘛」
+
+我把手中的ＰＳＱ给她看。
+
+bustshot3 +masG03Ma TIME:200
+voice0	MASHIRO_00536
+【真白】：「好的」
+
+真白莞尔一笑，表示她明白了。
+
+既然她愿意对我露出笑容，我跟她的关系应该好了很多吧。
+
+//場面転換
+@StopBustshotFloating 3
+scene erase TIME:600 MASK:nBLIND01
+//背景：停留所（夕方）
+
+.bustshot0 masA03M+masH01Ma X:0 ORDER:20 TIME:400 Y:180
+scene BG16B_s01 TIME:600 MASK:nBLIND01
+【晶也】：「好，首先玩什么好呢？」
+
+voice0	MASHIRO_00537
+【真白】：「先从之前没有做的任务开始吧」
+
+【晶也】：「好啊，那我开机了」
+
+我拨开开关，等待游戏加载。
+
+而就在这时。
+
+//後で女の子に変換
+
+.bustshot0 erase TIME:200
+.bustshot1 ariA01M+ariH01Ma X:0 ORDER:10 TIME:200 Y:180 IX:-200 IY:180
+execute
+bgm0 BGM03
+voice0	ARIKA_00001
+【女孩】：「咦，这不是真白吗」
+
+gflg[27] = TRUE	//虎魚有梨華 フラグＯＮ
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot0 masA03S+masH01Sa X:200 ORDER:30 TIME:400 Y:180 IX:400 IY:180
+.bustshot2 ariA01S+ariH08Sa X:-200 ORDER:20 TIME:400 Y:180 IX:-440 IY:180
+execute
+bustshot0 +masH17Sa TIME:200
+bustshot0 quake VECTOR:4 LEVEL:5
+@EnableWindow
+voice0	MASHIRO_00538
+【真白】：「哎？啧」
+
+@DisableWindow
+bustshot2 +ariH09Sa TIME:200
+bustshot2 ^20
+bustshot2 ^20
+@EnableWindow
+voice0	ARIKA_00002
+【女孩】：「什么态度，你就这样打招呼的啊」
+
+【晶也】：「呃……怎么了？」
+
+抬头一看。
+
+.bustshot0 erase TIME:200
+.bustshot2 erase TIME:200
+execute
+bustshot1 ariA01M+ariH01Ma X:0 ORDER:10 TIME:200 Y:180
+voice0	ARIKA_00003
+【女孩】：「学长你好，好久不见了」
+
+哎……是谁？
+
+bustshot1 ariA01S+ariH03Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	ARIKA_00004
+【女孩】：「学长，难道你忘记我了吗？」
+
+【晶也】：「我们认识吗？」
+
+我跟身边的真白问了问。
+
+.bustshot0 masA03S+masH09Sa X:200 ORDER:20 TIME:200 Y:180
+.bustshot1 ariA01S+ariH03Sa X:-200 ORDER:10 TIME:200 Y:180
+execute
+voice0	MASHIRO_00539
+【真白】：「你说什么呢，她是我以前学校的学妹啊」
+
+【晶也】：「！……哦！」
+
+终于想起来了。
+
+//たしか進学前の学校の後輩だ。
+
+真白不知何时起开始粘着美咲，而真白身边偶尔又会有这个女孩的身影。
+
+【晶也】：「我记得是叫……」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+bustshot2 ariA01M+ariH04Ma X:0 ORDER:10 TIME:200 Y:180
+@EnableWindow
+@RegisterKanaTemporarily 虎魚有梨華,おこぜありか
+voice0	ARIKA_00005
+【有梨华】：「虎鱼有梨华，现在是四岛水产一年级」
+
+【晶也】：「嗯嗯」
+
+对对，就是叫这个名字。
+
+才想起虎鱼这个姓氏给我很深的印象来着，虽然直到刚才才想起来……
+
+bustshot2 ariA01M+ariH13Ma TIME:200
+voice0	ARIKA_00006
+【有梨华】：「日向学长总是对不熟的人提不起兴趣」
+
+【晶也】：「…………」
+
+这话是不是有点太过分了啊……
+
+【晶也】：「你说的四岛水产就是那所四岛水产吗」
+
+四岛水产是一所空竞实力很强的学校。
+
+虽然比不上高藤，但在窗果的报告中，也是加注了重点关注记号的。
+
+@DisableWindow
+bustshot2 ariA01M+ariH01Ma TIME:200
+bustshot2 ^10
+bustshot2 ^10
+@EnableWindow
+voice0	ARIKA_00007
+【有梨华】：「是啊是啊，日向学长知道的真多」
+
+【晶也】：「还好啦」
+
+空竞的话题就不开了。
+
+虽然她去了四岛水产，估计也没有玩空竞吧。
+
+bustshot2 erase TIME:200
+.bustshot0 masB03S+masH22Sa X:200 ORDER:20 TIME:200 Y:180
+.bustshot1 ariA01S+ariH02Sa X:-200 ORDER:10 TIME:200 Y:180
+execute
+voice0	MASHIRO_00540
+【真白】：「金枪鱼，有什么事吗？」
+
+@DisableWindow
+bustshot1 ariA01S+ariH24Sa TIME:200
+bustshot1 ^20
+bustshot1 ^20
+@EnableWindow
+voice0	ARIKA_00008
+【有梨华】：「你别叫我金枪鱼啊！都怪你，害得大家都这么叫我！」
+
+【晶也】：「金枪鱼……？」
+
+看着诧异的我，真白说道。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+bustshot2 masA03M+masH01Ma X:0 ORDER:20 TIME:400 Y:180 IX:0 IY:280
+@EnableWindow
+voice0	MASHIRO_00541
+【真白】：「没错，以前大家都这么叫我们。我是真白，她是金枪鱼」
+
+//ＳＥ：ポカッ（軽い殴り音）
+
+se0 SE012_119
+bustshot2 erase TIME:200
+quake LEVEL:10 VECTOR:4
+
+@DisableWindow
+.bustshot0 masB03S+masH36Sa X:200 ORDER:20 TIME:400 Y:180 IX:200 IY:280
+.bustshot1 ariA01S+ariH25Sa X:-200 ORDER:10 TIME:200 Y:180
+execute
+bustshot0 _20
+@EnableWindow
+voice0	MASHIRO_00542
+【真白】：「好疼，你干什么啊！」
+
+bustshot1 _20
+voice0	ARIKA_00009
+【有梨华】：「你天天叫我金枪鱼，大家都是跟你学的！」
+
+bustshot0 +masH34Sa TIME:200
+bustshot0 ^10
+voice0	MASHIRO_00543
+【真白】：「金枪鱼多好啊，挺可爱的啊」
+
+voice0	ARIKA_00010
+【有梨华】：「人家一看到我古铜色的皮肤就想到那个绰号，你知道我有多难为情吗！」
+
+……嗯，抱歉，真白。我要是也被人这么叫，说不定也会怨你。
+
+不过这种氛围中叫出金枪鱼的外号还真有趣。
+
+【晶也】：「噗嗤」
+
+@DisableWindow
+bustshot1 +ariH20Sa TIME:200
+bustshot1 _20
+bustshot1 _20
+@EnableWindow
+voice0	ARIKA_00011
+【有梨华】：「可恶，学长也取笑我，你们两个人都很过分耶！」
+
+bustshot0 masA03S+masH22Sa TIME:200
+voice0	MASHIRO_00544
+【真白】：「你过来是做什么啊，金枪鱼。你家应该在另一边吧？」
+
+真白指着天空的另一端。
+
+bustshot1 +ariH10Sa TIME:200
+voice0	ARIKA_00012
+【有梨华】：「你是死活不肯改称呼了吗……无所谓了。我过来是为了这个啦，这个」
+
+金枪……虎鱼拿出的东西是。
+
+【晶也】：「ＰＳＱ？」
+
+bustshot1 +ariH23Sa TIME:200
+voice0	ARIKA_00013
+【有梨华】：「没错。我本来正在闲逛，结果看见老朋友把这个拿了出来，所以准备来跟你们一起联机」
+
+bustshot0 +masH15Sa TIME:200
+voice0	MASHIRO_00545
+【真白】：「哎，你怎么这么不会挑时间啊」
+
+bustshot1 +ariH08Sa TIME:200
+voice0	ARIKA_00014
+【有梨华】：「你说什么啊，这样有什么不好的」
+
+【晶也】：「好啦好啦」
+
+我感觉就像在给两个小孩调解似的。
+
+【晶也】：「还是人多比较有趣吧，真白」
+
+bustshot0 +masH11Sa TIME:200
+voice0	MASHIRO_00546
+【真白】：「话是这么说……但是金枪鱼就……」
+
+bustshot1 +ariH13Sa TIME:200
+voice0	ARIKA_00015
+【有梨华】：「你这话说到一半是什么意思」
+
+bustshot0 +masH12Sa TIME:200
+voice0	MASHIRO_00547
+【真白】：「这丫头的打法太莫名其妙了」
+
+bustshot1 +ariH24Sa TIME:200
+bustshot1 ^20
+voice0	ARIKA_00016
+【有梨华】：「还轮不到你来说吧！」
+
+【晶也】：「你们俩都冷静点好吗」
+
+劝解过后，三个人最终决定一起游戏。
+
+
+//時間経過
+scene erase TIME:600 MASK:nBLIND01
+bgm0 fadeout TIME:1000
+
+//.bustshot0 masA03S+masH08Sa X:280 ORDER:20 TIME:0 Y:180
+//.bustshot1 ariA01S+ariH01Sa X:-280 ORDER:10 TIME:0 Y:180
+//scene BG16B_s01 TIME:600 MASK:nBLIND01
+
+.bustshot5 AKSD09Bp_s06 X:0 ORDER:30 TIME:0 Y:0
+.bustshot6 AKSD09Bp_s03 X:0 ORDER:20 TIME:0 Y:0
+//bustshot8 AKSD09Bp_s02 X:0 ORDER:10 TIME:0 Y:0
+.bustshot9 AKSD09Bp_s01 X:0 ORDER:5 TIME:0 Y:0
+scene VSD09B_1 TIME:600 MASK:nBLIND01
+
+bgm0 BGM10
+voice0	MASHIRO_00548
+【真白】：「哼……」
+
+【晶也】：「别这么不高兴，下次有机会我们俩再一起玩游戏吧」
+
+voice0	MASHIRO_00549
+【真白】：「真的吗？你可要说话算数喔？」
+
+……只要不会被老师训的话。
+
+voice0	ARIKA_00017
+【有梨华】：「我不会输的！……咦？一转眼你们上哪去了？」
+
+【晶也】：「地图Ｃ区」
+
+//bustshot0 +masH19Sa TIME:200
+voice0	MASHIRO_00550
+【真白】：「学长，你打开自动追踪了吗？」
+
+【晶也】：「这个任务中拉格纳洛克侵蚀种一开始位于地图Ｇ区，但是开场１０秒后就会开始移动。所以从这个出生点到Ｃ区迎击比较快」
+
+voice0	MASHIRO_00551
+【真白】：「你做了不少预习嘛」
+
+【晶也】：「因为也只能做这点预习了」
+
+bustshot6 AKSD09Bp_s04 X:0 ORDER:20 TIME:400 Y:0
+@AnimateSprite 0,AKSD09Ba,2,1000,1,null,-360,-360,0,0,0,0,false,false,0,0,21,0,false
+bustshot6 erase TIME:0
+voice0	ARIKA_00018
+【有梨华】：「等、等下」
+
+【晶也】：「降下来了」
+
+voice0	MASHIRO_00552
+【真白】：「可别大意了啊」
+
+【晶也】：「！？」
+
+@RegisterKanaTemporarily 嵌,はま
+刚降落的拉格纳洛克正巧掉在了陷阱里。
+
+真白不仅知道怪物会去哪里，连怪物落下的位置都一清二楚。
+
+不能再愣着了。
+
+我将角色移动到拉格纳洛克弱点的胸口位置，开始攻击。
+
+真白也提着属性武器冲上前发动攻击。
+
+看准了在陷阱中挣扎的拉格纳洛克刚要逃脱的那一刻。
+
+【晶也】：「你想得美！」
+
+@DisableWindow
+se0 SE013_128B
+flash REP:3 INT:10 RGB:#FFFFFF MODE:1
+@EnableWindow
+我脱手而出的闪光弹，将刚飞起来的拉格纳诺克又闪晕在地上。
+
+voice0	MASHIRO_00553
+【真白】：「破坏肩部了！」
+
+【晶也】：「我也破坏爪子了」
+
+破坏完部位之后，集中攻击就行了。
+
+//ＳＥ：クリックの音をループ加工で
+bustshot5  quake VECTOR:2 LEVEL:1 TIME:-1
+streamse0 SE006_016BL
+bustshot8 AKSD09Bp_s02 X:0 ORDER:10 TIME:400 Y:0
+voice0	MASHIRO_00554
+【真白】：「我来致它于死地！」
+
+streamse1 SE006_016BL
+【晶也】：「不，应该是我！」
+
+我不停地按着按键。
+
+streamse0 stop
+streamse1 stop
+bustshot5  quakestop TIME:500
+我们终于击败了敌人，胜利的号角应声而响。
+
+真白举起右手想来个胜利的击掌，但马上又慌慌张张地缩了回去。
+
+击个掌也没关系的啊，她好像还有点害羞。
+
+.bustshot1 ariA01M+ariH19Ma X:0 ORDER:10 TIME:0 Y:180
+.bustshot9 BG16B_s01 X:0 ORDER:9 TIME:0 Y:0
+.bustshot8 VSD09B_2 X:0 ORDER:8 TIME:0 Y:0
+scene VSD09B_3 TIME:400
+voice0	ARIKA_00019
+【有梨华】：「难道你们是游戏部的吗？」
+
+.bustshot0 masA03S+masH34Sa X:200 ORDER:20 TIME:0 Y:180
+.bustshot1 ariA01S+ariH19Sa X:-200 ORDER:10 TIME:0 Y:180
+scene BG16B_s01 TIME:400
+voice0	MASHIRO_00555
+【真白】：「抱歉啊，金枪鱼，没让你帮上一点忙」
+
+@DisableWindow
+bustshot1 +ariH20Sa TIME:200
+bustshot1 ^10
+bustshot1 ^10
+@EnableWindow
+voice0	ARIKA_00020
+【有梨华】：「可恶啊」
+
+虎鱼很不甘心地喊道。
+
+不过我们倒还配合得有模有样。
+
+bustshot0 +masH01Sa TIME:200
+voice0	MASHIRO_00556
+【真白】：「该回家了吧」
+
+【晶也】：「也是」
+
+bustshot1 +ariH08Sa TIME:200
+voice0	ARIKA_00021
+【有梨华】：「哎，再打一个任务吧，天色还早呢」
+
+bustshot0 +masH28Sa TIME:200
+voice0	MASHIRO_00557
+【真白】：「骗谁呢，马上就要天黑了」
+
+真白说的没错，太阳已经快要落山了。
+
+voice0	ARIKA_00022
+【有梨华】：「没事的，起落站现在灯都还没亮呢……」
+
+@DisableWindow
+bgm0 fadeout TIME:1000
+bustshot2 BG16B_s03 X:0 ORDER:5 TIME:0
+.bustshot0 X:>@300 Y:@-130 Z:-800 TIME:600
+.bustshot1 X:<@300 Y:@-130 Z:-800 TIME:600
+.bustshot2 X:<@0 Y:@-130 Z:-800 TIME:600
+execute
+@EnableWindow
+所有人都看向了起落站。
+
+然后几乎同时看见了眼前的一幕——
+
+@DisableWindow
+.bustshot0 X:<@300 Y:@130 Z:0 TIME:600
+.bustshot1 X:>@300 Y:@130 Z:0 TIME:600
+.bustshot2 X:<@0 Y:@130 Z:0 TIME:600
+execute
+bustshot0 +masH20Sa TIME:200
+@EnableWindow
+voice0	MASHIRO_00558
+【真白】：「那、那个人把行李落下了」
+
+bustshot1 +ariH06Sa TIME:200
+voice0	ARIKA_00023
+【有梨华】：「是啊」
+
+就在刚才起飞的一个人，把一个纸袋落在了起落站。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+execute
+bustshot3 masB03S+masH28Sa X:0 ORDER:20 TIME:200 Y:180
+@EnableWindow
+voice0	MASHIRO_00559
+【真白】：「我们走」
+
+bustshot3 erase TIME:200 X:-100
+真白跑了出去。
+
+@DisableWindow
+se0 SE002_035
+wait 200
+se1 SE007_101B
+bustshot2 X:<@0 Y:@-130 Z:-800 TIME:600
+bustshot2 BG16B_s01 TIME:200
+@EnableWindow
+她按下起落站的按钮，打开了门。
+
+@DisableWindow
+scene BG16B_s01 TIME:600 MASK:masktest01_s14
+.bustshot0 masB03S+masH21Sa X:1000 ORDER:20 TIME:0 Y:180
+.bustshot1 ariA01S+ariH08Sa X:1000 ORDER:10 TIME:0 Y:180
+execute
+bustshot0 X:<@1000 TIME:300
+@EnableWindow
+voice0	MASHIRO_00560
+【真白】：「走了喵……哎？」
+
+就在那一瞬间。
+
+bgm0 BGM13
+
+voice0	ARIKA_00024
+【有梨华】：「我起飞了！」
+
+@DisableWindow
+bustshot1 X:<@1220 TIME:300
+bustshot1 X:<@0 Y:@20 TIME:200
+se0 SE013_107//とびse
+bustshot1 erase TIME:200 X:@-40 Y:@-60
+@EnableWindow
+从一边跑过来的虎鱼抢在了真白前面飞上了天空。
+
+不知何时她已经把纸袋抓在了手上。
+
+bustshot0 masA03M+masH20Ma TIME:200
+voice0	MASHIRO_00561
+【真白】：「哎，那个……哎？」
+
+bustshot0 erase TIME:200
+真白还没缓过神来，虎鱼就提高了速度。
+
+把忘拿纸袋的事告诉了已经飞了相当远的失主。
+
+【晶也】：「她……」
+
+scene BG00B_s02 TIME:400
+那飞行的姿态，还有干脆利落的路线选择。
+
+再加上那精准的起飞时机，以及让人眼前一亮的飞行速度。
+
+这已经不用猜了。
+
+@DisableWindow
+.bustshot0 masB03M+masH46Ma X:0 ORDER:20 TIME:400 Y:180
+scene BG16B_s01 TIME:400
+@EnableWindow
+voice0	MASHIRO_00562
+【真白】：「空中综合性竞技……」
+
+看来真白跟我想到一块儿去了。
+
+scene erase TIME:600 MASK:nBLIND01
+
+@DisableWindow
+.bustshot0 masB03S+masH19Sa X:200 ORDER:30 TIME:0 Y:180
+scene BG16B_s01 TIME:600 MASK:nBLIND01
+se0 SE013_108//着地se
+bustshot1 ariA01S+ariH07Sa X:-200 ORDER:20 TIME:400 Y:180 IX:-200 IY:0
+@EnableWindow
+voice0	ARIKA_00025
+【有梨华】：「哎呀，好险好险」
+
+虎鱼拍打着手飞了回来，丝毫看不出任何焦急的样子。
+
+去的时候速度惊人，回程的速度也不可小觑。
+
+bustshot0 +masH09Sa TIME:200
+voice0	MASHIRO_00563
+【真白】：「金枪鱼，你是不是……」
+
+bustshot1 +ariH08Sa TIME:200
+voice0	ARIKA_00026
+【有梨华】：「你看到了吗，真白，我加入四岛水产的空竞部了」
+
+――正如我们所料。
+
+bustshot1 +ariH07Sa TIME:200
+voice0	ARIKA_00027
+【有梨华】：「咱们那儿可厉害了」
+
+bustshot0 +masH28Sa TIME:200
+voice0	MASHIRO_00564
+【真白】：「…………」
+
+真白也不知道该说什么好了。
+
+刚刚还沉浸在胜利中的她，从头到脚被浇了盆凉水。
+
+毕竟一眼就能看出实力有差距了，现在的真白完全无法与虎鱼相比。
+
+bustshot1 +ariH08Sa TIME:200
+voice0	ARIKA_00028
+【有梨华】：「真白加入了什么社团呢？」
+
+bustshot0 +masH27Sa TIME:200
+voice0	MASHIRO_00565
+【真白】：「我……」
+
+bustshot1 +ariH02Sa TIME:200
+真白不好意思说。
+
+于是我……
+
+bgm0 fadeout TIME:1000
+
+【晶也】：「是吗，那真巧了」
+
+bustshot0 +masH25Sa TIME:200
+voice0	MASHIRO_00566
+【真白】：「哎……？」
+
+voice0	ARIKA_00029
+【有梨华】：「嗯？」
+
+bgm0 BGM07
+
+【晶也】：「我们也是空竞部的」
+
+bustshot0 masA03S+masH20Sa TIME:200
+bustshot0 quake VECTOR:4 LEVEL:1
+voice0	MASHIRO_00567
+【真白】：「喂……！」
+
+bustshot1 +ariH01Sa TIME:200
+voice0	ARIKA_00030
+【有梨华】：「原来是这样啊！」
+
+【晶也】：「嗯，而且她还是重要潜力股」
+
+bustshot0 masB03M+masH29Ma TIME:200
+bustshot0 quake VECTOR:4 LEVEL:2
+voice0	MASHIRO_00568
+【真白】：「别说了，为什么要撒这种谎……」
+
+【晶也】：「我没有撒谎，我是认真的」
+
+bustshot0 +masH17Ma TIME:200
+voice0	MASHIRO_00569
+【真白】：「……」
+
+bustshot1 +ariH06Sa TIME:200
+voice0	ARIKA_00031
+【有梨华】：「怎么，难道不是的吗？」
+
+bustshot0 masB03S+masH22Sa TIME:200
+voice0	MASHIRO_00570
+【真白】：「……他没说错，我们是空竞部的」
+
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 masB03M+masH22Ma TIME:200 X:0 ORDER:50 Y:180
+execute
+voice0	MASHIRO_00571
+【真白】：「你就洗干净脖子等着吧」
+
+【晶也】：「只有被秒杀的小喽啰才会说这种话吧……」
+
+@DisableWindow
+.bustshot2 erase TIME:200
+.bustshot0 masA03S+masH22Sa X:200 ORDER:20 TIME:400 Y:180
+.bustshot1 ariA01S+ariH23Sa X:-200 ORDER:10 TIME:400 Y:180
+execute
+bustshot1 ^20
+@EnableWindow
+voice0	ARIKA_00032
+【有梨华】：「是吗，是嘛！那就有意思啦」
+
+bustshot1 +ariH08Sa TIME:200
+voice0	ARIKA_00033
+【有梨华】：「我们四岛水产也不会输的！因为我们可有着……」
+
+bustshot1 +ariH03Sa TIME:200
+voice0	MAYU_00001
+【？？？】：「行了，别说了」
+
+gflg[26] = TRUE	//我如古繭   フラグＯＮ
+bgm0 fadeout TIME:600
+
+.bustshot0 erase TIME:200 X:400
+.bustshot1 erase TIME:200 X:0
+execute
+是谁？
+
+转身看过去，原来是一个很有大姐姐气质的女孩。
+
+她恭恭敬敬地，从天上飞了过来。
+
+@DisableWindow
+se0 SE013_108//着地se
+bustshot3 mayA01S+mayH02Sa X:0 ORDER:10 TIME:400 Y:220 IX:0 IY:60
+bustshot3 X:<@0 Y:@-40 TIME:200
+@EnableWindow
+bgm0 BGM23
+voice0	MAYU_00002
+【？？？】：「有梨华，这两位是你的朋友吗？」
+
+bustshot3 +mayH01Sa TIME:200
+她穿着四岛水产的校服。
+
+所以是虎鱼的学姐吗？
+
+@DisableWindow
+bustshot3 mayA01M+mayH03Ma X:0 ORDER:10 TIME:400 Y:180 IX:0 IY:220
+bustshot3 _10 TIME:500
+@EnableWindow
+@RegisterKanaTemporarily 我如古繭,がねこまゆ
+voice0	MAYU_00003
+【茧】：「你们好，我是四岛水产二年级，我叫我如古茧」
+
+【晶也】：「我是久奈滨二年级的日向晶也」
+
+@DisableWindow
+bustshot3 erase TIME:200
+.bustshot0 masA03S+masH19Sa X:200 ORDER:30 TIME:400 Y:180 IX:400 IY:180
+.bustshot1 ariA01S+ariH02Sa X:-500 ORDER:20 TIME:400 Y:180 IX:-700 IY:180
+.bustshot2 mayA01S+mayH01Sa X:-200 ORDER:10 TIME:400 Y:180 IX:-400 IY:180
+execute
+@EnableWindow
+voice0	MASHIRO_00572
+【真白】：「有坂真白……一年级」
+
+@DisableWindow
+bustshot1 ^10
+bustshot1 ^10
+@EnableWindow
+voice0	ARIKA_00034
+【有梨华】：「他们也是空竞部的呢！」
+
+bustshot2 mayA01S+mayH03Sa TIME:200
+voice0	MAYU_00004
+【茧】：「哎呀……这样啊」
+
+只见我如古同学微微一笑。
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+execute
+bustshot3 mayA01M+mayH01Ma X:0 ORDER:40 TIME:200 Y:180 IX:0 IY:180
+@EnableWindow
+voice0	MAYU_00005
+【茧】：「你们会参加夏季大赛的吧？」
+
+【晶也】：「是的」
+
+bustshot3 mayA01S+mayH08Sa TIME:200
+bustshot3 _20
+voice0	MAYU_00006
+【茧】：「那就到时候赛场上见吧，请两位多保重」
+
+@DisableWindow
+.bustshot3 erase TIME:200
+.bustshot0 masA03S+masH19Sa X:200 ORDER:30 TIME:400 Y:180
+.bustshot1 ariA01S+ariH01Sa X:-500 ORDER:20 TIME:400 Y:180
+.bustshot2 mayA01S+mayH01Sa X:-200 ORDER:10 TIME:400 Y:180
+execute
+@EnableWindow
+voice0	MAYU_00007
+【茧】：「我们该回去了，有梨华」
+
+bustshot1 ariA01S+ariH27Sa TIME:200
+bustshot1 ^20
+voice0	ARIKA_00035
+【有梨华】：「是、是，姐姐大人」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+execute
+bustshot3 masA03M+masH31Ma X:0 ORDER:30 TIME:200 Y:180
+bustshot3 quake VECTOR:4 LEVEL:2
+@EnableWindow
+voice0	MASHIRO_00573
+【真白】：「姐、姐姐大人……？」
+
+【晶也】：「大人……？」
+
+她们之间有种很奇妙的氛围，但这种氛围并不是槽点。
+
+毕竟两个人的举止似乎并没有在开玩笑。
+
+@DisableWindow
+.bustshot3 erase TIME:200
+.bustshot0 masA03S+masH31Sa X:200 ORDER:30 TIME:200 Y:180
+.bustshot1 ariA01S+ariH23Sa X:-500 ORDER:20 TIME:400 Y:180
+.bustshot2 mayA01S+mayH01Sa X:-200 ORDER:10 TIME:400 Y:180
+execute
+bustshot1 ^20
+@EnableWindow
+voice0	ARIKA_00036
+【有梨华】：「告辞了。期待我们的下一次见面！」
+
+@DisableWindow
+bustshot2 _20
+se0 SE013_107//とびse
+bustshot2 erase TIME:200 Y:100
+bustshot1 _20
+se1 SE013_107//とびse
+bustshot1 erase TIME:200 Y:100
+bustshot0 masB03S+masH28Sa TIME:200
+bustshot0 X:<@360 TIME:400
+bustshot0 ^20
+bustshot0 ^20
+@EnableWindow
+bustshot0 change +masH34Sa TIME:100
+voice0	MASHIRO_00574
+【真白】：「不，我想问的不是这种事……喂，给我等下啊！」
+
+bustshot0 erase TIME:200
+虎鱼和她的姐姐大人我如古头也不回地离开了这里。
+
+se0 fadeout TIME:500
+se1 fadeout TIME:500
+只留下了我们两个愣在原地。
+
+【晶也】：「她们走了」
+
+bgm0 fadeout TIME:1000
+bustshot1 masB03S+masH28Sa X:0 ORDER:30 TIME:200 Y:180
+voice0	MASHIRO_00575
+【真白】：「…………」
+
+我又转过身来。
+
+@DisableWindow
+bustshot1 erase TIME:200
+bustshot0 masB03M+masH12Ma X:0 ORDER:30 TIME:400 Y:180 IX:0 IY:280
+@EnableWindow
+bgm0 BGM12
+voice0	MASHIRO_00576
+【真白】：「该怎么办」
+
+【晶也】：「什么怎么办」
+
+voice0	MASHIRO_00577
+【真白】：「那种话说都说了」
+
+【晶也】：「我真的没有撒谎」
+
+bustshot0 +masH11Ma TIME:200
+voice0	MASHIRO_00578
+【真白】：「我对自己根本没什么信心啊？……虽然该努力的还是会努力」
+
+//--------------------------------ここから
+【晶也】：「有我在呢」
+
+【晶也】：「我一定会让你赢过她的」
+
+//--------------------------------ここからまで追加1027
+
+【晶也】：「反正我相信你有潜力。如果你不信，那你就权当是被我骗了，好好跟我练吧」
+
+真是狂妄又肉麻的台词，不过我是教练，也该有这种程度的自信。
+
+毕竟我还有一个重要的建议，没有跟真白说呢。
+
+bustshot0 +masH22Ma TIME:200
+voice0	MASHIRO_00579
+【真白】：「什么骗不骗的，还不是要看我的想法吗。你要圆场就想点更聪明的方法吧」
+
+【晶也】：「对不起了」
+
+bustshot0 +masH12Ma TIME:200
+voice0	MASHIRO_00580
+【真白】：「……我可以问一个问题吗？」
+
+【晶也】：「嗯？」
+
+bustshot0 masA03M+masH15Ma TIME:200
+voice0	MASHIRO_00581
+【真白】：「为什么要为我努力这么多？明明我都没有拜托你」
+
+【晶也】：「这……」
+
+【晶也】：「当然是出于我自己的意愿」
+
+bustshot0 +masH46Ma TIME:200
+voice0	MASHIRO_00582
+【真白】：「哪怕我们关系并不好？」
+
+【晶也】：「因为你是一名飞空士」
+
+bustshot0 masA03S+masH09Sa TIME:200
+voice0	MASHIRO_00583
+【真白】：「…………」
+
+【晶也】：「干嘛那么忿忿地盯着我啊」
+
+bustshot0 +masH28Sa TIME:200
+voice0	MASHIRO_00584
+【真白】：「我觉得学长应该多回想下，看看自己都做了些什么」
+
+我回想了一下。
+
+【晶也】：「……什么意思？」
+
+bustshot0 masB03S+masH02Sa TIME:200
+voice0	MASHIRO_00585
+【真白】：「算了。既然如此，那你一定要把我骗到最后啊」
+
+说着，真白开心地笑了。
+
+bustshot0 masB03M+masH03Ma TIME:200
+voice0	MASHIRO_00586
+【真白】：「我走了，学长」
+
+可能只是我的错觉吧。
+
+总觉得刚刚她的表情，比平时的她要可爱多了。
+
+scene erase TIME:800
+
+//※このシーンを昼間にして、
+//真白の空を飛んでいるＣＧ表示シーンに使うかも
+//しれません：木緒
+
+
+//背景：通学路（夕方）
+
+scene BG15B_s01 TIME:1000
+送走真白，回到了自己家门口。
+
+就碰上了一个意想不到的人物。
+
+bgm0 fadeout TIME:1000
+bustshot0 misB03M+misH01Ma X:0 ORDER:10 TIME:200 Y:180 IX:-200 IY:180
+bustshot0 change +misH26Ma TIME:100//45->26
+bgm0 BGM02
+voice0	MISAKI_00533
+【美咲】：「哟，晶也，好啊……」
+
+【晶也】：「我已经请你吃过乌冬面了吧？」
+
+bustshot0 +misH23Ma TIME:200
+voice0	MISAKI_00534
+【美咲】：「你怎么这样，说得好像我满脑子只有乌冬面似的」
+
+【晶也】：「难道不是吗」
+
+bustshot0 +misH21Ma TIME:200
+voice0	MISAKI_00535
+【美咲】：「也是啊」
+
+你别这样就认了啊……
+
+bustshot0 misB03S+misH39Sa TIME:200
+voice0	MISAKI_00536
+【美咲】：「其实我有件事想麻烦你……」
+
+【晶也】：「不能在这里说的事情吗？」
+
+voice0	MISAKI_00537
+【美咲】：「嗯，来我家说吧」
+
+【晶也】：「你当真吗，已经这么晚了」
+
+bustshot0 misB03S+misH16Sa TIME:200
+voice0	MISAKI_00538
+【美咲】：「有什么不好的，你快点过来啦」
+
+【晶也】：「我知道了啦，你别拽我好不好！」
+
+
+//場面転換
+scene erase TIME:600
+
+//背景：みさきの部屋
+
+scene BG25A_s01 TIME:1000
+【晶也】：「打扰了」
+
+我还是第一次进美咲的房间。真没想到，美咲平时大大咧咧的，房间倒还算整洁。
+
+bustshot0 misB03S+misH01Sa X:0 ORDER:10 TIME:200 Y:180
+voice0	MISAKI_00539
+【美咲】：「你随便坐吧」
+
+【晶也】：「……我说你啊，一点点犹豫都没有的吗」
+
+bustshot0 misB03M+misH48Ma TIME:200
+voice0	MISAKI_00540
+【美咲】：「你指什么？」
+
+【晶也】：「这你还要问我的吗」
+
+我对市之濑女孩子家的反应印象太深，总觉得女孩都会像她那样。
+
+voice0	MISAKI_00541
+【美咲】：「早收拾干净了，有什么好难为情的呢？」
+
+【晶也】：「也是啊」
+
+这么直爽的性格真是清新。
+
+【晶也】：「说吧，你找我有什么事」
+
+bustshot0 +misH20Ma TIME:200
+voice0	MISAKI_00542
+【美咲】：「对啊，还没有告诉你呢」
+
+一般都是先把事情说了，再带人进家门的吧。
+
+虽然顺序有问题，也不符合常识，不过这才是美咲的作风。
+
+bustshot0 misA03S+misH01Sa TIME:200
+voice0	MISAKI_00543
+【美咲】：「考试前说好了吧，要带去训练的那个」
+
+【晶也】：「带去训练的那个……你指的什么」
+
+voice0	MISAKI_00544
+【美咲】：「平衡球」
+
+【晶也】：「哦，我想起来了」
+
+确实，她之前说过家里有闲置的。
+
+明摆着是想处理不用的杂货，连老师都无话可说。
+
+bustshot0 +misH03Sa TIME:200
+voice0	MISAKI_00545
+【美咲】：「我叫你来，是想让你替我把球搬走」
+
+【晶也】：「区区平衡球而已，你不能自己搬吗……」
+
+bustshot0 +misH33Sa TIME:200
+voice0	MISAKI_00546
+【美咲】：「你就帮一下啦，选手为了训练之外的事伤筋动骨了怎么办啊？」
+
+【晶也】：「唔……那倒也是」
+
+真白受伤的事好不容易才挺过去，要是再出什么意外，整个社团都会很难开展活动。
+
+我觉得美咲并没有话中带话、影射什么，不过意外发生在前，此刻我毫无回嘴的余地。
+
+@DisableWindow
+bustshot0 +misH03Sa TIME:200
+bustshot0 X:>@240 TIME:400
+@EnableWindow
+voice0	MISAKI_00547
+【美咲】：「那我把球搬来」
+
+【晶也】：「不在这里吗？」
+
+bustshot0 +misH39Sa TIME:200
+voice0	MISAKI_00548
+【美咲】：「本来是老爸买回来的，但他没玩两天就腻了，也没人继续玩，所以一直丢在和室里无人问津」
+
+【晶也】：「我能理解」
+
+我家也有一辆使用过两三次就闲置的健身车。
+
+因为每当提起，买健身车的父亲就少不了被母亲一顿责怪，所以在我家，大家都对这辆车有点避之不及。
+
+@DisableWindow
+bustshot0 X:<@240 TIME:400
+bustshot0 +misH21Sa TIME:200
+@EnableWindow
+voice0	MISAKI_00549
+【美咲】：「啊，对了对了」
+
+【晶也】：「嗯？」
+
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 misB03M+misH05Mb X:0 TIME:400 Y:180 IX:0 IY:280
+execute
+@EnableWindow
+voice0	MISAKI_00550
+【美咲】：「你可别在我衣柜里翻来翻去的啊」
+
+bustshot1 +misH08Ma TIME:200
+【晶也】：「谁会翻啊！」
+
+为什么断定我会翻啊。
+
+@DisableWindow
+bustshot1 +misH47Ma TIME:200
+bustshot1 erase TIME:400 X:240
+@EnableWindow
+voice0	MISAKI_00551
+【美咲】：「嘿嘿」
+
+美咲留下了莫名其妙的笑声，离开了房间。
+
+……哼，不怕我真动手吗？虽说我不会动手吧。
+
+我随意地望了望整个房间。
+
+刚进来时我就注意到了。美咲的房间，有点不知道该怎么形容，整体风格可以说是相当混乱。
+
+不仅有仿真枪，还有各种粉色的小饰品。摆着战舰模型的同时，还摆着各种布偶。
+
+布偶……我实在无法把它们和美咲联系在一起。
+
+书架上排列着看似深奥的厚重书籍，而漫画居然很少。
+
+转眼一看，房门被打开了一道缝，缝隙间有只再熟悉不过的眼睛在窥视。
+
+【晶也】：「……我说你啊」
+
+@DisableWindow
+bustshot0 misA03S+misH41Sa X:0 ORDER:10 TIME:400 Y:180 IX:200 IY:180
+@EnableWindow
+voice0	MISAKI_00552
+【美咲】：「哟，我带过来了」
+
+【晶也】：「别装傻了，你偷偷观察我干嘛」
+
+bustshot0 ^10
+voice0	MISAKI_00553
+【美咲】：「算啦算啦，人家都把平衡球搬来了，别计较了吧」
+
+【晶也】：「但你不就是去拿球的吗……哇，这比预想中还要大啊」
+
+这大小，成年人站在上面都完全不成问题。
+
+bustshot0 +misH39Sa TIME:200
+voice0	MISAKI_00554
+【美咲】：「平衡球当然得有这么大了」
+
+【晶也】：「话是这么说，但还要把它搬到活动室去呢」
+
+bustshot0 +misH23Sa TIME:200
+voice0	MISAKI_00555
+【美咲】：「不过这东西真的会有效果吗」
+
+【晶也】：「这倒是最核心的问题」
+
+bustshot0 +misH08Sa TIME:200
+voice0	MISAKI_00556
+【美咲】：「稍微坐坐看吧」
+
+【晶也】：「也行啊」
+
+bustshot0 +misH03Sa TIME:200
+voice0	MISAKI_00557
+【美咲】：「我也要坐上去」
+
+【晶也】：「啥？两个人哪坐得下……等等，怎么还有一个！」
+
+平衡球有一对。
+
+美咲的爸爸……您这也太浪费了吧。
+
+bgm0 fadeout TIME:1000
+
+//ＣＧ：みさきとバランスボール
+
+scene VCG16_11 TIME:1000
+【晶也】：「预备」
+
+bgm0 BGM30
+voice0	MISAKI_00558
+【美咲】：「上！」
+
+这个出乎意料的难。
+
+要控制重心、想方设法让左摇右晃的身体稳定下来。
+
+scene VCG16_12 TIME:200
+voice0	MISAKI_00559
+【美咲】：「喔，你还有两下子嘛」
+
+【晶也】：「随随便便就跌下来，那不丢死人了」
+
+美咲倒是从容不迫。
+
+就这样，我们坚持了几十秒。
+
+voice0	MISAKI_00560
+【美咲】：「晶也还不服输啊」
+
+虽然嘴上有挑衅的意思，美咲脸上却写满了开心。
+
+【晶也】：「坚持了这么久还输，那不得给你笑话」
+
+voice0	MISAKI_00561
+【美咲】：「嘿嘿，这样才有较量的价值」
+
+我们又互瞪了一会儿。
+
+scene VCG16_11 TIME:200
+voice0	MISAKI_00562
+【美咲】：「你也该跌下来了吧」
+
+【晶也】：「这话我原封不动地回敬给你」
+
+scene VCG16_22 TIME:200
+se0 SE002_007
+voice0	MISAKI_00563
+【美咲】：「我顶我顶」
+
+【晶也】：「喂……噢噢！？」
+
+美咲灵巧地用脚尖戳了戳我的球。
+
+voice0	MISAKI_00564
+【美咲】：「要不要再推一下呢？」
+
+【晶也】：「喔，哇，不好」
+
+身体剧烈摇晃起来后，再想恢复平衡就难了。
+
+scene VCG16_21 TIME:200
+voice0	MISAKI_00565
+【美咲】：「最后一击」
+
+美咲说着，伸长了脚往我这边顶了过来。
+
+scene VCG16_23 TIME:200
+voice0	MISAKI_00566
+【美咲】：「！呀啊啊啊！？」
+
+却一不小心完全失去了平衡，她的脸向我这边倒了过来。
+
+【晶也】：「哇啊啊啊啊啊啊！？」
+
+
+//ＢＧ：みさきの部屋
+
+
+scene BG25A_s01 TIME:200
+se0 SE002_004
+se1 SE002_004
+quake VECTOR:3 LEVEL:15
+【晶也】：「好疼……」
+
+倒在地上的我好不容易撑起了上半身。
+
+我一屁股摔在地上，所以屁股很疼，但额头也一阵阵的疼。
+
+额头好像是撞上了栽倒过来的美咲吧。
+
+那美咲呢……？
+
+@DisableWindow
+bustshot0 misB03M+misH20Ma X:0 ORDER:10 TIME:400 Y:260 IX:0 IY:260
+@EnableWindow
+voice0	MISAKI_00567
+【美咲】：「…………」
+
+一样摔倒了的美咲还在发愣，也不知道她发生了什么事。
+
+【晶也】：「喂，美咲……？」
+
+@DisableWindow
+bustshot0 misB03S+misH20Sa TIME:200
+bustshot0 X:<@0 Y:@-80 TIME:200
+bustshot0 +misH04Sa TIME:200
+@EnableWindow
+voice0	MISAKI_00568
+【美咲】：「啊哈哈哈哈哈哈哈哈哈」
+
+然后就突然大笑起来。
+
+@DisableWindow
+bustshot0 ^30
+bustshot0 ^30
+bustshot0 ^30
+@EnableWindow
+voice0	MISAKI_00569
+【美咲】：「好有趣啊！」
+
+【晶也】：「你没事吧？没摔着脑袋吧？」
+
+bustshot0 +misH22Sa TIME:200
+voice0	MISAKI_00570
+【美咲】：「我才觉得额头一阵阵的疼……」
+
+……你真的没事吧。
+
+bustshot0 +misH47Sa TIME:200
+voice0	MISAKI_00571
+【美咲】：「再来一局，晶也，分个高下吧！」
+
+【晶也】：「啥？为什么啊」
+
+voice0	MISAKI_00572
+【美咲】：「因为比了那么久，我不能接受平局的结果啊」
+
+【晶也】：「你等下，刚刚肯定算我赢吧，毕竟是你先往我这边栽过来的」
+
+bustshot0 +misH46Sa TIME:200
+voice0	MISAKI_00573
+【美咲】：「你也太不知趣了吧，人家难得给你面子，跟你打了个平局」
+
+【晶也】：「你这什么意思啊？」
+
+bustshot0 +misH25Sa TIME:200
+voice0	MISAKI_00574
+【美咲】：「先碰到地面的人输啊，裁判与五名评委都支持我呢」
+
+voice0	MISAKI_00575
+【美咲】：「既然是我往你身上栽，肯定是我在上面你在下面。这可是你自己作证的」
+
+【晶也】：「不不不不！我不接受！」
+
+bustshot0 misB03M+misH47Ma TIME:200
+voice0	MISAKI_00576
+【美咲】：「哼」
+
+美咲嗤嗤一笑。
+
+bustshot0 +misH46Ma TIME:200
+voice0	MISAKI_00577
+【美咲】：「那就再比一轮吗？」
+
+【晶也】：「不知道你搞得跟相扑一样是什么意思，不过正合我意」
+
+
+//ＣＧ：みさきとバランスボール
+
+
+……于是第二轮战争打响。
+
+scene VCG16_11 TIME:800
+voice0	MISAKI_00578
+【美咲】：「可以用脚攻击，也可以用嘴攻击」
+
+【晶也】：「脚还能理解，嘴攻击是怎么个攻击法啊」
+
+voice0	MISAKI_00579
+【美咲】：「最近和明日香处得如何啊～？」
+
+【晶也】：「哎？」
+
+scene VCG16_12 TIME:200
+voice0	MISAKI_00580
+【美咲】：「瞧你，马上就动摇了！」
+
+美咲的脚立刻戳起了我的平衡球。
+
+【晶也】：「哇哇！」
+
+千钧一发之际，我还是调整回了姿势。
+
+【晶也】：「你这样很赖皮吧！」
+
+voice0	MISAKI_00581
+【美咲】：「不甘心的话，你也用嘴回敬我啊」
+
+……唔。
+
+但是我没有可以用来反击的素材。
+
+【晶也】：「算了，我只要保持自己的平衡就好，不怕你的精神打击」
+
+voice0	MISAKI_00582
+【美咲】：「是吗，那我要发动下一轮攻势咯」
+
+【晶也】：「有胆就来啊」
+
+scene VCG16_11 TIME:200
+voice0	MISAKI_00583
+【美咲】：「你跟真白怎么样了？」
+
+【晶也】：「…………」
+
+这真的是……攻势吗？
+
+【晶也】：「嗯，感觉她终于有动力了」
+
+scene VCG16_12 TIME:200
+voice0	MISAKI_00584
+【美咲】：「是吗，那挺好的」
+
+【晶也】：「今天还碰上了以前学校的学妹。你还记得那个叫虎鱼的女生吗？」
+
+voice0	MISAKI_00585
+【美咲】：「嗯？啊，啊……那个女孩吗，嗯，我记得啊」
+
+【晶也】：「你的反应好像有点消极啊？」
+
+scene VCG16_11 TIME:200
+voice0	MISAKI_00586
+【美咲】：「我跟她处不来啊」
+
+她还是一如既往的直率。
+
+voice0	MISAKI_00587
+【美咲】：「你也知道，她和真白关系可好了，真白现在又和我……你懂这种感觉吧？」
+
+【晶也】：「你这省略的内容也太多了，不过我能理解啦」
+
+所以你们就是互相提防着的关系吧。
+
+voice0	MISAKI_00588
+【美咲】：「不过遇上了她跟激发了真白的空竞热情有什么关系呢？」
+
+【晶也】：「你知道四岛水产这个学校吗？」
+
+voice0	MISAKI_00589
+【美咲】：「嗯，虎鱼就上了那所学校来着吧」
+
+【晶也】：「没错，她又加入了那所学校的空竞部」
+
+scene VCG16_12 TIME:200
+voice0	MISAKI_00590
+【美咲】：「……啊，我懂了，难怪会点燃真白的斗争心呢」
+
+【晶也】：「而且现在的真白，实力上是赢不了虎鱼的，所以她也说自己会努力」
+
+scene VCG16_11 TIME:200
+voice0	MISAKI_00591
+【美咲】：「这样啊，你跟她说过空竞风格的问题了吗？」
+
+【晶也】：「还没有，接下来就要说了」
+
+voice0	MISAKI_00592
+【美咲】：「她可是个固执的女孩，可能不会听你的话」
+
+【晶也】：「我会让她听话的，毕竟我得负起教练的责任」
+
+scene VCG16_12 TIME:200
+voice0	MISAKI_00593
+【美咲】：「嗯……」
+
+美咲不冷不热地吭了一声回道。
+
+就在下一刻。
+
+scene VCG16_21 TIME:200
+voice0	MISAKI_00594
+【美咲】：「有破绽！！」
+
+【晶也】：「哇哇！！」
+
+//ＳＥ：ドシーン（落ちる音）
+se0 SE002_004
+se1 SE002_004
+quake LEVEL:10 VECTOR:3
+scene VCG16_11 TIME:200
+voice0	MISAKI_00595
+【美咲】：「啊哈哈，这次彻底是晶也输啦，你可百口莫辩了吧～」
+
+【晶也】：「可恶，偷袭真是太卑鄙了！」
+
+
+//暗転
+scene erase TIME:600 MASK:nBLIND01
+
+结果之后又连续战了五轮，我回家的时间都大大地延后了。
+
+由于不需要两个平衡球，最后还是决定我一个人搬到活动室。
+
+虽然美咲把苦力活强行推给了我，但同时她也让我明白，她其实是很关心真白的。这样我也就放心了。
+
+//アイキャッチ表示
+@DisableWindow
+voice0 stop
+se0 fadeout TIME:500
+bgm0 fadeout TIME:2000
+scene AKECGEX03_s02 TIME:1000
+wait 1000
+scene erase TIME:1000
+
+//背景：空
+scene BG00A_s02 TIME:1000
+
+@EnableWindow
+一波未平一波又起的一天终于过去了，到了第二天。
+
+面对聚集在活动室的部员们，我首先做了报告。
+
+
+【晶也】：「……之前开会的时候就说过这件事」
+
+//背景：部室（昼）
+.bustshot1 masB07S+masH46Sa X:0 ORDER:50 TIME:0 Y:180
+scene BG33D_s01 TIME:1000
+bgm0 BGM14
+【晶也】：「真白的空竞风格要做调整」
+
+voice0	MASHIRO_00587
+【真白】：「…………」
+
+【晶也】：「真白，要想赢就得做出这个改变。每个选手都有最适合自己的风格……」
+
+我刚开始劝说真白接受这个改变的那一刻。
+
+bustshot1 masA07M+masH01Ma TIME:200
+voice0	MASHIRO_00588
+【真白】：「就是速度型吧？我知道了，我同意变更」
+
+【晶也】：「没错，速度型的重要性呢……等下，什么！？你已经同意了吗？」
+
+bustshot1 masB07M+masH30Ma TIME:200
+voice0	MASHIRO_00589
+【真白】：「这样不好吗？」
+
+【晶也】：「哪有什么不好的，反倒是求之不得呢」
+
+bustshot1 +masH22Ma TIME:200
+voice0	MASHIRO_00590
+【真白】：「那我就表示抗议」
+
+【晶也】：「我说你啊」
+
+bustshot1 masA07M+masH01Ma TIME:200
+voice0	MASHIRO_00591
+【真白】：「开个玩笑啦，我完全接受、愿意更改」
+
+@DisableWindow
+.bustshot1 masB07S+masH01Sa TIME:200
+.bustshot0 asuA07S+asuH02Sa X:-265 ORDER:40 TIME:400 Y:180 IX:-505 IY:180
+.bustshot2 misA07S+misH01Sa X:265 ORDER:30 TIME:400 Y:180 IX:505 IY:180
+.bustshot3 madA01S+madH02Sa X:510 ORDER:20 TIME:400 Y:180 IX:750 IY:180
+.bustshot4 sioA03S+sioH02Sa X:-490 ORDER:10 TIME:400 Y:180 IX:-730 IY:180
+execute
+@EnableWindow
+真白说着，站到了所有人面前，突然郑重其事地说道。
+
+bustshot1 masB07S+masH30Sa TIME:200
+bustshot1 _10
+voice0	MASHIRO_00592
+【真白】：「从今天起我就是速度型选手了，又要回到起点重新出发了」
+
+bustshot1 masA07S+masH05Sa TIME:200
+voice0	MASHIRO_00593
+【真白】：「就跟以前一窍不通只会磨刀的学长一样」
+
+【晶也】：「你有必要加上这句解释吗？」
+
+bustshot1 masB07S+masH03Sa TIME:200
+bustshot1 _20
+voice0	MASHIRO_00594
+【真白】：「……总之，请大家多多关照！」
+
+//ＳＥ：拍手
+streamse0 SE005_001L
+@DisableWindow
+.bustshot0 erase TIME:200
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+.bustshot3 erase TIME:200
+.bustshot4 erase TIME:200
+execute
+bustshot5 asuB07M+asuH37Ma X:0 ORDER:40 TIME:200 Y:180
+@EnableWindow
+voice0	ASUKA_00814
+【明日香】：「是不是应该……恭喜一下呢？」
+
+@DisableWindow
+bustshot5 erase TIME:200
+bustshot2 misA07M+misH33Ma X:0 ORDER:40 TIME:200 Y:180
+streamse0 fadeout TIME:500
+@EnableWindow
+voice0	MISAKI_00596
+【美咲】：「嗯，我觉得这样挺好的」
+
+@DisableWindow
+bustshot2 erase TIME:200
+bustshot3 madA01M+madH25Ma X:0 ORDER:40 TIME:200 Y:180
+@EnableWindow
+voice0	MADOKA_00227
+【窗果】：「反正空竞上的事，大家听日向的话准没错啦」
+
+【晶也】：「窗果……你原来这么信任我……」
+
+bustshot3 +madH27Ma TIME:200
+voice0	MADOKA_00228
+【窗果】：「刚刚那个计５分啊」
+
+【晶也】：「等你那张积分卡攒满了，是要我做什么啊？」
+
+其实我一点都不想知道答案。
+
+@DisableWindow
+bustshot3 erase TIME:400 X:-200
+bustshot1 masB07M+masH37Ma X:0 ORDER:50 TIME:400 Y:180 IX:200 IY:180
+@EnableWindow
+voice0	MASHIRO_00595
+【真白】：「那么教练」
+
+真白走到了我面前。
+
+@DisableWindow
+bustshot1 +masH06Ma TIME:200
+bustshot1 X:<@0 Y:@20 TIME:600
+bustshot1 X:<@0 Y:@-20 TIME:400
+@EnableWindow
+voice0	MASHIRO_00596
+【真白】：「请你多多指教」
+
+她乖巧地低下了头，真叫人钦佩。
+
+于是我也对真白说道……
+
+bustshot1 masB07S+masH46Sa TIME:200
+【晶也】：「脱吧」
+
+bustshot1 masB07L+masH20Lb TIME:200
+bustshot1 quake VECTOR:4 LEVEL:5
+voice0	MASHIRO_00597
+【真白】：「什么！？」
+
+【晶也】：「我要调整反重力鞋的设定」
+
+bustshot1 masA07M+masH08Mb TIME:200
+voice0	MASHIRO_00598
+【真白】：「唔」
+
+脸红个什么劲啊。
+
+再说了，这种时候的脱，肯定指的是脱反重力鞋啊。
+
+bustshot1 masB07S+masH34Sa TIME:200
+voice0	MASHIRO_00599
+【真白】：「美咲学姐，我被学长性骚扰了」
+
+@DisableWindow
+bustshot1 X:>@200 TIME:200
+.bustshot1 +masH45Sa TIME:200
+.bustshot2 misA07S+misH47Sa X:-200 ORDER:30 TIME:200 Y:180 IX:-400 IY:180
+execute
+@EnableWindow
+voice0	MISAKI_00597
+【美咲】：「这样就不对了，请我一碗乌冬面，我就饶了你吧」
+
+@DisableWindow
+.bustshot1 erase TIME:200
+.bustshot2 erase TIME:200
+execute
+bustshot3 madA01M+madH26Ma X:0 ORDER:20 TIME:400 Y:180
+@EnableWindow
+voice0	MADOKA_00229
+【窗果】：「要我帮你说话的话，就再计１０分咯」
+
+【晶也】：「我说啊！那张卡积满分后，你到底要我做什么啊！」
+
+@DisableWindow
+bustshot3 erase TIME:200
+bustshot0 asuA07M+asuH03Ma X:0 ORDER:10 TIME:400 Y:180
+@EnableWindow
+voice0	ASUKA_00815
+【明日香】：「今天也要加油咯！」
+
+@DisableWindow
+bustshot0 erase TIME:200
+bustshot1 sioA03M+sioH04Md X:0 ORDER:10 TIME:400 Y:180
+@EnableWindow
+voice0	SHION_00198
+【紫苑】：「哦！大干一场吧！」
+
+bustshot1 erase TIME:200
+明日香和部长依旧是一副精力充沛的样子。在二人的鼓舞之下，我们的社团又回归了一如既往的日常。
+
+虽然久奈滨学院空竞部还有很长的路要走……
+
+虽然我们的速度并不快，但我们的部员至少慢慢走到了一起，渐渐拧成了一股绳。
+
+//エンドタイトル表示
+scene erase TIME:1000
+@DisableWindow
+wait 500
+scene AKECGEX02B_s04 TIME:1000
+wait 1000
+scene erase TIME:1000
+bgm0 fadeout TIME:2000
+
+
+
+return
+【★】：「第４话ＥＮＤ」
+
+   
